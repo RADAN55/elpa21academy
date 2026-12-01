@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELPA21 Academy 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, practical campus tour for EL teachers; the test facts stay exact.
+   IDEA: a real American school campus. Every wing is one ELPA21 grade band, and the buildings get taller as the grades go up.
+   PICTURE: a full-screen 3D campus in afternoon sun: brick wings, glass, buses, a parking lot and trees.
+   COLOUR and TYPE: red brick and sky lead. Each band has one accent colour on its entry canopy. Signs and headings use Barlow Semi Condensed; body text uses Source Sans 3.
+   LAYOUT: the scene fills the screen. Wing chips run along the bottom. Tapping a wing opens a spec sheet: on the right on desktop, as a bottom sheet on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121518);--ink:light-dark(#16191d,#eef0f2);--mute:light-dark(#59616b,#a3abb4);--line:light-dark(#e3e6ea,#2a3037);--card:light-dark(rgba(255,255,255,.94),rgba(20,23,27,.94));--L:#2f6fd6;--R:#0f8b8d;--S:#e0682b;--W:#8a3b6e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#b9cfe2;color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow:hidden}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1,h2,.chip-b,.pin{font-family:"Barlow Semi Condensed","Source Sans 3",sans-serif}
+.hud{position:fixed;left:14px;top:14px;background:var(--card);border-radius:12px;padding:10px 14px;max-width:min(330px,calc(100vw - 28px));box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.hud h1{margin:0;font-size:24px;line-height:1.05;font-weight:700}
+.hud p{margin:3px 0 0;font-size:14px;color:var(--mute)}
+.chips{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom));scrollbar-width:none}
+.chip-b{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--card);color:var(--ink);font-size:17px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;display:flex;align-items:center;gap:8px}
+.chip-b i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chip-b[aria-pressed=true]{outline:3px solid var(--c);outline-offset:-3px}
+button:focus-visible{outline:3px solid #2f6fd6;outline-offset:2px}
+#pins{position:fixed;inset:0;pointer-events:none}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;border:0;cursor:pointer;background:var(--c);color:#fff;font-size:15px;font-weight:700;padding:4px 10px;border-radius:14px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.3);min-height:30px}
+.pin::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--c)}
+#panel{position:fixed;right:14px;top:14px;bottom:76px;width:400px;background:var(--bg);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.28);overflow:auto;padding:20px 22px 24px;transform:none;transition:transform .35s ease,opacity .35s}
+#panel[hidden]{display:block;transform:translateX(110%);opacity:0;pointer-events:none}
+#close{position:sticky;top:0;float:right;width:44px;height:44px;margin:-8px -10px 0 0;border:0;border-radius:22px;background:var(--line);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.kick{margin:0;font-weight:700;color:var(--c);font-size:15px}
+#panel h2{margin:2px 0 4px;font-size:32px;line-height:1.05;text-wrap:balance}
+.meta{margin:0 0 14px;color:var(--mute)}
+.bars{display:grid;gap:8px;margin:0 0 18px}
+.bar{display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:15px}
+.bar i{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar b{display:block;height:100%;border-radius:5px}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}.bar small{color:var(--mute)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow-x:auto}
+.tabs button{flex:1 0 auto;min-height:44px;border:0;background:none;color:var(--mute);font:600 16px "Source Sans 3",sans-serif;border-bottom:3px solid transparent;cursor:pointer;padding:0 8px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--d)}
+.tasks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tasks li{padding-left:12px;border-left:3px solid var(--d)}
+.tasks b{display:block;font-size:16px}.tasks span{color:var(--mute);font-size:15px}
+.sub{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.sub span{font-size:13px;padding:3px 9px;border-radius:12px;background:var(--line)}
+.note{margin:16px 0 0;padding:10px 12px;border-radius:10px;background:var(--line);font-size:15px}
+.sec{margin:20px 0 6px;font-size:19px;font-family:"Barlow Semi Condensed",sans-serif}
+.lvl{display:grid;gap:8px}.lvl div{padding:8px 12px;border-radius:10px;border-left:5px solid var(--c);background:var(--line);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}
+ol{margin:0;padding-left:22px;font-size:15px}
+.src{font-size:13px;color:var(--mute);margin-top:18px}.src a{color:inherit}
+.nav{display:flex;gap:8px;margin-top:18px}.nav button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#b9cfe2;color:#16191d;font:600 20px "Barlow Semi Condensed",sans-serif;transition:opacity .6s}
+@media(max-width:700px){
+ #panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:58vh;border-radius:18px 18px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom))}
+ #panel[hidden]{transform:translateY(105%)}
+ .hud h1{font-size:21px}.hud p{font-size:13px}
+ #panel h2{font-size:28px}
+}
+
+.go{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:12px 16px;min-height:56px;border:0;border-radius:12px;background:var(--c);color:#fff;text-align:left;cursor:pointer;font:inherit}
+.go b{display:block;font:700 19px "Barlow Semi Condensed",sans-serif}.go small{font-size:14px;opacity:.9}.go em{font-style:normal;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:12px}
+#prac{position:fixed;inset:0;z-index:20;background:rgba(10,14,18,.55);display:grid;place-items:center;padding:16px}
+#prac[hidden]{display:none}
+.pw{width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);border-radius:18px;padding:18px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.35);outline:none}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ph .kick{color:var(--c)}.ptag{margin:2px 0 0;font-weight:600;color:var(--d)}.ptag abbr{text-decoration:none;border-bottom:1px dotted}
+.x{flex:none;width:44px;height:44px;border:0;border-radius:22px;background:var(--line);color:var(--ink);font-size:24px;cursor:pointer}
+.dots{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.dots button{width:28px;height:28px;border-radius:50%;border:3px solid var(--d);background:transparent;cursor:pointer;padding:0}
+.dots button.on{background:var(--d)}.dots button.cur{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.pbody{padding:6px 0}.pq{font-weight:700;margin:14px 0 8px}.pq.lead{font-size:19px;margin-top:8px}
+.aud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}
+.aud button{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--d);color:#fff;font:600 16px "Source Sans 3",sans-serif;cursor:pointer}
+details{font-size:15px}summary{cursor:pointer;color:var(--mute);min-height:32px}details p{margin:6px 0;padding:10px 12px;background:var(--line);border-radius:10px}
+.psg{padding:14px 16px;border-radius:12px;background:var(--line);line-height:1.6;margin:8px 0}
+.pword{font:700 32px "Source Sans 3",sans-serif;text-align:center;margin:10px 0;letter-spacing:.02em}
+.spell{letter-spacing:.12em}.slot{display:inline-block;min-width:1.1em;border-bottom:4px solid var(--d);color:var(--d)}
+.icrow{display:flex;gap:16px;justify-content:center;margin:8px 0}.ic{width:64px;height:64px}.ic.big{width:96px;height:96px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:center;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:left;font:16px "Source Sans 3",sans-serif;cursor:pointer}
+.opt span{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:700}
+.opt.sel{border-color:var(--d)}.opt.sel span{background:var(--d);color:#fff}
+.picks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.pk{padding:10px}
+.tapt{line-height:2.4}.tw{border:2px solid transparent;background:var(--bg);color:var(--ink);font:17px "Source Sans 3",sans-serif;padding:4px 8px;border-radius:8px;cursor:pointer;min-height:40px}
+.tapt.sent .tw{display:inline;text-align:left;line-height:1.7;padding:2px 4px}.tw.sel{border-color:var(--d);background:color-mix(in srgb,var(--d) 15%,var(--bg))}
+.tiles,.line{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.line{min-height:62px;padding:8px;border:2px dashed var(--line);border-radius:12px;align-items:center}.hint{color:var(--mute)}
+.tile{min-width:48px;min-height:48px;padding:0 14px;border:0;border-radius:10px;background:var(--d);color:#fff;font:700 20px "Source Sans 3",sans-serif;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tile.sel{outline:3px solid var(--ink)}
+.drop select{font:600 16px "Source Sans 3",sans-serif;min-height:40px;border-radius:8px;border:2px solid var(--d);background:var(--bg);color:var(--ink);padding:2px 6px;margin:2px}
+.drop select.bad{border-color:#c0392b;background:color-mix(in srgb,#c0392b 12%,var(--bg))}
+textarea,.ql input{width:100%;font:16px/1.5 "Source Sans 3",sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea:focus,.ql input:focus,select:focus{outline:3px solid var(--d);outline-offset:1px}
+.ql{display:block;font-weight:600;margin:8px 0}.ql input{margin-top:4px;min-height:44px}
+.bank span{display:inline-block;margin:0 6px 4px 0;padding:2px 10px;border-radius:10px;background:var(--line)}
+.cl{list-style:none;padding:0;margin:10px 0;display:grid;gap:4px;font-size:15px}
+.cl li,.ck{display:flex;gap:10px;align-items:center}.cl i,.ck i{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--mute)}
+.cl li.ok i,.ck.on i{background:#1e8a4c;border-color:#1e8a4c;box-shadow:inset 0 0 0 3px var(--bg)}.cl li.ok{color:var(--ink)}.cl li{color:var(--mute)}
+.tip{font-size:15px;color:var(--mute);margin:8px 0}
+.frames p{margin:6px 0;padding:10px 14px;border-left:4px solid var(--d);background:var(--line);border-radius:0 10px 10px 0;font-size:17px}
+.cks{display:grid;gap:8px}.ck{min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px "Source Sans 3",sans-serif;text-align:left;cursor:pointer}.ck.on{border-color:#1e8a4c}
+.pch{margin:10px 0;padding:12px 14px;border-radius:12px;background:var(--line)}.pch figcaption{font-weight:700;margin-bottom:8px}.pch .bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) auto}.pch .bar i{background:var(--bg)}
+.fb{min-height:24px;margin:8px 0 0;font-weight:700}.fb.ok{color:#1e8a4c}.fb.no{color:#c0392b}
+.pf{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.pf button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Source Sans 3",sans-serif;cursor:pointer}
+.pf .pri{flex:2;background:var(--d);border-color:var(--d);color:#fff}.pf button:disabled{opacity:.4;cursor:default}
+.sum h2{font:700 30px "Barlow Semi Condensed",sans-serif;margin:10px 0 4px}
+@media(max-width:700px){#prac{padding:0}.pw{max-height:100vh;height:100%;border-radius:0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}.ic.big{width:80px;height:80px}}
+@media(prefers-reduced-motion:reduce){#panel{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="load">Building the campus…</div>
+<canvas id="cv"></canvas>
+<div id="pins"></div>
+<div class="hud"><h1>ELPA21 Academy</h1><p>Each wing is one ELPA21 summative grade band. Tap a building to see its test specs and open its practice room. Drag to orbit, pinch to zoom.</p></div>
+<nav class="chips" id="chips" aria-label="Wings"></nav>
+<div id="prac" hidden role="dialog" aria-modal="true" aria-label="Practice room"></div>
+<aside id="panel" hidden aria-live="polite"><button id="close" aria-label="Close panel">×</button><div id="pbody"></div></aside>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {Sky} from 'three/addons/objects/Sky.js';
+import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
+{
+/* ---------- ELPA21 data ---------- */
+const DOM=['L','R','S','W'], DN={L:'Listening',R:'Reading',S:'Speaking',W:'Writing'}, DC={L:'#2f6fd6',R:'#0f8b8d',S:'#e0682b',W:'#8a3b6e'};
+const STD=['Construct meaning','Exchanges','Complex texts & topics','Claims & evidence','Research','Analyze arguments','Adapt language','Word meaning','Clear & coherent','Conventions'];
+const BANDS=[
+{id:'k',tag:'Kindergarten wing',name:'Kindergarten',chip:'K',color:'#e4572e',x:-42,z:10,w:22,d:14,floors:1,rot:0,
+ c:{L:[29,29],R:[23,23],S:[11,27],W:[18,18]},
+ sub:{L:'1L 2L 5L 8L',R:'1R 2R 5R 8R',S:'2S 3S 4S 5S 9S 10S',W:'2W 3W 4W 9W 10W'},
+ t:{L:['Listen and Match|Match a spoken word, phrase or sentence to a picture.','Follow Instructions|Pick named items in a scene and place them where told.','Short Conversation|Two-turn exchange, 1–3 questions.','Long Conversation|5–8 turns in three parts, 2–4 questions.','Read-Aloud Story|Illustrated story read aloud, 2–4 questions, some sequencing.','Teacher Presentation|Academic talk with visuals, 2–4 questions.'],
+  R:['Read and Match|Match a decodable word, phrase or simple sentence to a picture (3 options).','Word Wall Set|Match high-frequency words to themed pictures, then one theme question.','Short Correspondence Set|A short note from a friend, teacher or family member; 2–3 questions.','Read-Along Story|3-item sets on main idea, details, sequence, vocabulary.','Informational Set|3-item sets on ELA, math or science content.'],
+  S:['Classroom Tableau|5–6 spoken questions about a school picture.','Show and Share Questions|Ask two questions about a peer’s presentation.','Show and Share Presentation|Choose one of two objects, explain why, describe it.','Picture Description|3–5 recordings on what is silly in a scene.','Observe and Report|Retell an animated science demo: first, next, last.'],
+  W:['Word Builder|Drag letters to finish a pictured word, or words to finish a sentence that is read aloud.','Sentence Builder|Drag every word into order to describe a picture (no distractors).']},
+ note:'Writing is all drag-and-drop here: students do not type or handwrite.'},
+{id:'g1',tag:'Grade 1 wing',name:'Grade 1',chip:'1',color:'#f3a712',x:42,z:10,w:22,d:14,floors:1,rot:0,
+ c:{L:[24,24],R:[30,30],S:[9,25],W:[20,20]},
+ sub:{L:'1L 2L 5L 6L 8L',R:'1R 2R 8R',S:'2S 3S 4S 5S 9S 10S',W:'2W 3W 4W 9W 10W'},
+ t:{L:['Listen and Match|Match a spoken word or sentence to a picture.','Follow Instructions|Click and place objects in a scene as directed.','Short Conversation|Two turns, 1–3 questions.','Long Conversation|5–8 turns, 2–4 questions.','Read-Aloud Story|Narrative with graphics, 2–4 questions.','Teacher Presentation|Teacher-led academic talk, 2–4 questions.'],
+  R:['Read-Along Sentence|Hear a sentence with a picture, click a named word.','Read and Match|Picture to word or sentence (3 options).','Read for Details|Drag objects to build the scene a short text describes.','Short Correspondence|Questions on a short letter or email.','Procedural Text|Questions on written directions.','Literary|Main idea, details, vocabulary and sequence in a story.','Informational|Main idea, details and vocabulary in a math, science or technology text.'],
+  S:['Classroom Tableau|Five spoken prompts about a school scene.','Picture Description|Describe two silly or unusual things in a scene.','Conversation|Three turns with two avatars.','Opinion|Choose a picture, state an opinion and give reasons.','Observe and Report|Retell the steps of an animated science demo.'],
+  W:['Word Builder|Drag the missing letters into a pictured word.','Sentence Builder|Order words into a 3–12 word sentence about a picture.']},
+ note:'Writing is still drag-and-drop. Typed writing starts in the grades 2–3 band.'},
+{id:'g23',tag:'Grades 2–3 wing',name:'Grades 2–3',chip:'2–3',color:'#1f9e89',x:-44,z:-24,w:30,d:16,floors:2,rot:Math.PI/2,
+ c:{L:[25,26],R:[30,35],S:[9,25],W:[14,24]},
+ sub:{L:'1L 2L 5L 6L 8L',R:'1R 2R 8R',S:'2S 3S 4S 9S 10S',W:'2W 3W 4W 9W 10W'},
+ t:{L:['Listen and Match|Picture that matches a spoken word or sentence.','Follow Instructions|Place objects in a classroom or community scene.','Short Conversation|Two turns, 2–3 questions.','Long Conversation|Multi-turn, 2–4 questions.','Read-Aloud Story|Narrative with graphics, includes sequencing.','Academic Presentation|Teacher-led talk, 2–4 questions, includes sequencing.'],
+  R:['Read-Along Sentence|Click a named word in a sentence you hear.','Read and Match|Word or sentence that matches an action picture.','Read for Details Set|Drag items where a short text says they go.','Short Correspondence Set|Letter or email, 2–4 questions.','Procedural Text Set|Key details and sequence in step-by-step text.','Literary Set|Fiction or historical narrative, 2–4 questions.','Informational Set|Math, science or technology text, up to 3 questions.'],
+  S:['Classroom Tableau|Five questions about a school scene.','Conversation|Three prompts with two avatars.','Compare Pictures|Similarities and differences between two scenes.','Opinion|Choose one of 2–3 pictures and support an opinion.','Observe and Report|Retell a science demo in order.'],
+  W:['Word Builder|Drag missing letters into a pictured word.','Sentence Builder|Order words into a sentence about a picture.','Picture Caption|Type one sentence about a picture (optional word bank).','Storyboard|Write a paragraph telling the story in four pictures.','Write an Opinion|Answer a pen pal with a supported opinion.']},
+ note:'This is the first band with typed, open-ended writing: Picture Caption, Storyboard and Write an Opinion.'},
+{id:'g45',tag:'Grades 4–5 wing',name:'Grades 4–5',chip:'4–5',color:'#3c7fd9',x:44,z:-24,w:30,d:16,floors:2,rot:-Math.PI/2,
+ c:{L:[29,32],R:[27,30],S:[8,30],W:[13,30]},
+ sub:{L:'1L 2L 5L 6L 8L',R:'1R 2R 5R 6R 8R',S:'2S 3S 4S 5S 6S 7S 9S 10S',W:'2W 3W 4W 5W 6W 7W 9W 10W'},
+ t:{L:['Listen and Match – Word / Sentence|Match spoken language to one of 3–4 pictures.','Follow Instructions|Select an item and place it in a scene.','Listen for Information|Drag missing information into a graph, picture or organizer.','Short Conversation|2–3 questions.','Student Discussion|Two students’ opinions and reasons.','Teacher Presentation: Read Aloud|Nonfiction narrative, 2–4 questions.','Interactive Student Presentation|Student-led talk with audience input, 3–4 questions.'],
+  R:['Match Picture to Word & Sentence|Single-choice picture matching.','Short Correspondence Set|A peer’s message about school, 2–4 questions.','Short Literary Set|Short narrative, 2–4 questions.','Short Informational Set|Math, science or technology text, 2–4 questions.','Extended Literary Set|Longer story, 4–5 mixed-format questions.','Extended Informational Set|Longer academic text, 4–5 mixed-format questions.'],
+  S:['Classroom Tableau|Five questions about a school scene.','Conversation|Three replies to on-screen peers or a teacher.','Compare Pictures|Two pictures, one with silly details.','Analyze a Visual|Explain a chart, then give an opinion with two reasons.','Language Arts Presentation|Three prompts on a story or book report.','Observe and Report|Retell a science demo.'],
+  W:['Word Builder|Drag missing letters into a pictured word.','Sentence Builder|Order words into a 3–12 word sentence.','Discrete Editing|Dropdown blanks for nouns, verbs, prepositions and more.','Writing Questions|Write three questions to a person in an announcement.','Storyboard|Write a full story from four pictures.','Write an Opinion|Answer a pen pal with a supported opinion.']},
+ note:'Speaking and Writing are worth 30 points each here, the most of any band, from only 8 and 13 items.'},
+{id:'g68',tag:'Grades 6–8 wing',name:'Grades 6–8',chip:'6–8',color:'#b23a48',x:-18,z:-56,w:30,d:16,floors:3,rot:0,
+ c:{L:[34,38],R:[29,33],S:[7,27],W:[8,28]},
+ sub:{L:'1L 2L 5L 6L 8L',R:'1R 2R 5R 8R',S:'2S 3S 4S 5S 6S 7S 9S 10S',W:'2W 3W 4W 6W 7W 9W 10W'},
+ t:{L:['Listen and Match (Word / Sentence)|Picture to one of 3–4 options.','Follow Instructions|Select and place a named item.','Listen for Information|Drag missing data into a graph or organizer.','Short Conversation|2–3 multiple-choice questions.','Academic Lecture or Discussion|Teacher-led with visuals, 3–4 questions.','Interactive Student Presentation|Student-led talk, 3–4 questions.','Academic Debate|Two on-screen speakers, 3–4 questions.'],
+  R:['Short Paragraphs|Multiple choice on 1–6 sentences.','Short Literary Set|4–5 items.','Short Informational Set|Student text explaining a graphic, 3–5 items.','Extended Literary Set|4–6 items.','Extended Informational Set|Report with procedures, data and a graph, 5–8 items.','Argument and Support Essay Set|Items on a simulated student argument essay.'],
+  S:['Compare Pictures|Similarities and differences.','Language Arts Presentation|Answer three questions on an avatar’s literary talk.','Analyze a Visual and a Claim|Explain a visual, choose a side, give two reasons.','Observe and Report|Retell the key steps of a science demo.'],
+  W:['Discrete Editing|Fix three blanks per paragraph (4 options each).','Writing Questions|Listen to an announcement, type three questions.','Respond to Peer Email|State and support a preference.','Storyboard|Full story from four pictures (optional word bank).','Construct a Claim|Pick a side of a two-sided topic and defend it.']},
+ note:'Listening is the largest domain here: 34 items. Word Builder and Sentence Builder are gone.'},
+{id:'g912',tag:'Grades 9–12 wing',name:'Grades 9–12',chip:'9–12',color:'#5b5f97',x:18,z:-56,w:30,d:16,floors:3,rot:0,
+ c:{L:[23,26],R:[38,40],S:[7,27],W:[8,28]},
+ sub:{L:'1L 2L 5L 6L 8L',R:'1R 2R 5R 6R 8R',S:'2S 3S 4S 5S 6S 7S 9S 10S',W:'2W 3W 4W 6W 7W 9W 10W'},
+ t:{L:['Listen and Match (Word / Sentence)|Picture to one of four options (hot spot).','Listen for Information|Drag missing information into a graph, picture or organizer.','Short Conversation|75–90 seconds, 12–16 turns, 4–5 questions.','Academic Lecture or Discussion|80–100 seconds with visuals, 4–5 questions.','Interactive Student Presentation|80–100 seconds, 3–5 questions, may include labeling a diagram.','Academic Debate|Two avatar speakers, 60–75 seconds, 3–4 questions.'],
+  R:['Short Paragraphs|4-option items on 3–10 sentence texts.','Short Literary Set|4–6 items.','Short Informational Set|Student chart or graph plus paragraph, 4–5 items.','Extended Literary Set|Longer narrative, 5–7 items.','Extended Informational Set|Background, procedures and a data report, 6–7 items.','Argument and Support Essay Set|Simulated student argument essay, 5–6 items.'],
+  S:['Compare Pictures|Similarities and differences between two pictures.','Language Arts Presentation|Three recordings on a literary text.','Analyze a Visual and a Claim|Summarize a chart, then support or refute a claim with it.','Observe and Report|Retell a narrated science demonstration.'],
+  W:['Discrete Editing|Dropdown or drag-and-drop grammar fixes.','Writing Questions|Hear an announcement, type three questions.','Respond to Peer Email|State a preference with at least two reasons and examples.','Storyboard|Full story about four illustrated events.','Construct a Claim|Defend one side in an extended essay.']},
+ note:'Reading is the largest domain at 38 items. Item formats include multiple choice, drop-down, drag-and-drop, hot spot and click-on-sentence.'}
+];
+const OFFICE={id:'office',tag:'Main office · testing center',name:'How ELPA21 works',chip:'Office',color:'#24466f',x:0,z:8,w:32,d:16,floors:2,rot:0};
+const ALL=[OFFICE,...BANDS];
+
+/* ---------- renderer & scene ---------- */
+const cv=document.getElementById('cv');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.52;
+const scene=new THREE.Scene();
+scene.fog=new THREE.Fog(0xc9d6e0,140,430);
+const camera=new THREE.PerspectiveCamera(45,1,0.5,4000);
+const controls=new OrbitControls(camera,cv);
+controls.enableDamping=true;controls.maxPolarAngle=1.42;controls.minDistance=14;controls.maxDistance=280;controls.screenSpacePanning=false;
+const HOME={p:new THREE.Vector3(92,40,118),t:new THREE.Vector3(0,2,-14)};
+camera.position.copy(HOME.p);controls.target.copy(HOME.t);
+
+const sunDir=new THREE.Vector3(-0.55,0.62,0.56).normalize();
+const sky=new Sky();sky.scale.setScalar(3000);
+const su=sky.material.uniforms;su.turbidity.value=5;su.rayleigh.value=1.4;su.mieCoefficient.value=0.004;su.mieDirectionalG.value=0.8;su.sunPosition.value.copy(sunDir);
+const pmrem=new THREE.PMREMGenerator(renderer);
+const envScene=new THREE.Scene();envScene.add(sky);
+scene.environment=pmrem.fromScene(envScene).texture;scene.add(sky);
+
+scene.add(new THREE.HemisphereLight(0xcfe2ff,0x5d5236,0.35));
+const sun=new THREE.DirectionalLight(0xfff1dc,3.2);
+sun.position.copy(sunDir).multiplyScalar(160);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-115,right:115,top:115,bottom:-115,near:20,far:400});
+sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.03;
+scene.add(sun);
+
+/* ---------- procedural textures ---------- */
+let seed=11;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const aniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+function tex(s,draw,srgb=true){const c=document.createElement('canvas');c.width=c.height=s;draw(c.getContext('2d'),s);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;return t}
+function speck(g,s,n,a,cols){for(let i=0;i<n;i++){g.globalAlpha=a*rnd();g.fillStyle=cols[rnd()*cols.length|0];const r=rnd()*2+.5;g.fillRect(rnd()*s,rnd()*s,r,r)}g.globalAlpha=1}
+const ROWS=24,BW=64,RH=512/ROWS;
+function bricks(g,fill){for(let r=0;r<ROWS;r++){const off=(r%2)*BW/2;for(let i=-1;i<9;i++){g.fillStyle=fill();g.fillRect(i*BW+off+2,r*RH+2,BW-4,RH-3)}}}
+const brickMap=tex(512,(g,s)=>{g.fillStyle='#b7b0a4';g.fillRect(0,0,s,s);bricks(g,()=>`hsl(${8+rnd()*12},${38+rnd()*16}%,${30+rnd()*11}%)`);speck(g,s,12000,.35,['#3a1d14','#d9a58a','#5a2a1c','#222'])});
+const brickBump=tex(512,(g,s)=>{g.fillStyle='#000';g.fillRect(0,0,s,s);bricks(g,()=>{const v=190+rnd()*50|0;return`rgb(${v},${v},${v})`});speck(g,s,8000,.6,['#000','#fff'])},false);
+const concMap=tex(256,(g,s)=>{g.fillStyle='#c8c3b8';g.fillRect(0,0,s,s);speck(g,s,9000,.25,['#8f8a80','#e6e1d6','#a59f94']);g.strokeStyle='rgba(80,75,68,.35)';g.lineWidth=2;g.strokeRect(0,0,s,s)});
+const asphMap=tex(512,(g,s)=>{g.fillStyle='#3d3f42';g.fillRect(0,0,s,s);speck(g,s,40000,.5,['#26282a','#5d6064','#4a4c50','#77797c'])});
+const grassMap=tex(512,(g,s)=>{g.fillStyle='#4b6a2d';g.fillRect(0,0,s,s);g.lineWidth=1;for(let i=0;i<26000;i++){const x=rnd()*s,y=rnd()*s;g.globalAlpha=.55;g.strokeStyle=`hsl(${72+rnd()*34},${32+rnd()*26}%,${20+rnd()*24}%)`;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*3,y-2-rnd()*5);g.stroke()}g.globalAlpha=1});
+const roofMap=tex(256,(g,s)=>{g.fillStyle='#4a4c4f';g.fillRect(0,0,s,s);speck(g,s,14000,.5,['#2e3033','#6b6e72','#585a5e'])});
+
+function worldUV(geo,sc){const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;for(let i=0;i<p.count;i++){const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));let u,v;if(ax>=ay&&ax>=az){u=p.getZ(i);v=p.getY(i)}else if(az>=ay){u=p.getX(i);v=p.getY(i)}else{u=p.getX(i);v=p.getZ(i)}uv.setXY(i,u/sc,v/sc)}return geo}
+
+/* ---------- materials ---------- */
+const M=(o)=>new THREE.MeshStandardMaterial(o);
+const brickMat=M({map:brickMap,bumpMap:brickBump,bumpScale:1.5,roughness:.92});
+const concMat=M({map:concMap,roughness:.88});
+const roofMat=M({map:roofMap,roughness:1});
+const hvacMat=M({color:0xb9bcbf,roughness:.5,metalness:.6});
+const darkMat=M({color:0x24272a,roughness:.7});
+const frameMat=M({color:0xdedfdc,roughness:.4,metalness:.55});
+const glassMat=M({color:0xffffff,roughness:.04,metalness:.15,envMapIntensity:1.6});
+const doorGlass=M({color:0x22303a,roughness:.04,metalness:.2,envMapIntensity:1.6});
+const soffitMat=M({color:0xeeeae2,roughness:.8});
+
+function box(w,h,d,mat,x,y,z,parent,sc,shadow=true){const g=new THREE.BoxGeometry(w,h,d);if(sc)worldUV(g,sc);const m=new THREE.Mesh(g,mat);m.position.set(x,y,z);m.castShadow=shadow;m.receiveShadow=true;parent.add(m);return m}
+function cyl(r1,r2,h,mat,x,y,z,parent,seg=12){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;parent.add(m);return m}
+
+/* ---------- ground ---------- */
+grassMap.repeat.set(600,600);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),M({map:grassMap,roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const asph=asphMap.clone();asph.repeat.set(124/7,47/7);asph.needsUpdate=true;
+const lot=new THREE.Mesh(new THREE.PlaneGeometry(124,47),M({map:asph,roughness:.95}));
+lot.rotation.x=-Math.PI/2;lot.position.set(0,.02,45.5);lot.receiveShadow=true;scene.add(lot);
+box(124,.14,3.2,concMat,0,.07,20,scene,2,false);            // front sidewalk
+box(3,.14,46,concMat,0,.07,-24,scene,2,false);              // courtyard spine
+box(72,.14,3,concMat,0,.07,-24,scene,2,false);              // courtyard cross path
+box(40,.14,3,concMat,0,.07,-44.5,scene,2,false);            // path to upper wings
+box(124,.18,.3,concMat,0,.09,21.75,scene,2,false);          // curb
+
+/* ---------- windows (instanced) ---------- */
+const WIN={frame:[],glass:[],mull:[],tran:[],sill:[]};
+function addWin(g,x,y,z,ry){const b=new THREE.Matrix4().makeRotationY(ry).setPosition(x,y,z);const P=(a,ox,oy,oz)=>a.push({g,m:b.clone().multiply(new THREE.Matrix4().makeTranslation(ox,oy,oz))});P(WIN.frame,0,0,.05);P(WIN.glass,0,0,.075);P(WIN.mull,0,0,.09);P(WIN.tran,0,.35,.09);P(WIN.sill,0,-.97,.11)}
+
+/* ---------- signs ---------- */
+try{await Promise.race([document.fonts.load('600 56px "Barlow Semi Condensed"'),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+function signTex(text){const c=document.createElement('canvas');c.width=1024;c.height=88;const g=c.getContext('2d');let f=56;do{g.font=`600 ${f}px "Barlow Semi Condensed",sans-serif`;f-=2}while(g.measureText(text).width>980&&f>20);g.fillStyle='#fbf8f1';g.textAlign='center';g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=4;g.fillText(text,512,46);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;return t}
+
+/* ---------- buildings ---------- */
+const FH=4, groups=[], blds={};
+function building(b){
+ const g=new THREE.Group();g.position.set(b.x,0,b.z);g.rotation.y=b.rot;g.userData.id=b.id;
+ const {w,d,floors}=b,H=floors*FH+.9;
+ box(w,H,d,brickMat,0,H/2,0,g,1.6);
+ box(w+.2,.6,d+.2,concMat,0,.3,0,g,2);
+ for(let k=1;k<floors;k++)box(w+.16,.35,d+.16,concMat,0,k*FH,0,g,2);
+ const cy=H+.12;
+ box(w+.3,.25,.5,concMat,0,cy,d/2-.1,g,2);box(w+.3,.25,.5,concMat,0,cy,-d/2+.1,g,2);
+ box(.5,.25,d+.3,concMat,w/2-.1,cy,0,g,2);box(.5,.25,d+.3,concMat,-w/2+.1,cy,0,g,2);
+ box(w-.6,.06,d-.6,roofMat,0,H+.03,0,g,0,false);
+ const nU=Math.max(1,Math.round(w/14));
+ for(let i=0;i<nU;i++){const ux=(i-(nU-1)/2)*8;box(3,1.4,2.2,hvacMat,ux,H+.75,-d/6,g);box(2.6,.06,1.8,darkMat,ux,H+1.48,-d/6,g)}
+ const nW=Math.floor((w-3)/3.2),nD=Math.floor((d-3)/3.2);
+ for(let f=0;f<floors;f++){const y=f*FH+2.3;
+  for(let i=0;i<nW;i++){const x=(i-(nW-1)/2)*3.2;if(!(f===0&&Math.abs(x)<4.6))addWin(g,x,y,d/2,0);addWin(g,x,y,-d/2,Math.PI)}
+  for(let i=0;i<nD;i++){const z=(i-(nD-1)/2)*3.2;addWin(g,w/2,y,z,Math.PI/2);addWin(g,-w/2,y,z,-Math.PI/2)}}
+ // entrance
+ const acc=M({color:b.color,roughness:.45,metalness:.25});
+ const fz=d/2;
+ box(9.2,.9,4.2,acc,0,4.05,fz+2.1,g);
+ box(8.8,.06,3.8,soffitMat,0,3.58,fz+2.1,g,0,false);
+ cyl(.14,.14,3.6,frameMat,-4.3,1.8,fz+3.9,g);cyl(.14,.14,3.6,frameMat,4.3,1.8,fz+3.9,g);
+ box(5.2,3.1,.1,frameMat,0,1.55,fz+.05,g);box(4.8,2.8,.04,doorGlass,0,1.5,fz+.11,g);
+ for(const x of[-1.2,0,1.2])box(.07,2.8,.06,frameMat,x,1.5,fz+.13,g,0,false);
+ box(10,.12,5.4,concMat,0,.06,fz+2.6,g,2,false);
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(8.9,.76),new THREE.MeshBasicMaterial({map:signTex(b.id==='office'?'ELPA21 ACADEMY · MAIN OFFICE':b.tag.toUpperCase()),transparent:true,toneMapped:false}));
+ sign.position.set(0,4.05,fz+4.215);g.add(sign);
+ scene.add(g);groups.push(g);
+ const dir=new THREE.Vector3(Math.sin(b.rot),0,Math.cos(b.rot));
+ blds[b.id]={b,g,H,dir,anchor:new THREE.Vector3(b.x,H+3.2,b.z)};
+}
+ALL.forEach(building);
+
+/* ---------- flagpole ---------- */
+const FX=-24,FZ=15;
+cyl(.09,.06,12.5,frameMat,FX,6.25,FZ,scene,10);
+const knob=new THREE.Mesh(new THREE.SphereGeometry(.16,12,8),M({color:0xd4a73a,metalness:.9,roughness:.3}));knob.position.set(FX,12.6,FZ);scene.add(knob);
+box(1.4,.25,1.4,concMat,FX,.12,FZ,scene,2);
+const flagTex=tex(512,(g)=>{const h=512*0.53;g.fillStyle='#fff';g.fillRect(0,0,512,512);for(let i=0;i<13;i+=2){g.fillStyle='#b22234';g.fillRect(0,i*h/13,512,h/13)}g.fillStyle='#3c3b6e';g.fillRect(0,0,512*.4,h*7/13);g.fillStyle='#fff';for(let r=0;r<9;r++)for(let c=0;c<(r%2?5:6);c++){g.beginPath();g.arc(17+c*34+(r%2?17:0),13+r*14.2,4,0,7);g.fill()}});
+flagTex.repeat.set(1,.53);flagTex.offset.set(0,.47);
+const flagGeo=new THREE.PlaneGeometry(3.2,1.7,24,12);const fBase=flagGeo.attributes.position.array.slice();
+const flag=new THREE.Mesh(flagGeo,M({map:flagTex,side:THREE.DoubleSide,roughness:.8}));flag.position.set(FX+1.68,11.4,FZ);flag.castShadow=true;scene.add(flag);
+
+/* ---------- parking: lines, cars, buses, lights ---------- */
+const lineMat=new THREE.MeshStandardMaterial({color:0xf2f0ea,roughness:.8});
+const lines=[];const ROWZ=[37.75,43.25,55.75,61.25];
+for(const rz of ROWZ)for(let k=0;k<=36;k++)lines.push([-50.4+k*2.8,rz,.12,5.3]);
+lines.push([0,40.5,100.8,.12],[0,58.5,100.8,.12],[0,29,118,.15]);
+const lineIM=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),lineMat,lines.length);
+lines.forEach(([x,z,sx,sz],i)=>lineIM.setMatrixAt(i,new THREE.Matrix4().compose(new THREE.Vector3(x,.035,z),new THREE.Quaternion(),new THREE.Vector3(sx,1,sz))));lineIM.receiveShadow=true;scene.add(lineIM);
+const paints={};const paint=c=>paints[c]||(paints[c]=M({color:c,metalness:.55,roughness:.32}));
+const carGlass=M({color:0x1b2229,metalness:.3,roughness:.08,envMapIntensity:1.4});
+const tire=M({color:0x151515,roughness:.9});
+const carCols=['#ecebe8','#b8bbbf','#1d2024','#2a3d58','#7d1d1f','#5a5f66','#d8d4cc','#ecebe8','#45484d'];
+function car(x,z,ry){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;const p=paint(carCols[rnd()*carCols.length|0]);
+ box(1.86,.72,4.5,p,0,.64,0,g);box(1.62,.62,2.3,carGlass,0,1.3,-.2,g);box(1.64,.08,2.08,p,0,1.63,-.25,g);
+ for(const az of[-1.45,1.45]){const a=cyl(.34,.34,1.92,tire,0,.34,az,g,14);a.rotation.z=Math.PI/2}scene.add(g)}
+for(const rz of ROWZ)for(let k=0;k<36;k++)if(rnd()<.42)car(-49+k*2.8,rz,(rz===37.75||rz===55.75)?Math.PI:0);
+const yel=M({color:0xf2b200,roughness:.45,metalness:.2}),busRoof=M({color:0xf1eee4,roughness:.5});
+function bus(x,z){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=Math.PI/2;
+ box(2.5,2.3,11,yel,0,1.75,0,g);box(2.54,.78,9.4,carGlass,0,2.25,-.3,g);box(2.4,.16,10.8,busRoof,0,2.97,0,g);
+ box(2.3,1.2,1.6,yel,0,1.2,6.3,g);box(2.32,.5,.1,carGlass,0,2.4,5.52,g);box(2.62,.28,11.6,darkMat,0,.7,.3,g);
+ for(const az of[-3.6,4.4]){const a=cyl(.5,.5,2.6,tire,0,.5,az,g,16);a.rotation.z=Math.PI/2}scene.add(g)}
+bus(-44,25);bus(-28,25);bus(-12,25);
+const poleMat=M({color:0x8d9196,metalness:.7,roughness:.4}),lamp=M({color:0xfff6e0,emissive:0xfff2d0,emissiveIntensity:.4});
+for(const z of[40.5,58.5])for(const x of[-42,0,42]){cyl(.12,.16,9,poleMat,x,4.5,z,scene,10);box(1.6,.12,.25,poleMat,x+.8,9,z,scene);box(.9,.18,.5,lamp,x+1.5,8.9,z,scene)}
+
+/* ---------- trees (instanced) ---------- */
+let leafGeo=new THREE.IcosahedronGeometry(1,3);leafGeo.deleteAttribute('normal');leafGeo.deleteAttribute('uv');leafGeo=mergeVertices(leafGeo);
+{const p=leafGeo.attributes.position;for(let i=0;i<p.count;i++){const v=new THREE.Vector3().fromBufferAttribute(p,i);const k=1+.16*Math.sin(v.x*5.1+1.3)*Math.sin(v.y*4.7)*Math.sin(v.z*5.3+.7)+.06*Math.sin(v.x*13+v.z*11);p.setXYZ(i,v.x*k,v.y*k,v.z*k)}leafGeo.computeVertexNormals()}
+const trunkGeo=new THREE.CylinderGeometry(.16,.28,1,7).translate(0,.5,0);
+const TR=[],LV=[];
+function tree(x,z,s){const h=(2.4+rnd()*1.2)*s;TR.push(new THREE.Matrix4().compose(new THREE.Vector3(x,0,z),new THREE.Quaternion(),new THREE.Vector3(s,h+1.6*s,s)));
+ const hue=.22+rnd()*.07,n=4+(rnd()*3|0);for(let i=0;i<n;i++){const r=(1.3+rnd()*1.1)*s;const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd()*6,rnd()*6,rnd()*6));
+  LV.push({m:new THREE.Matrix4().compose(new THREE.Vector3(x+(rnd()-.5)*2.2*s,h+1.4*s+rnd()*2.2*s,z+(rnd()-.5)*2.2*s),q,new THREE.Vector3(r,r*.85,r)),c:new THREE.Color().setHSL(hue+(rnd()-.5)*.03,.42+rnd()*.15,.13+rnd()*.08)})}}
+const rects=ALL.map(b=>{const sw=Math.abs(Math.sin(b.rot))>.5;const hw=(sw?b.d:b.w)/2+5,hd=(sw?b.w:b.d)/2+5;return[b.x-hw,b.x+hw,b.z-hd,b.z+(sw?hd:hd+5)]});
+const clear=(x,z)=>!rects.some(r=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3])&&!(x>-66&&x<66&&z>16&&z<70)&&Math.hypot(x-FX,z-FZ)>4;
+let tries=0;while(TR.length<95&&tries++<2000){const a=rnd()*Math.PI*2,r=72+rnd()*95,x=Math.cos(a)*r,z=-12+Math.sin(a)*r;if(clear(x,z))tree(x,z,1+rnd()*.55)}
+for(const[x,z]of[[-20,-12],[21,-11],[-22,-36],[23,-37],[-9,-33],[10,-15],[-12,-8],[14,-33]])tree(x,z,.8+rnd()*.3);
+for(let x=-56;x<=56;x+=14)tree(x+rnd()*2,71.5,.9);
+const trunkIM=new THREE.InstancedMesh(trunkGeo,M({color:0x5b4332,roughness:1}),TR.length);TR.forEach((m,i)=>trunkIM.setMatrixAt(i,m));trunkIM.castShadow=trunkIM.receiveShadow=true;scene.add(trunkIM);
+const leafIM=new THREE.InstancedMesh(leafGeo,M({color:0xffffff,roughness:.95,envMapIntensity:.45}),LV.length);LV.forEach((o,i)=>{leafIM.setMatrixAt(i,o.m);leafIM.setColorAt(i,o.c)});leafIM.castShadow=leafIM.receiveShadow=true;scene.add(leafIM);
+
+/* ---------- commit windows ---------- */
+scene.updateMatrixWorld(true);
+const _m=new THREE.Matrix4();
+function inst(list,geo,mat,col){const im=new THREE.InstancedMesh(geo,mat,list.length);list.forEach((o,i)=>{im.setMatrixAt(i,_m.multiplyMatrices(o.g.matrixWorld,o.m));if(col)im.setColorAt(i,col())});im.receiveShadow=true;scene.add(im)}
+inst(WIN.frame,new THREE.BoxGeometry(1.9,1.8,.1),frameMat);
+inst(WIN.glass,new THREE.BoxGeometry(1.7,1.6,.02),glassMat,()=>new THREE.Color(rnd()<.22?0x8f8a7e:rnd()<.5?0x1d2831:0x27333d));
+inst(WIN.mull,new THREE.BoxGeometry(.07,1.6,.04),frameMat);
+inst(WIN.tran,new THREE.BoxGeometry(1.7,.06,.04),frameMat);
+inst(WIN.sill,new THREE.BoxGeometry(2.1,.12,.24),concMat);
+
+/* ---------- UI ---------- */
+const $=s=>document.querySelector(s);
+const pinsEl=$('#pins'),chipsEl=$('#chips'),panel=$('#panel'),pbody=$('#pbody');
+ALL.forEach(b=>{
+ const p=document.createElement('button');p.className='pin';p.style.setProperty('--c',b.color);p.textContent=b.id==='office'?'Main office':b.name;p.dataset.id=b.id;pinsEl.append(p);blds[b.id].pin=p;
+ const c=document.createElement('button');c.className='chip-b';c.style.setProperty('--c',b.color);c.dataset.id=b.id;c.setAttribute('aria-pressed','false');c.innerHTML='<i></i>';c.append(b.id==='office'?'How it works':b.name);chipsEl.append(c);blds[b.id].chip=c});
+pinsEl.addEventListener('click',e=>{const id=e.target.closest('.pin')?.dataset.id;if(id)select(id)});
+chipsEl.addEventListener('click',e=>{const id=e.target.closest('.chip-b')?.dataset.id;if(id)select(id)});
+$('#close').addEventListener('click',()=>select(null));
+
+const tot=(b,k)=>DOM.reduce((s,d)=>s+b.c[d][k],0);
+let tab='L',cur=null;
+function bandHTML(b){
+ const i=BANDS.indexOf(b),prev=BANDS[i-1],next=BANDS[i+1];
+ return `<p class="kick" style="--c:${b.color}">${b.tag}</p><h2>${b.name}</h2><p class="meta">${tot(b,0)} items · ${tot(b,1)} score points · ${b.floors}-storey wing</p>
+ <button class="go" data-practice="${b.id}" style="--c:${b.color}"><span><b>Enter the practice room</b><small>${PR[b.id].length} items in the test's own formats</small></span><em>${nDone(b.id)}/${PR[b.id].length} done</em></button>
+ <div class="bars">${DOM.map(k=>`<div class="bar"><span>${DN[k]}</span><i><b style="width:${b.c[k][0]/38*100}%;background:${DC[k]}"></b></i><em>${b.c[k][0]} <small>items</small> · ${b.c[k][1]} <small>pts</small></em></div>`).join('')}</div>
+ <div class="tabs" role="tablist">${DOM.map(k=>`<button role="tab" data-k="${k}" style="--d:${DC[k]}" aria-selected="${k===tab}">${DN[k]}</button>`).join('')}</div>
+ <ul class="tasks" style="--d:${DC[tab]}">${b.t[tab].map(s=>{const[n,d]=s.split('|');return`<li><b>${n}</b><span>${d}</span></li>`}).join('')}</ul>
+ <div class="sub">${b.sub[tab].split(' ').map(c=>`<span>${c} · ${STD[parseInt(c)-1]}</span>`).join('')}</div>
+ <p class="note">${b.note}</p>
+ <div class="nav"><button data-go="${prev?prev.id:'office'}">← ${prev?prev.name:'Main office'}</button>${next?`<button data-go="${next.id}">${next.name} →</button>`:''}</div>`}
+function officeHTML(){
+ return `<p class="kick" style="--c:${OFFICE.color}">${OFFICE.tag}</p><h2>How the ELPA21 summative works</h2><p class="meta">Six grade bands, four domains, scored separately.</p><p class="note" style="margin:0 0 14px">Practice completed across all wings: <b>${totalDone()} of ${TOTAL}</b> items. Each wing has a practice room with two items per domain.</p>
+ <ul class="tasks" style="--d:${OFFICE.color}">
+ <li><b>Four separate domain tests</b><span>Listening, Reading, Speaking and Writing, all taken on a computer, one opportunity per school year.</span></li>
+ <li><b>No time limit</b><span>The tests are untimed. Students can be exempted from up to three domains.</span></li>
+ <li><b>Who scores what</b><span>Listening and Reading are machine-scored. Speaking and Writing responses are scored by human raters with holistic rubrics.</span></li>
+ <li><b>Recording speech</b><span>Students can start, stop, replay and re-record speaking answers with no limit.</span></li>
+ <li><b>Comprehension score</b><span>Listening and Reading combined.</span></li></ul>
+ <h3 class="sec">Proficiency determination</h3><p class="meta" style="margin:0 0 8px">Each domain is reported at Levels 1–5.</p>
+ <div class="lvl"><div style="--c:#e4572e"><b>Emerging</b>: Level 1 or 2 in all four domains.</div><div style="--c:#f3a712"><b>Progressing</b>: above Level 2 in at least one domain, but not yet Proficient.</div><div style="--c:#1f9e89"><b>Proficient</b>: Level 4 or 5 in every domain, so the student can be considered for exit.</div></div>
+ <h3 class="sec">Every wing at a glance</h3>
+ <div class="scroll"><table><thead><tr><th>Band</th><th>L</th><th>R</th><th>S</th><th>W</th><th>Items</th><th>Pts</th></tr></thead><tbody>${BANDS.map(b=>`<tr><td>${b.name}</td>${DOM.map(k=>`<td>${b.c[k][0]}</td>`).join('')}<td>${tot(b,0)}</td><td>${tot(b,1)}</td></tr>`).join('')}</tbody></table></div>
+ <h3 class="sec">The 10 ELP standards behind the subclaims</h3>
+ <p class="meta" style="margin:0 0 6px">A subclaim like “4W” means Standard 4, Writing.</p>
+ <ol>${STD.map(s=>`<li>${s}</li>`).join('')}</ol>
+ <div class="nav"><button data-go="k">Start the tour: Kindergarten →</button></div>
+ <p class="src">Item and point counts are from the 2020–21 online summative forms (ELPA21 technical report). Task types and subclaims are from the ELPA test specifications, which are based on consortium items. Blueprints can change, so check MDE's current ELPA21 materials before quoting numbers.
+ <br><a href="https://wvde.us/media/2823/elpa212020-21technicalreportpart-iisummative">2020–21 technical report</a> · <a href="https://www.oregon.gov/ode/educator-resources/assessment/Documents/elpa21testspecsg9-12.pdf">Test specs (9–12)</a> · <a href="https://www.oregon.gov/ode/educator-resources/assessment/Documents/elpa21testspecsgK.pdf">Test specs (K)</a></p>`}
+function render(){if(!cur)return;pbody.innerHTML=cur==='office'?officeHTML():bandHTML(blds[cur].b)}
+pbody.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){tab=t.dataset.k;render();return}const g=e.target.closest('[data-go]');if(g)select(g.dataset.go);const pr=e.target.closest('[data-practice]');if(pr)openP(pr.dataset.practice)});
+
+/* ---------- practice items (original, modeled on ELPA21 task types) ---------- */
+const PR={
+k:[
+{d:'L',k:'Listen and Match',sc:'8L',type:'pick',prompt:'Listen. Tap the picture you hear.',audio:'cat.',opts:['ball','cat','sun'],a:1},
+{d:'L',k:'Short Conversation',sc:'2L',type:'pick',prompt:'Listen to the friends. What do they like to eat?',audio:'Girl: I like apples. Boy: Me too! I eat an apple every day. What do they like to eat?',opts:['fish','book','apple'],a:2},
+{d:'R',k:'Read and Match',sc:'8R',type:'pick',prompt:'Read the word. Tap the picture that matches.',word:'sun',opts:['sun','tree','house'],a:0},
+{d:'R',k:'Read and Match',sc:'1R',type:'pick',prompt:'Read the sentence. Tap the picture that matches.',word:'I see a fish.',opts:['cat','fish','book'],a:1},
+{d:'S',k:'Classroom Tableau',sc:'3S',type:'speak',prompt:'Look at the picture. What is it? What do you do with it?',audio:'Look at the picture. What is it? What do you do with it?',icons:['book'],frames:['This is a ___.','I use it to ___.'],checks:['I named the thing.','I said what I do with it.','I spoke in a full sentence.']},
+{d:'S',k:'Observe and Report',sc:'5S',type:'speak',prompt:'Listen to the steps. Then tell them back: first, next, last.',audio:'First, put a seed in the dirt. Next, give it water. Last, a little plant grows.',frames:['First, ___.','Next, ___.','Last, ___.'],checks:['I said what happened first.','I said what happened next.','I said what happened last.']},
+{d:'W',k:'Word Builder',sc:'10W',type:'spell',icon:'cat',word:'cat',m:1,letters:['o','a','u'],prompt:'Drag the missing letter into the word.'},
+{d:'W',k:'Sentence Builder',sc:'3W',type:'order',icon:'ball',sentence:'I see a big ball.',prompt:'Put the words in order to tell about the picture.'}],
+g1:[
+{d:'L',k:'Short Conversation',sc:'2L',type:'mc',prompt:'Listen to the conversation.',audio:'Teacher: Please get your crayons. Student: Where are they? Teacher: They are in the blue box on the shelf.',q:'Where are the crayons?',opts:['In the blue box','On the desk','In a red bag'],a:0},
+{d:'L',k:'Teacher Presentation',sc:'1L',type:'mc',prompt:'Listen to the teacher.',audio:'Frogs start as tiny eggs in the water. The eggs hatch into tadpoles. Then the tadpoles grow legs and turn into frogs.',q:'What comes right after the eggs?',opts:['Frogs','Tadpoles','Legs'],a:1},
+{d:'R',k:'Read-Along Sentence',sc:'8R',type:'tap',prompt:'Listen. Tap the word you hear.',audio:'bird',text:'The red bird sat on the fence.',a:2},
+{d:'R',k:'Short Correspondence',sc:'2R',type:'mc',prompt:'Read the note.',text:'Dear Sam,\nCan you come to my party on Saturday? We will eat cake and play games.\nYour friend,\nLily',q:'When is the party?',opts:['Friday','Saturday','Sunday'],a:1},
+{d:'S',k:'Picture Description',sc:'3S',type:'speak',prompt:'What is silly in this picture? Tell why.',audio:'What is silly in this picture? Tell why.',icons:['fishtree'],frames:['The ___ is in the ___.','That is silly because ___.'],checks:['I said what is silly.','I said why it is silly.','I spoke in full sentences.']},
+{d:'S',k:'Opinion',sc:'4S',type:'speak',prompt:'Which pet would you like, a cat or a fish? Tell why.',audio:'Which pet would you like, a cat or a fish? Tell why.',icons:['cat','fish'],frames:['I would like a ___ because ___.'],checks:['I chose one pet.','I gave a reason with “because”.']},
+{d:'W',k:'Word Builder',sc:'10W',type:'spell',icon:'fish',word:'fish',m:1,letters:['e','i','a'],prompt:'Drag the missing letter into the word.'},
+{d:'W',k:'Sentence Builder',sc:'3W',type:'order',icon:'cat',sentence:'The cat is on the bed.',prompt:'Put the words in order to make a sentence.'}],
+g23:[
+{d:'L',k:'Long Conversation',sc:'2L',type:'mc',prompt:'Listen to Leo and Ana.',audio:'Leo: Are you going to the library after school? Ana: Yes. I need a book about sharks for my report. Leo: I read one last week. It is called Ocean Hunters. Ana: Great, I will look for it. Thanks!',q:'Why is Ana going to the library?',opts:['To return a book','To find a book for her report','To meet her teacher'],a:1},
+{d:'L',k:'Academic Presentation',sc:'1L',type:'mc',prompt:'Listen to the teacher’s lesson.',audio:'Today we will learn how rain forms. First, the sun warms water in lakes and oceans. The water turns into a gas called water vapor and rises into the sky. Up high, the air is cold, so the vapor turns into tiny drops that make clouds. When the drops get heavy, they fall as rain.',q:'Why do the drops fall as rain?',opts:['The sun gets hot','They get heavy','The clouds move away'],a:1},
+{d:'R',k:'Procedural Text Set',sc:'1R',type:'mc',prompt:'Read the directions.',text:'How to Plant a Bean\n1. Fill a cup with soil.\n2. Push the bean into the soil.\n3. Water the soil.\n4. Put the cup in a sunny window.',q:'What do you do right after you push the bean into the soil?',opts:['Fill a cup with soil','Water the soil','Put the cup in a window'],a:1},
+{d:'R',k:'Literary Set',sc:'1R',type:'mc',prompt:'Read the story.',text:'Maya could not find her blue mitten after recess. She looked under the slide and behind the swings. Her hands were cold. Then her teacher pointed to the lost-and-found box. Maya looked inside and saw her mitten on top. She pulled it on and smiled.',q:'How does Maya feel at the end?',opts:['Happy','Angry','Sleepy'],a:0},
+{d:'S',k:'Compare Pictures',sc:'3S',type:'speak',prompt:'Tell one way the pictures are the same and one way they are different.',text:'Picture A: A park in summer. Children swim in the pond. The trees are green.\nPicture B: The same park in winter. The pond is frozen. Children skate. The trees have snow.',frames:['Both pictures show ___.','In Picture A, ___, but in Picture B, ___.'],checks:['I told one way they are the same.','I told one way they are different.','I used “both” or “but”.']},
+{d:'S',k:'Opinion',sc:'4S',type:'speak',prompt:'Your class can visit the zoo or the science museum. Which is better? Give two reasons.',audio:'Your class can visit the zoo or the science museum. Which is better? Give two reasons.',frames:['I think the ___ is better.','One reason is ___.','Another reason is ___.'],checks:['I gave my opinion.','I gave two reasons.']},
+{d:'W',k:'Picture Caption',sc:'3W',type:'write',icon:'house',prompt:'Type one sentence about the picture.',min:5,checks:[['Starts with a capital letter','^\\s*[A-Z]'],['Ends with a period, question mark or exclamation point','[.!?]\\s*$']],bank:['house','roof','door','red','blue'],model:'The house has a red roof and a blue door.'},
+{d:'W',k:'Write an Opinion',sc:'4W',type:'write',text:'Your pen pal wrote: “My favorite season is fall. What is your favorite season? Why?”',prompt:'Write back. Tell your favorite season and give two reasons.',min:25,checks:[['Names a season','\\b(spring|summer|fall|autumn|winter)\\b'],['Gives a reason (because, since)','\\b(because|since)\\b'],['Gives a second reason (also, another)','\\b(also|another|and I like|too)\\b']],model:'Dear pen pal, My favorite season is summer. I like summer because there is no school and I can swim at the pool. I also like it because my family has picnics in the park. What do you do in the fall? Your friend, Kim'}],
+g45:[
+{d:'L',k:'Student Discussion',sc:'6L',type:'mc',prompt:'Listen to two students share opinions.',audio:'Ana: I think our school should have a longer recess. Kids need time to move, and then we can focus better in class. Ben: I think recess is long enough. If it gets longer, we will have less time for science, and science is my favorite.',q:'What reason does Ana give for a longer recess?',opts:['Science is her favorite subject','Moving helps kids focus in class','Recess is already long enough','The playground is new'],a:1},
+{d:'L',k:'Listen for Information',sc:'5L',type:'mc',prompt:'Listen to the class report.',audio:'Our class counted birds at the feeder. On Monday we saw twelve birds. On Tuesday it rained, and we saw only eight. On Wednesday the sun came out, and we counted fifteen birds.',q:'Which day had the most birds?',opts:['Monday','Tuesday','Wednesday'],a:2},
+{d:'R',k:'Short Informational Set',sc:'1R',type:'mc',prompt:'Read the text.',text:'Magnets pull on objects made of iron or steel. A paper clip will jump to a magnet, but a penny or a plastic spoon will not. Every magnet has two ends, called poles. Opposite poles pull together, but matching poles push apart. People use magnets in refrigerator doors, speakers and even trains.',q:'What is the main idea of the text?',opts:['Plastic spoons are not magnetic','Magnets pull certain metals and have poles that push or pull','Trains use magnets to go fast','A penny is made of steel'],a:1},
+{d:'R',k:'Extended Literary Set',sc:'1R',type:'mc',prompt:'Read the story.',text:'Jamal practiced his speech every night for a week. On the day of the class election, his hands shook as he walked to the front of the room. He looked at his notes, took a deep breath and began. By the end, his classmates were clapping. Jamal didn’t win, but as he sat down his friend whispered, “That was the best speech.” Jamal grinned all the way home.',q:'Why did Jamal grin all the way home?',opts:['He won the election','He was proud of how he gave his speech','He forgot his notes','His hands were shaking'],a:1},
+{d:'S',k:'Analyze a Visual',sc:'4S',type:'speak',chart:{title:'Favorite Friday lunch (votes)',rows:[['Pizza',12],['Tacos',9],['Salad',4]]},prompt:'Explain what the chart shows. Then say which lunch the cafeteria should serve on Friday and give two reasons.',frames:['The chart shows ___.','Most students voted for ___.','The cafeteria should serve ___ because ___. Also, ___.'],checks:['I explained the chart.','I gave my choice.','I gave two reasons.']},
+{d:'S',k:'Language Arts Presentation',sc:'3S',type:'speak',prompt:'Listen to the book report. What lesson does Rosa learn? Use a detail from the story.',audio:'My book report is about a story called The Kite. A girl named Rosa builds a kite with her grandfather. The first kite breaks, and Rosa wants to quit. Her grandfather helps her fix it, and the second kite flies high over the hill.',frames:['Rosa learns that ___.','In the story, ___.'],checks:['I named the lesson.','I gave a detail from the story.']},
+{d:'W',k:'Discrete Editing',sc:'10W',type:'drop',prompt:'Choose the word that correctly completes each blank.',text:'Yesterday my family {go|went*|goes} to the lake. We {was|were*|is} very excited. My brother caught {a*|an|is} big fish, and everyone {cheer|cheering|cheered*}.'},
+{d:'W',k:'Writing Questions',sc:'2W',type:'qs',text:'Announcement: “On Friday, firefighter Ms. Reyes will visit our school to talk about her job and fire safety.”',prompt:'Write three questions you would ask Ms. Reyes.',model:['How did you become a firefighter?','What is the hardest part of your job?','What should we do if there is a fire at home?']}],
+g68:[
+{d:'L',k:'Academic Debate',sc:'6L',type:'mc',prompt:'Listen to the debate.',audio:'Speaker one: Our school should require uniforms. Uniforms save families money, because students do not need many new outfits. Speaker two: I disagree. A survey of our students found that seventy percent feel uniforms would stop them from expressing who they are. Students learn better when they feel comfortable.',q:'What evidence does the second speaker use?',opts:['The cost of new outfits','A survey of students','An interview with a teacher','Test scores from another school'],a:1},
+{d:'L',k:'Academic Lecture',sc:'8L',type:'mc',prompt:'Listen to the lecture.',audio:'When water in a puddle is heated by the sun, the molecules move faster and some escape into the air as a gas. This process is called evaporation. Later, when the gas cools high in the atmosphere, it changes back into liquid droplets. That process is condensation.',q:'In the lecture, what does “evaporation” mean?',opts:['Water changing from a gas to a liquid','Liquid water changing into a gas','Water freezing into ice','Rain falling from clouds'],a:1},
+{d:'R',k:'Argument and Support Essay Set',sc:'5R',type:'tap',sent:true,prompt:'Read the student’s argument. Tap the sentence that gives the strongest evidence for the claim.',text:'Our town should build a community garden. Gardens make neighborhoods look nicer. A study in our county found that families who live near community gardens eat 40% more vegetables. Some people worry about the cost. However, local businesses have offered to donate seeds and tools.',a:2},
+{d:'R',k:'Extended Informational Set',sc:'1R',type:'mc',prompt:'Read the lab report and the data.',text:'Ms. Ortiz’s class tested how water temperature affects how fast sugar dissolves. They stirred one spoonful of sugar into cups of water at three temperatures and timed how long the sugar took to disappear.',chart:{title:'Time for sugar to dissolve (seconds)',rows:[['Cold (10 °C)',95],['Room (22 °C)',60],['Warm (40 °C)',25]]},q:'Which conclusion do the data support?',opts:['Sugar dissolves faster in warmer water','Sugar dissolves faster in colder water','Temperature does not change the time','Stirring slows dissolving'],a:0},
+{d:'S',k:'Analyze a Visual and a Claim',sc:'4S',type:'speak',chart:{title:'Average sleep on school nights (hours)',rows:[['Under 1 hr of screens',8.6],['1–3 hrs of screens',7.9],['Over 3 hrs of screens',6.8]]},prompt:'A classmate claims: “Using screens at night has no effect on sleep.” Summarize the chart. Then agree or disagree with the claim and give two reasons.',frames:['The chart shows ___.','I disagree / agree with the claim because ___.','Another reason is ___.'],checks:['I summarized the chart.','I clearly agreed or disagreed.','I gave two reasons using the data.']},
+{d:'S',k:'Observe and Report',sc:'5S',type:'speak',prompt:'Listen to the science demonstration. Retell the steps in order.',audio:'First, the scientist pours vinegar into a bottle. Next, she puts baking soda inside a balloon. Then she stretches the balloon over the top of the bottle and lifts it so the baking soda falls in. Finally, the mixture bubbles and the balloon fills with gas.',frames:['First, ___. Next, ___.','Then, ___. Finally, ___.'],checks:['I told all four steps.','I kept the steps in order.','I used sequence words.']},
+{d:'W',k:'Discrete Editing',sc:'10W',type:'drop',prompt:'Choose the word that correctly completes each blank.',text:'Each of the students {have|has*|having} a locker. Marcus and {I*|me|myself} share one near the gym. {Because*|However|Unless} it is close to the gym, we are never late for PE.'},
+{d:'W',k:'Construct a Claim',sc:'4W',type:'write',prompt:'Some people think middle school should start one hour later. Do you agree or disagree? Write a paragraph that states your claim and supports it with two reasons and examples.',min:60,checks:[['States a claim (agree, disagree, should)','\\b(agree|disagree|should|believe)\\b'],['Gives reasons or examples (because, for example)','\\b(because|since|for example|for instance)\\b'],['Uses a transition (also, another, finally)','\\b(also|in addition|another|furthermore|finally|first|second)\\b']],model:'I agree that middle school should start one hour later. First, many students are tired in the morning because they stay up late finishing homework or helping at home. For example, in my first class, several students fall asleep. Another reason is safety. In winter, students wait for the bus in the dark. If school started later, we would be more awake and safer, so we would learn more.'}],
+g912:[
+{d:'L',k:'Short Conversation',sc:'2L',type:'mc',prompt:'Listen to the student and the counselor.',audio:'Student: Hi, Mr. Patel. I want to switch from Chemistry to Environmental Science. Counselor: Can I ask why? Student: I want to study agriculture after graduation, and Environmental Science covers soil and water. Counselor: That makes sense. Just remember you still need one more lab science to graduate, and both classes count.',q:'Why does the student want to change classes?',opts:['Chemistry is too difficult','The class connects to her plans to study agriculture','She needs one more lab science','Her friend is in Environmental Science'],a:1},
+{d:'L',k:'Academic Lecture',sc:'1L',type:'mc',prompt:'Listen to the lecture.',audio:'Let us look at supply and demand. When a new phone comes out, many people want it, but stores have only a few. High demand and low supply push the price up. Months later, factories have produced millions, and fewer people are rushing to buy. Supply is high, demand is lower, and the price drops.',q:'According to the lecture, what happens to the price when supply rises and demand falls?',opts:['It goes up','It goes down','It stays the same','Stores stop selling the phone'],a:1},
+{d:'R',k:'Short Paragraphs',sc:'8R',type:'mc',prompt:'Read the paragraph.',text:'During photosynthesis, plants use energy from sunlight to turn water and carbon dioxide into glucose, a sugar the plant uses for food. Oxygen is released as a by-product. Because of this process, forests and ocean algae supply much of the oxygen that animals breathe.',q:'What does “by-product” most likely mean?',opts:['The main goal of a process','Something extra made along with the main product','A type of sugar','Energy from sunlight'],a:1},
+{d:'R',k:'Argument and Support Essay Set',sc:'6R',type:'tap',sent:true,prompt:'Tap the sentence where the writer presents a counterclaim (the other side).',text:'Our district should replace printed textbooks with digital ones. Digital books can be updated every year, so students always have current information. They also weigh nothing, which protects students’ backs. Critics argue that screens cause eye strain and distraction. Yet built-in tools like night mode and focus settings can reduce these problems.',a:3},
+{d:'S',k:'Language Arts Presentation',sc:'3S',type:'speak',prompt:'Listen to the presentation. How does Elena change from the beginning to the end of the story? What causes the change?',audio:'In the short story The Bridge, Elena refuses to speak English at her new school because she is afraid of making mistakes. One day a classmate falls on the stairs, and Elena is the only one who saw what happened. She explains it to the nurse in English, slowly but clearly. Afterward, she begins answering questions in class.',frames:['At the beginning, Elena ___.','The turning point is when ___.','By the end, she ___, which shows ___.'],checks:['I described Elena at the beginning.','I named the event that changes her.','I explained what the change shows.']},
+{d:'S',k:'Analyze a Visual and a Claim',sc:'4S',type:'speak',chart:{title:'Share of state electricity from renewables (%)',rows:[['2015',9],['2019',14],['2023',22]]},prompt:'Summarize the chart. A student claims: “Renewable energy will never be an important part of our power supply.” Use the data to support or refute the claim.',frames:['The chart shows that ___.','Between 2015 and 2023, ___.','This refutes / supports the claim because ___.'],checks:['I summarized the trend.','I used at least one number.','I clearly supported or refuted the claim.']},
+{d:'W',k:'Respond to Peer Email',sc:'2W',type:'write',text:'From: Jordan\n“Hey! Next semester I can take Robotics or Digital Art, but not both. Which one do you think I should pick, and why?”',prompt:'Reply to Jordan. State which class you prefer and support it with at least two reasons and examples.',min:50,checks:[['Names a choice','\\b(robotics|digital art|art)\\b'],['Gives a reason or example','\\b(because|since|for example|for instance)\\b'],['Gives a second reason (also, another, in addition)','\\b(also|another|in addition|plus|second)\\b']],model:'Hi Jordan, I think you should pick Robotics. First, you love solving problems, and in Robotics you build and program machines that have to work in real life. For example, my cousin’s class built a robot that sorts recycling. Another reason is that Robotics can lead to engineering jobs. You can still draw in your free time! Talk soon.'},
+{d:'W',k:'Construct a Claim',sc:'4W',type:'write',prompt:'Should high schools require 40 hours of community service to graduate? Write an essay that states your claim, supports it with reasons and evidence, and responds to the other side.',min:90,checks:[['States a claim (should, agree, believe)','\\b(should|agree|disagree|believe)\\b'],['Gives reasons or evidence','\\b(because|since|for example|for instance|evidence)\\b'],['Responds to the other side (however, although, some people)','\\b(however|although|some people|others argue|critics|on the other hand)\\b']],model:'High schools should require 40 hours of community service to graduate. Service teaches skills that classes cannot, such as teamwork and responsibility. For example, students who volunteer at a food bank learn to organize supplies and communicate with adults. Service also connects students to their community and can help them discover careers. Some people argue that students are already too busy with school, sports and jobs. However, 40 hours over four years is only about ten hours a year, and schools can count weekend and summer work. The benefits are worth the time.'}]};
+
+const ICON={apple:'<circle cx="32" cy="38" r="20" fill="#d93a2b"/><path d="M32 18c0-6 3-10 7-12" stroke="#5a3a1e" stroke-width="3" fill="none"/><path d="M34 16c6-6 14-4 16 0-6 4-12 4-16 0z" fill="#4c9a2a"/>',
+ball:'<circle cx="32" cy="32" r="24" fill="#2f6fd6"/><path d="M8 32h48M32 8c-10 8-10 40 0 48M32 8c10 8 10 40 0 48" stroke="#fff" stroke-width="3" fill="none"/>',
+cat:'<path d="M14 28 18 8l12 12h4l12-12 4 20z" fill="#f29d38"/><circle cx="32" cy="36" r="20" fill="#f29d38"/><circle cx="25" cy="33" r="3" fill="#222"/><circle cx="39" cy="33" r="3" fill="#222"/><path d="M29 41h6l-3 3z" fill="#c2185b"/><path d="M20 42H8M20 45l-11 3M44 42h12M44 45l11 3" stroke="#222" stroke-width="1.5"/>',
+sun:'<circle cx="32" cy="32" r="13" fill="#f6b91a"/><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M52 12l-6 6M12 52l6-6" stroke="#f6b91a" stroke-width="4" stroke-linecap="round"/>',
+fish:'<path d="M8 32c10-14 30-14 40 0-10 14-30 14-40 0z" fill="#1f9e89"/><path d="M46 32l12-10v20z" fill="#1f9e89"/><circle cx="18" cy="30" r="3" fill="#fff"/>',
+tree:'<rect x="28" y="38" width="8" height="20" fill="#7a5230"/><circle cx="32" cy="26" r="18" fill="#3f8a34"/>',
+book:'<path d="M8 14h22c2 0 2 2 2 2v36s0-2-2-2H8z" fill="#3c7fd9"/><path d="M56 14H34c-2 0-2 2-2 2v36s0-2 2-2h22z" fill="#5b9bea"/>',
+house:'<path d="M10 30 32 10l22 20z" fill="#c8432f"/><rect x="14" y="30" width="36" height="26" fill="#f1e3c8"/><rect x="28" y="40" width="9" height="16" fill="#2f6fd6"/>'};
+ICON.fishtree=ICON.tree+'<g transform="translate(17 12) scale(.46)">'+ICON.fish+'</g>';
+const svg=(n,cls='ic')=>`<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${ICON[n]}</svg>`;
+
+/* ---------- practice engine ---------- */
+let store={};try{store=JSON.parse(localStorage.getItem('elpa21-done')||'{}')||{}}catch(e){}
+const nDone=id=>(store[id]||[]).length, isDone=(id,i)=>(store[id]||[]).includes(i);
+const totalDone=()=>BANDS.reduce((s,b)=>s+nDone(b.id),0), TOTAL=BANDS.reduce((s,b)=>s+PR[b.id].length,0);
+function saveStore(){try{localStorage.setItem('elpa21-done',JSON.stringify(store))}catch(e){}}
+function markDone(id,i){(store[id]||(store[id]=[]));if(!store[id].includes(i)){store[id].push(i);saveStore();refreshCounts()}}
+function pinText(o){const n=o.b.id==='office'?0:nDone(o.b.id),m=o.b.id==='office'?0:PR[o.b.id].length;return (o.b.id==='office'?'Main office':o.b.name)+(n?` · ${n}/${m}`:'')}
+function refreshCounts(){for(const o of Object.values(blds))o.pin.textContent=pinText(o);if(cur)render()}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/en-US/.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const words=t=>t.trim().split(/\s+/).filter(Boolean).length;
+const units=it=>it.sent?it.text.match(/[^.!?]+[.!?]+/g).map(s=>s.trim()):it.text.split(' ');
+const blanks=it=>[...it.text.matchAll(/\{([^}]+)\}/g)].map(m=>m[1].split('|'));
+function wchecks(it,t){const r=[[`At least ${it.min} words (${words(t)} so far)`,words(t)>=it.min]];for(const[l,re]of it.checks)r.push([l,new RegExp(re,'i').test(t)]);return r}
+const qok=q=>words(q)>=3&&/\?\s*$/.test(q);
+const prac=document.getElementById('prac');let P=null;
+function initS(it){if(it.type==='order'){const n=it.sentence.split(' ').length;let p=[...Array(n).keys()];do{p.sort(()=>Math.random()-.5)}while(n>1&&p.every((v,i)=>v===i));return{pool:p,line:[]}}if(it.type==='qs')return{q:['','','']};if(it.type==='speak')return{ck:[]};if(it.type==='drop')return{v:[]};return{sel:null,txt:''}}
+function chartHTML(c){const mx=Math.max(...c.rows.map(r=>r[1]));return`<figure class="pch"><figcaption>${c.title}</figcaption>${c.rows.map(([l,v])=>`<div class="bar"><span>${l}</span><i><b style="width:${v/mx*100}%;background:var(--d)"></b></i><em>${v}</em></div>`).join('')}</figure>`}
+function itemHTML(it,s){
+ let h='';
+ if(it.audio)h+=`<div class="aud"><button data-act="say">▶ Play audio</button>${it.d==='L'||it.type==='tap'?`<details><summary>Teacher script</summary><p>${it.audio}</p></details>`:''}</div>`;
+ if(it.icons)h+=`<div class="icrow">${it.icons.map(n=>svg(n,'ic big')).join('')}</div>`;
+ if(it.icon)h+=`<div class="icrow">${svg(it.icon,'ic big')}</div>`;
+ if(it.text&&it.type!=='tap'&&it.type!=='drop')h+=`<div class="psg">${it.text.replace(/\n/g,'<br>')}</div>`;
+ if(it.chart)h+=chartHTML(it.chart);
+ if(it.word)h+=`<p class="pword">${it.word}</p>`;
+ const t=it.type;
+ if(t==='mc')h+=`<p class="pq">${it.q}</p><div class="opts">${it.opts.map((o,i)=>`<button class="opt ${s.sel===i?'sel':''}" data-o="${i}"><span>${'ABCD'[i]}</span>${o}</button>`).join('')}</div>`;
+ if(t==='pick')h+=`<div class="picks">${it.opts.map((o,i)=>`<button class="opt pk ${s.sel===i?'sel':''}" data-o="${i}" aria-label="${o}">${svg(o,'ic big')}</button>`).join('')}</div>`;
+ if(t==='tap')h+=`<div class="psg tapt ${it.sent?'sent':''}">${units(it).map((u,i)=>`<button class="tw ${s.sel===i?'sel':''}" data-o="${i}">${u}</button>`).join(' ')}</div>`;
+ if(t==='spell'){const w=it.word.split('');h+=`<p class="pword spell">${w.map((c,i)=>i===it.m?`<span class="slot">${s.sel??''}</span>`:c).join('')}</p><div class="tiles">${it.letters.map(l=>`<button class="tile ${s.sel===l?'sel':''}" data-l="${l}">${l}</button>`).join('')}</div>`}
+ if(t==='order'){const tk=it.sentence.split(' ');h+=`<div class="line" aria-label="Your sentence">${s.line.length?s.line.map(i=>`<button class="tile" data-back="${i}">${tk[i]}</button>`).join(''):'<span class="hint">Tap the words in order.</span>'}</div><div class="tiles">${s.pool.filter(i=>!s.line.includes(i)).map(i=>`<button class="tile" data-add="${i}">${tk[i]}</button>`).join('')}</div>`}
+ if(t==='drop'){let n=0;h+=`<div class="psg drop">${it.text.replace(/\{([^}]+)\}/g,(m,g)=>{const k=n++,o=g.split('|');return`<select data-v="${k}" class="${s.bad&&s.bad.includes(k)?'bad':''}" aria-label="Blank ${k+1}"><option value="">choose</option>${o.map(x=>{x=x.replace('*','');return`<option ${s.v[k]===x?'selected':''}>${x}</option>`}).join('')}</select>`})}</div>`}
+ if(t==='write'){h+=(it.bank?`<p class="bank">Word bank: ${it.bank.map(w=>`<span>${w}</span>`).join('')}</p>`:'')+`<textarea data-w rows="${it.min>40?9:3}" placeholder="Type your answer here">${s.txt}</textarea><ul class="cl">${clHTML(wchecks(it,s.txt))}</ul>${s.ok?`<details open><summary>Model answer</summary><p>${it.model}</p></details>`:''}`}
+ if(t==='qs')h+=s.q.map((q,i)=>`<label class="ql">Question ${i+1}<input data-q="${i}" value="${q.replace(/"/g,'&quot;')}" placeholder="Type a question" autocomplete="off"></label>`).join('')+`<ul class="cl">${clHTML(s.q.map((q,i)=>[`Question ${i+1}: at least 3 words, ends with ?`,qok(q)]))}</ul>${s.ok?`<details open><summary>Sample questions</summary><p>${it.model.join('<br>')}</p></details>`:''}`;
+ if(t==='speak')h+=`<p class="tip">Say your answer out loud to a partner or your teacher. On the real test you record it.</p><div class="frames">${it.frames.map(f=>`<p>${f}</p>`).join('')}</div><p class="pq">Check yourself</p><div class="cks">${it.checks.map((c,i)=>`<button class="ck ${s.ck.includes(i)?'on':''}" data-ck="${i}" aria-pressed="${s.ck.includes(i)}"><i></i>${c}</button>`).join('')}</div>`;
+ return h}
+const clHTML=a=>a.map(([l,ok])=>`<li class="${ok?'ok':''}"><i></i>${l}</li>`).join('');
+function renderP(){
+ const b=blds[P.id].b,items=PR[P.id];
+ if(P.sum){const n=nDone(P.id),nx=BANDS[BANDS.indexOf(b)+1];prac.innerHTML=`<div class="pw" tabindex="-1" style="--c:${b.color};--d:${b.color}"><header class="ph"><div><p class="kick">${b.name} practice room</p></div><button class="x" data-act="close" aria-label="Close practice">×</button></header><div class="pbody sum"><h2>${n} of ${items.length} items complete</h2><p>${n===items.length?'Every item in this wing is done. Nice work.':'Tap a dot to go back to any item you have not finished.'}</p>${dotsHTML(items)}<div class="pf">${nx?`<button class="pri" data-act="band" data-to="${nx.id}">Go to ${nx.name}</button>`:''}<button data-act="reset">Clear this wing’s progress</button></div></div></div>`;return}
+ const it=items[P.i],s=P.st[P.i]||(P.st[P.i]=initS(it));
+ prac.innerHTML=`<div class="pw" tabindex="-1" style="--c:${b.color};--d:${DC[it.d]}"><header class="ph"><div><p class="kick">${b.name} practice room · item ${P.i+1} of ${items.length}</p><p class="ptag">${DN[it.d]} · ${it.k} · <abbr title="Standard ${parseInt(it.sc)}: ${STD[parseInt(it.sc)-1]}">${it.sc}</abbr>${isDone(P.id,P.i)?' · <b>done</b>':''}</p></div><button class="x" data-act="close" aria-label="Close practice">×</button></header>
+ ${dotsHTML(items)}<div class="pbody"><p class="pq lead">${it.prompt}</p>${itemHTML(it,s)}</div>
+ <p class="fb ${s.fb||''}" role="status">${s.msg||''}</p>
+ <footer class="pf"><button data-act="prev" ${P.i?'':'disabled'}>Back</button><button class="pri" data-act="check">${it.type==='speak'?'I said my answer':'Check'}</button><button data-act="next">${P.i<items.length-1?'Next':'Finish'}</button></footer></div>`}
+const dotsHTML=items=>`<div class="dots">${items.map((x,j)=>`<button data-j="${j}" aria-label="Item ${j+1}, ${DN[x.d]}${isDone(P.id,j)?', done':''}" class="${isDone(P.id,j)?'on':''} ${!P.sum&&j===P.i?'cur':''}" style="--d:${DC[x.d]}"></button>`).join('')}</div>`;
+function check(){const it=PR[P.id][P.i],s=P.st[P.i];let ok=false,need='';const t=it.type;
+ if(t==='mc'||t==='pick'||t==='tap'){if(s.sel==null)need='Choose an answer first.';else ok=s.sel===it.a}
+ else if(t==='spell'){if(s.sel==null)need='Choose a letter first.';else ok=s.sel===it.word[it.m]}
+ else if(t==='order'){const tk=it.sentence.split(' ');if(s.line.length<tk.length)need='Use all the words.';else ok=s.line.map(i=>tk[i]).join(' ')===it.sentence}
+ else if(t==='drop'){const bl=blanks(it);s.bad=bl.map((o,k)=>o.find(x=>x.endsWith('*')).slice(0,-1)===s.v[k]?-1:k).filter(k=>k>=0);ok=!s.bad.length}
+ else if(t==='write'){ok=wchecks(it,s.txt).every(c=>c[1]);if(!ok)need='Keep going. Finish everything on the checklist.'}
+ else if(t==='qs'){ok=s.q.every(qok);if(!ok)need='Each question needs at least 3 words and a question mark.'}
+ else if(t==='speak'){ok=s.ck.length===it.checks.length;if(!ok)need='Check each box when your answer does it.'}
+ s.ok=ok;s.fb=ok?'ok':'no';s.msg=ok?['Correct!','Great job!','You got it!','Well done!'][P.i%4]+(t==='write'||t==='qs'?' Compare with the model below.':''):(need||'Not yet. Look again and try another answer.');
+ if(ok)markDone(P.id,P.i);renderP()}
+function openP(id,i){const items=PR[id];P={id,st:{},sum:false,i:i??Math.max(0,items.findIndex((x,j)=>!isDone(id,j)))};prac.hidden=false;document.body.classList.add('pr');renderP();prac.querySelector('.pw').focus()}
+function closeP(){try{speechSynthesis.cancel()}catch(e){}prac.hidden=true;document.body.classList.remove('pr');P=null}
+prac.addEventListener('click',e=>{if(e.target===prac)return closeP();const s=P.sum?null:P.st[P.i],it=P.sum?null:PR[P.id][P.i];
+ const a=e.target.closest('[data-act]');if(a){const k=a.dataset.act;
+  if(k==='close')closeP();else if(k==='say')say(it.audio);else if(k==='check')check();
+  else if(k==='prev'){P.i--;renderP()}else if(k==='next'){try{speechSynthesis.cancel()}catch(e){}if(P.i<PR[P.id].length-1)P.i++;else P.sum=true;renderP()}
+  else if(k==='band'){const to=a.dataset.to;closeP();select(to);openP(to)}else if(k==='reset'){delete store[P.id];saveStore();refreshCounts();renderP()}return}
+ const j=e.target.closest('[data-j]');if(j){P.sum=false;P.i=+j.dataset.j;renderP();return}
+ const o=e.target.closest('[data-o]');if(o){s.sel=+o.dataset.o;s.msg='';s.fb='';if(it.type==='pick'||it.type==='tap'&&!it.sent)try{speechSynthesis.cancel()}catch(e){};renderP();return}
+ const l=e.target.closest('[data-l]');if(l){s.sel=l.dataset.l;s.msg='';renderP();return}
+ const ad=e.target.closest('[data-add]');if(ad){s.line.push(+ad.dataset.add);s.msg='';renderP();return}
+ const bk=e.target.closest('[data-back]');if(bk){s.line=s.line.filter(i=>i!==+bk.dataset.back);s.msg='';renderP();return}
+ const c=e.target.closest('[data-ck]');if(c){const i=+c.dataset.ck;s.ck=s.ck.includes(i)?s.ck.filter(x=>x!==i):[...s.ck,i];renderP()}});
+prac.addEventListener('input',e=>{if(!P||P.sum)return;const it=PR[P.id][P.i],s=P.st[P.i],t=e.target;
+ if(t.matches('[data-w]')){s.txt=t.value;prac.querySelector('.cl').innerHTML=clHTML(wchecks(it,s.txt))}
+ if(t.matches('[data-q]')){s.q[+t.dataset.q]=t.value;prac.querySelector('.cl').innerHTML=clHTML(s.q.map((q,i)=>[`Question ${i+1}: at least 3 words, ends with ?`,qok(q)]))}});
+prac.addEventListener('change',e=>{if(!P||P.sum)return;const t=e.target;if(t.matches('[data-v]')){const s=P.st[P.i];s.v[+t.dataset.v]=t.value;s.bad=(s.bad||[]).filter(k=>k!==+t.dataset.v);t.classList.remove('bad')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&P)closeP()});
+
+/* ---------- camera flights ---------- */
+let fly=null;
+function flyTo(p,t){fly={p0:camera.position.clone(),t0:controls.target.clone(),p1:p,t1:t,s:performance.now(),d:matchMedia('(prefers-reduced-motion: reduce)').matches?1:1300}}
+function viewOf(id){const o=blds[id],b=o.b,c=new THREE.Vector3(b.x,0,b.z),side=new THREE.Vector3(o.dir.z,0,-o.dir.x);const dist=Math.max(b.w,o.H*1.6)*1.15+16;
+ const narrow=innerWidth<=700,t=c.clone().addScaledVector(o.dir,b.d/2).setY(o.H*.45-(narrow?5:0));
+ const p=c.clone().addScaledVector(o.dir,b.d/2+dist).addScaledVector(side,dist*.35).setY(o.H+9);if(!narrow){p.addScaledVector(side,-dist*.25)}return[p,t]}
+function select(id){
+ cur=id;tab='L';
+ Object.values(blds).forEach(o=>o.chip.setAttribute('aria-pressed',String(o.b.id===id)));
+ if(!id){panel.hidden=true;flyTo(HOME.p.clone(),HOME.t.clone());try{history.replaceState(null,'',location.pathname)}catch(e){}return}
+ render();panel.hidden=false;panel.scrollTop=0;const[p,t]=viewOf(id);flyTo(p,t);
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+ blds[id].chip.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+
+/* ---------- picking ---------- */
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let down=null;
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+ ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);
+ const hit=ray.intersectObjects(groups,true)[0];if(!hit)return;let o=hit.object;while(o&&!o.userData.id)o=o.parent;if(o)select(o.userData.id)});
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,camera);cv.style.cursor=ray.intersectObjects(groups,true).length?'pointer':'grab'});
+
+/* ---------- loop ---------- */
+function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<700?55:45;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+const v=new THREE.Vector3(),fp=flagGeo.attributes.position;
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+let first=true;
+renderer.setAnimationLoop(now=>{
+ const t=now/1000;
+ for(let i=0;i<fp.count;i++){const x=fBase[i*3],y=fBase[i*3+1],u=(x+1.6)/3.2;fp.setZ(i,Math.sin(x*2.4-t*3.2+y*.6)*.2*u);fp.setY(i,y-u*u*.12)}
+ fp.needsUpdate=true;flagGeo.computeVertexNormals();
+ if(fly){const k=Math.min(1,(now-fly.s)/fly.d),e=ease(k);camera.position.lerpVectors(fly.p0,fly.p1,e);controls.target.lerpVectors(fly.t0,fly.t1,e);if(k>=1)fly=null}
+ controls.enabled=!fly;controls.update();
+ renderer.render(scene,camera);
+ const W=innerWidth,H=innerHeight;
+ for(const o of Object.values(blds)){v.copy(o.anchor).project(camera);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1&&!(cur&&cur!==o.b.id&&W<=700);
+  o.pin.style.display=vis?'':'none';if(vis){o.pin.style.transform=`translate(${(v.x+1)/2*W}px,${(1-v.y)/2*H}px) translate(-50%,-100%)`}}
+ if(first){first=false;const l=$('#load');l.style.opacity=0;setTimeout(()=>l.remove(),700)}
+});
+refreshCounts();
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(blds[id]&&id!==cur){if(P)closeP();select(id)}});
+const h=location.hash.slice(1);if(blds[h])setTimeout(()=>select(h),400);
+}
+</script>
+<script>addEventListener('error',e=>{const l=document.getElementById('load');if(l)l.textContent='The 3D campus could not load: '+(e.message||'script error')});</script>
+</body>
+</html>
