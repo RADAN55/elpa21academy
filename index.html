@@ -65,7 +65,7 @@ ol{margin:0;padding-left:22px;font-size:15px}
 
 .go{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:12px 16px;min-height:56px;border:0;border-radius:12px;background:var(--c);color:#fff;text-align:left;cursor:pointer;font:inherit}
 .go b{display:block;font:700 19px "Barlow Semi Condensed",sans-serif}.go small{font-size:14px;opacity:.9}.go em{font-style:normal;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:12px}
-#prac{position:fixed;inset:0;z-index:20;background:rgba(10,14,18,.55);display:grid;place-items:center;padding:16px}
+#prac{position:fixed;inset:0;z-index:30;background:rgba(10,14,18,.55);display:grid;place-items:center;padding:16px}
 #prac[hidden]{display:none}
 .pw{width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);border-radius:18px;padding:18px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.35);outline:none}
 .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -111,7 +111,81 @@ textarea:focus,.ql input:focus,select:focus{outline:3px solid var(--d);outline-o
 .pf .pri{flex:2;background:var(--d);border-color:var(--d);color:#fff}.pf button:disabled{opacity:.4;cursor:default}
 .sum h2{font:700 30px "Barlow Semi Condensed",sans-serif;margin:10px 0 4px}
 @media(max-width:700px){#prac{padding:0}.pw{max-height:100vh;height:100%;border-radius:0;padding:14px 16px calc(16px + env(safe-area-inset-bottom))}.ic.big{width:80px;height:80px}}
-@media(prefers-reduced-motion:reduce){#panel{transition:none}}
+#lec{position:fixed;inset:0;z-index:20;background:rgba(10,14,18,.55);display:grid;place-items:center;padding:16px}
+#lec[hidden]{display:none}
+.lw{width:min(900px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);border-radius:18px;padding:18px 22px 16px;box-shadow:0 20px 60px rgba(0,0,0,.35);outline:none}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px;margin:12px 0 0;padding:16px 16px 0;border-radius:14px 14px 0 0;background:linear-gradient(#3a2f2a,#231c18);border-bottom:12px solid #9a6b3f}
+.screen{--ink:#16191d;--mute:#59616b;--line:#e8e6e1;--bg:#fff;color-scheme:light;background:#fbfaf6;color:#16191d;border-radius:6px 6px 0 0;padding:16px 20px 18px;min-height:300px;box-shadow:0 0 0 5px #d9d4c8;margin:5px 5px 16px}
+.screen h3{margin:2px 0 10px;font:700 28px/1.1 "Barlow Semi Condensed",sans-serif;text-wrap:balance}
+.sn{margin:0;font-size:13px;font-weight:700;color:var(--d);text-transform:uppercase;letter-spacing:.06em}
+.podium{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+.cav{width:150px;height:auto;display:block;flex:none}.cav.sm{width:56px}
+.bubble{position:relative;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#fff;color:#16191d;font-size:14px;line-height:1.4;max-height:190px;overflow:auto;order:-1}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:#fff}
+.talk .mouth{animation:tk .18s infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes tk{to{transform:scaleY(.3)}}
+.lprog{height:6px;background:var(--line);border-radius:0 0 6px 6px;overflow:hidden}.lprog i{display:block;height:100%;background:var(--d);transition:width .3s}
+.auto{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px;color:var(--mute);min-height:32px}.auto input{width:20px;height:20px;accent-color:var(--d)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 12px}.big div{padding:10px;border-radius:10px;background:var(--line);text-align:center}.big b{display:block;font:700 34px "Barlow Semi Condensed",sans-serif;color:var(--d);font-variant-numeric:tabular-nums}.big span{font-size:14px;color:var(--mute)}
+.lb{margin:0;padding-left:22px;display:grid;gap:8px;font-size:18px}
+.lu{margin:0;padding-left:24px;columns:2;column-gap:28px;font-size:17px}.lu li{margin:0 0 6px;break-inside:avoid}
+.what{font-size:20px;margin:0 0 14px}
+.ctip{padding:12px 14px;border-left:5px solid var(--d);background:color-mix(in srgb,var(--d) 10%,#fff);border-radius:0 10px 10px 0;font-size:17px}.ctip b{display:block;font:700 14px "Source Sans 3",sans-serif;color:var(--d);text-transform:uppercase;letter-spacing:.05em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}.two div{padding:12px;border-radius:10px;border-top:5px solid var(--d);background:var(--line);font-size:16px}.two b{display:block;font-size:18px}
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center;margin-top:10px}.crew div{padding:8px 4px 0;border-radius:10px;background:var(--line);border-bottom:4px solid var(--d)}.crew .cav{margin:0 auto}.crew b{display:block;font-size:14px}.crew small{display:block;color:var(--mute);padding-bottom:6px}
+.cols{columns:2;column-gap:28px;font-size:16px}
+.screen tr.me td{font-weight:700;color:var(--d)}
+.bandpick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.bandpick button{min-width:52px;min-height:44px;border-radius:22px;border:2px solid var(--c);background:none;color:var(--ink);font:700 16px "Barlow Semi Condensed",sans-serif;cursor:pointer}.bandpick button[aria-pressed=true]{background:var(--c);color:#fff}
+.lects{display:grid;gap:8px}
+.lect{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:12px;padding:6px 12px 0 8px;min-height:64px;border:2px solid var(--line);border-left:6px solid var(--d);border-radius:12px;background:var(--bg);color:var(--ink);text-align:left;cursor:pointer;font:inherit;overflow:hidden}
+.lect .cav{width:56px;align-self:end}.lect b{display:block;font:700 18px "Barlow Semi Condensed",sans-serif}.lect small{color:var(--mute);font-size:14px}.lect em{font-style:normal;font-weight:700;font-size:14px;color:var(--d);white-space:nowrap;padding-bottom:6px}
+.go.alt{background:none;color:var(--ink);border:2px solid var(--c)}.go.alt em{background:var(--line)}
+@media(max-width:700px){#lec{padding:0}.lw{max-height:100vh;height:100%;border-radius:0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}.stage{grid-template-columns:1fr;padding:10px 10px 0}.podium{flex-direction:row;align-items:flex-end}.podium .cav{width:84px}.bubble{order:0;margin:0 0 10px;max-height:110px}.bubble::after{left:-8px;top:14px;bottom:auto;margin:0;border:8px solid transparent;border-left:0;border-right-color:#fff}.screen{min-height:0;padding:12px 14px}.screen h3{font-size:23px}.lu,.cols{columns:1}.crew{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.big b{font-size:28px}}
+#arc{position:fixed;inset:0;z-index:20;background:rgba(10,14,18,.55);display:grid;place-items:center;padding:16px}#arc[hidden]{display:none}
+.plan{padding:12px 14px;border-radius:12px;background:var(--line);margin:0 0 14px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pgrid .wide{grid-column:1/-1}
+.pgrid label,.lvgrid label{display:grid;gap:3px;font-size:14px;font-weight:600}
+.plan input,.plan select{min-height:40px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "Source Sans 3",sans-serif;padding:4px 8px;width:100%}
+.lvgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.lvgrid label{border-top:4px solid var(--d);padding-top:4px}
+.det{margin:10px 0 0;font-size:17px}
+.focus div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-left:5px solid var(--d);background:var(--bg);border-radius:8px;margin-bottom:6px;flex-wrap:wrap}
+.focus button{min-height:40px;padding:0 12px;margin-left:6px;border-radius:20px;border:2px solid var(--d);background:none;color:var(--ink);font:600 14px "Source Sans 3",sans-serif;cursor:pointer}
+.send{display:inline-flex;align-items:center;justify-content:center;flex:1;min-height:48px;padding:0 16px;border-radius:12px;background:#1e8a4c;color:#fff;font:700 16px "Source Sans 3",sans-serif;text-decoration:none;text-align:center}
+.pf .tryb{background:var(--d);border-color:var(--d);color:#fff}
+.rec{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--line)}
+.rec button{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#c0392b;color:#fff;font:700 16px "Source Sans 3",sans-serif;cursor:pointer}.rec button.on{background:var(--ink);color:var(--bg)}
+.live{color:#c0392b;font-weight:700;animation:bl 1s infinite}@keyframes bl{50%{opacity:.3}}
+.rec audio{height:40px;max-width:100%}.trn{flex-basis:100%;margin:0}
+.ahud{display:flex;gap:10px;justify-content:space-between;align-items:baseline;margin-top:8px;font:600 16px "Barlow Semi Condensed",sans-serif}.ahud b{font-size:28px;font-variant-numeric:tabular-nums}
+.tbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 10px}.tbar i{display:block;height:100%;background:var(--c)}
+.dtag{display:inline-block;padding:2px 10px;border-radius:10px;background:var(--d);color:#fff;font-weight:700;font-size:13px}
+.opt.ok{border-color:#1e8a4c;background:color-mix(in srgb,#1e8a4c 14%,var(--bg))}.opt.no{border-color:#c0392b;background:color-mix(in srgb,#c0392b 10%,var(--bg))}
+.lbt td:nth-child(2),.lbt th:nth-child(2){text-align:left}
+#notes{--ink:#16191d;--mute:#59616b;--line:#e3e6ea;--bg:#fff;color-scheme:light;position:fixed;inset:0;z-index:40;background:#e9e6df;overflow:auto;padding:16px;color:#16191d}#notes[hidden]{display:none}
+.nbar{position:sticky;top:-16px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px;margin:-16px -16px 12px;background:#e9e6df;z-index:1}.nbar small{flex-basis:100%;text-align:center;color:#59616b}
+.nbar button{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#16191d;color:#fff;font:700 15px "Source Sans 3",sans-serif;cursor:pointer}
+.sheet{max-width:8.5in;margin:0 auto;background:#fff;color:#16191d;padding:.5in;box-shadow:0 6px 24px rgba(0,0,0,.15);font-size:11pt;line-height:1.35}
+.sheet h1{font:700 26pt/1.05 "Barlow Semi Condensed",sans-serif;margin:2px 0 4px}.sheet .meta{margin:0}
+.nh{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:3px solid #16191d;padding-bottom:8px;margin-bottom:10px}
+.qr{width:1.1in;text-align:center;flex:none}.qr svg{width:1.1in;height:1.1in;display:block}.qr small{font-size:8pt;color:#59616b;word-break:break-all}
+.nt{width:100%;font-size:10.5pt;margin-bottom:10px}.nt th,.nt td{padding:4px;border-bottom:1px solid #ccc;text-align:left}
+.ncols{columns:2;column-gap:.3in}.ncols section{break-inside:avoid;margin:0 0 10px}
+.ncols h2{font:700 14pt "Barlow Semi Condensed",sans-serif;margin:0 0 4px;color:var(--d);border-bottom:2px solid var(--d)}
+.ncols ul{margin:0;padding-left:16px}.ncols li{margin:0 0 4px;font-size:10pt}.ncols i{display:block;color:#59616b;font-style:normal;font-size:9.5pt}
+.nnote{margin:6px 0;font-size:10pt}.nlines{margin-top:10px;display:grid;gap:4px;font-size:10pt}.nlines span{display:block;border-bottom:1px solid #999;padding:16px 0 2px}
+@media print{@page{margin:.4in}body.np{overflow:visible;height:auto;background:#fff}body.np>*:not(#notes){display:none!important}#notes{position:static;padding:0;background:#fff;overflow:visible}.nbar{display:none!important}.sheet{box-shadow:none;padding:0;max-width:none}}
+@media(max-width:700px){#arc{padding:0}.sheet{padding:16px}.ncols{columns:1}.lvgrid{grid-template-columns:1fr 1fr}}
+.es{display:block;font-weight:400;font-size:.88em;color:var(--mute);font-style:italic}.noes .es{display:none}
+.lect .ic{width:48px;height:48px;align-self:center}
+.nav{flex-wrap:wrap}.nav button{min-width:30%}
+.vid{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:12px;background:#c4302b;color:#fff;font:700 15px "Source Sans 3",sans-serif;text-decoration:none;flex:1}.vid.alt{background:none;color:var(--ink);border:2px solid #c4302b}
+.vids{display:grid;gap:10px}.vcard{display:grid;gap:4px;padding:12px;border-radius:12px;border-left:6px solid var(--d);background:var(--line)}.vcard b{font:700 18px "Barlow Semi Condensed",sans-serif}.vcard .hook{font-weight:600}.vcard small{color:var(--mute);font-size:14px}.vbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.way{padding:12px 14px;border-radius:12px;border:2px solid #24466f;margin:0 0 14px}
+.grades{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.grades button{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 18px "Barlow Semi Condensed",sans-serif;cursor:pointer;padding:0}.grades button[aria-pressed=true]{background:#24466f;color:#fff;border-color:#24466f}
+.newb{width:100%;margin-top:8px;min-height:48px;border-radius:10px;border:2px dashed #c6427a;background:none;color:var(--ink);font:700 16px "Source Sans 3",sans-serif;cursor:pointer}
+.you{margin-top:10px;padding:10px 12px;border-left:6px solid var(--c);background:var(--line);border-radius:8px}.you b{display:block;font-size:18px}.you>span{display:block;color:var(--mute)}
+.phr{display:grid;grid-template-columns:1fr 1fr;gap:6px}.phr button{text-align:left;min-height:56px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}.phr button::before{content:"🔊 "}
+@media(prefers-reduced-motion:reduce){#panel{transition:none}.talk .mouth,.live{animation:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -119,9 +193,12 @@ textarea:focus,.ql input:focus,select:focus{outline:3px solid var(--d);outline-o
 <div id="load">Building the campus…</div>
 <canvas id="cv"></canvas>
 <div id="pins"></div>
-<div class="hud"><h1>ELPA21 Academy</h1><p>Each wing is one ELPA21 summative grade band. Tap a building to see its test specs and open its practice room. Drag to orbit, pinch to zoom.</p></div>
+<div class="hud"><h1>ELPA21 Academy</h1><p>Each wing is one ELPA21 summative grade band. Tap a building to see its test specs and open its practice room, or head out back to the Lecture Hall, Newcomer Hall, Speaking Studio and Gym Arcade. Set up your plan in the Main office. Drag to orbit, pinch to zoom.</p></div>
 <nav class="chips" id="chips" aria-label="Wings"></nav>
 <div id="prac" hidden role="dialog" aria-modal="true" aria-label="Practice room"></div>
+<div id="lec" hidden role="dialog" aria-modal="true" aria-label="Lecture hall"></div>
+<div id="arc" hidden role="dialog" aria-modal="true" aria-label="Gym arcade"></div>
+<div id="notes" hidden role="dialog" aria-modal="true" aria-label="Printable lecture notes"></div>
 <aside id="panel" hidden aria-live="polite"><button id="close" aria-label="Close panel">×</button><div id="pbody"></div></aside>
 
 <script type="module">
@@ -184,7 +261,12 @@ const BANDS=[
  note:'Reading is the largest domain at 38 items. Item formats include multiple choice, drop-down, drag-and-drop, hot spot and click-on-sentence.'}
 ];
 const OFFICE={id:'office',tag:'Main office · testing center',name:'How ELPA21 works',chip:'Office',color:'#24466f',x:0,z:8,w:32,d:16,floors:2,rot:0};
-const ALL=[OFFICE,...BANDS];
+const HALL={id:'hall',tag:'Lecture Hall · coach sessions',name:'Lecture Hall',chip:'Hall',color:'#b8862b',x:0,z:-27,w:22,d:14,floors:2,rot:0};
+const STUDIO={id:'studio',tag:'Speaking Studio · record & replay',name:'Speaking Studio',chip:'Studio',color:'#d4552b',x:-62,z:-58,w:18,d:12,floors:1,rot:Math.PI/2};
+const GYM={id:'gym',tag:'Gym · ELPA21 review arcade',name:'Gym Arcade',chip:'Gym',color:'#2b9a4a',x:62,z:-58,w:26,d:18,floors:2,rot:-Math.PI/2};
+const NEWC={id:'newc',tag:'Newcomer Hall · first steps',name:'Newcomer Hall',chip:'Newcomer',color:'#c6427a',x:0,z:-80,w:28,d:14,floors:1,rot:0};
+const LIB={id:'lib',tag:'Library · video center',name:'Video Library',chip:'Videos',color:'#b5651d',x:-38,z:-84,w:18,d:12,floors:2,rot:0};
+const ALL=[OFFICE,HALL,NEWC,LIB,STUDIO,GYM,...BANDS];
 
 /* ---------- renderer & scene ---------- */
 const cv=document.getElementById('cv');
@@ -301,6 +383,8 @@ function building(b){
  blds[b.id]={b,g,H,dir,anchor:new THREE.Vector3(b.x,H+3.2,b.z)};
 }
 ALL.forEach(building);
+{const o=blds.hall,acc=M({color:HALL.color,roughness:.45,metalness:.25});box(14,4.4,6,brickMat,0,o.H+2.2,2,o.g,1.6);box(14.1,.7,6.1,acc,0,o.H+3.6,2,o.g);box(14.4,.25,6.4,concMat,0,o.H+4.5,2,o.g,2);o.anchor.y+=4.6}
+box(30,.14,3,concMat,-35,.07,-44.5,scene,2,false);box(3,.14,14,concMat,-50,.07,-51,scene,2,false);box(30,.14,3,concMat,35,.07,-44.5,scene,2,false);box(3,.14,14,concMat,50,.07,-51,scene,2,false);box(3,.14,22,concMat,0,.07,-56.5,scene,2,false);box(3,.14,26,concMat,-38,.07,-59,scene,2,false);
 
 /* ---------- flagpole ---------- */
 const FX=-24,FZ=15;
@@ -347,7 +431,7 @@ function tree(x,z,s){const h=(2.4+rnd()*1.2)*s;TR.push(new THREE.Matrix4().compo
 const rects=ALL.map(b=>{const sw=Math.abs(Math.sin(b.rot))>.5;const hw=(sw?b.d:b.w)/2+5,hd=(sw?b.w:b.d)/2+5;return[b.x-hw,b.x+hw,b.z-hd,b.z+(sw?hd:hd+5)]});
 const clear=(x,z)=>!rects.some(r=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3])&&!(x>-66&&x<66&&z>16&&z<70)&&Math.hypot(x-FX,z-FZ)>4;
 let tries=0;while(TR.length<95&&tries++<2000){const a=rnd()*Math.PI*2,r=72+rnd()*95,x=Math.cos(a)*r,z=-12+Math.sin(a)*r;if(clear(x,z))tree(x,z,1+rnd()*.55)}
-for(const[x,z]of[[-20,-12],[21,-11],[-22,-36],[23,-37],[-9,-33],[10,-15],[-12,-8],[14,-33]])tree(x,z,.8+rnd()*.3);
+for(const[x,z]of[[-20,-12],[21,-11],[-22,-36],[23,-37],[-28,-39],[10,-15],[-12,-8],[28,-39]])tree(x,z,.8+rnd()*.3);
 for(let x=-56;x<=56;x+=14)tree(x+rnd()*2,71.5,.9);
 const trunkIM=new THREE.InstancedMesh(trunkGeo,M({color:0x5b4332,roughness:1}),TR.length);TR.forEach((m,i)=>trunkIM.setMatrixAt(i,m));trunkIM.castShadow=trunkIM.receiveShadow=true;scene.add(trunkIM);
 const leafIM=new THREE.InstancedMesh(leafGeo,M({color:0xffffff,roughness:.95,envMapIntensity:.45}),LV.length);LV.forEach((o,i)=>{leafIM.setMatrixAt(i,o.m);leafIM.setColorAt(i,o.c)});leafIM.castShadow=leafIM.receiveShadow=true;scene.add(leafIM);
@@ -378,6 +462,7 @@ function bandHTML(b){
  const i=BANDS.indexOf(b),prev=BANDS[i-1],next=BANDS[i+1];
  return `<p class="kick" style="--c:${b.color}">${b.tag}</p><h2>${b.name}</h2><p class="meta">${tot(b,0)} items · ${tot(b,1)} score points · ${b.floors}-storey wing</p>
  <button class="go" data-practice="${b.id}" style="--c:${b.color}"><span><b>Enter the practice room</b><small>${PR[b.id].length} items in the test's own formats</small></span><em>${nDone(b.id)}/${PR[b.id].length} done</em></button>
+ <button class="go alt" data-tohall="${b.id}" style="--c:${b.color}"><span><b>Lecture Hall: ${b.name} specs</b><small>Four coaches teach this band's test, domain by domain</small></span><em>${DOM.filter(k=>attended(lkey(k,b.id))).length}/4 attended</em></button>
  <div class="bars">${DOM.map(k=>`<div class="bar"><span>${DN[k]}</span><i><b style="width:${b.c[k][0]/38*100}%;background:${DC[k]}"></b></i><em>${b.c[k][0]} <small>items</small> · ${b.c[k][1]} <small>pts</small></em></div>`).join('')}</div>
  <div class="tabs" role="tablist">${DOM.map(k=>`<button role="tab" data-k="${k}" style="--d:${DC[k]}" aria-selected="${k===tab}">${DN[k]}</button>`).join('')}</div>
  <ul class="tasks" style="--d:${DC[tab]}">${b.t[tab].map(s=>{const[n,d]=s.split('|');return`<li><b>${n}</b><span>${d}</span></li>`}).join('')}</ul>
@@ -385,7 +470,7 @@ function bandHTML(b){
  <p class="note">${b.note}</p>
  <div class="nav"><button data-go="${prev?prev.id:'office'}">← ${prev?prev.name:'Main office'}</button>${next?`<button data-go="${next.id}">${next.name} →</button>`:''}</div>`}
 function officeHTML(){
- return `<p class="kick" style="--c:${OFFICE.color}">${OFFICE.tag}</p><h2>How the ELPA21 summative works</h2><p class="meta">Six grade bands, four domains, scored separately.</p><p class="note" style="margin:0 0 14px">Practice completed across all wings: <b>${totalDone()} of ${TOTAL}</b> items. Each wing has a practice room with two items per domain.</p>
+ return `<p class="kick" style="--c:${OFFICE.color}">${OFFICE.tag}</p><h2>How the ELPA21 summative works</h2><p class="meta">Six grade bands, four domains, scored separately.</p>${wayHTML()}${planHTML()}<p class="note" style="margin:0 0 14px">Practice completed across all wings: <b>${totalDone()} of ${TOTAL}</b> items. Each wing has a practice room with two items per domain.</p>
  <ul class="tasks" style="--d:${OFFICE.color}">
  <li><b>Four separate domain tests</b><span>Listening, Reading, Speaking and Writing, all taken on a computer, one opportunity per school year.</span></li>
  <li><b>No time limit</b><span>The tests are untimed. Students can be exempted from up to three domains.</span></li>
@@ -399,11 +484,11 @@ function officeHTML(){
  <h3 class="sec">The 10 ELP standards behind the subclaims</h3>
  <p class="meta" style="margin:0 0 6px">A subclaim like “4W” means Standard 4, Writing.</p>
  <ol>${STD.map(s=>`<li>${s}</li>`).join('')}</ol>
- <div class="nav"><button data-go="k">Start the tour: Kindergarten →</button></div>
+ <div class="nav"><button data-go="hall">Lecture Hall</button><button data-go="studio">Studio</button><button data-go="gym">Gym</button><button data-go="newc">Newcomer</button><button data-go="lib">Videos</button><button data-go="k">Start the tour: Kindergarten →</button></div>
  <p class="src">Item and point counts are from the 2020–21 online summative forms (ELPA21 technical report). Task types and subclaims are from the ELPA test specifications, which are based on consortium items. Blueprints can change, so check MDE's current ELPA21 materials before quoting numbers.
  <br><a href="https://wvde.us/media/2823/elpa212020-21technicalreportpart-iisummative">2020–21 technical report</a> · <a href="https://www.oregon.gov/ode/educator-resources/assessment/Documents/elpa21testspecsg9-12.pdf">Test specs (9–12)</a> · <a href="https://www.oregon.gov/ode/educator-resources/assessment/Documents/elpa21testspecsgK.pdf">Test specs (K)</a></p>`}
-function render(){if(!cur)return;pbody.innerHTML=cur==='office'?officeHTML():bandHTML(blds[cur].b)}
-pbody.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){tab=t.dataset.k;render();return}const g=e.target.closest('[data-go]');if(g)select(g.dataset.go);const pr=e.target.closest('[data-practice]');if(pr)openP(pr.dataset.practice)});
+function render(){if(!cur)return;pbody.innerHTML=cur==='office'?officeHTML():cur==='hall'?hallHTML():cur==='studio'?studioHTML():cur==='gym'?gymHTML():cur==='newc'?newcHTML():cur==='lib'?libHTML():bandHTML(blds[cur].b)}
+pbody.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t){tab=t.dataset.k;render();return}const hb=e.target.closest('[data-hb]');if(hb){hallBand=hb.dataset.hb;render();return}const th=e.target.closest('[data-tohall]');if(th){hallBand=th.dataset.tohall;select('hall');return}const lc=e.target.closest('[data-lecture]');if(lc){openL(lc.dataset.lecture,lc.dataset.band);return}const g=e.target.closest('[data-go]');if(g)select(g.dataset.go);const pr=e.target.closest('[data-practice]');if(pr)openP(pr.dataset.practice)});
 
 /* ---------- practice items (original, modeled on ELPA21 task types) ---------- */
 const PR={
@@ -479,7 +564,7 @@ const nDone=id=>(store[id]||[]).length, isDone=(id,i)=>(store[id]||[]).includes(
 const totalDone=()=>BANDS.reduce((s,b)=>s+nDone(b.id),0), TOTAL=BANDS.reduce((s,b)=>s+PR[b.id].length,0);
 function saveStore(){try{localStorage.setItem('elpa21-done',JSON.stringify(store))}catch(e){}}
 function markDone(id,i){(store[id]||(store[id]=[]));if(!store[id].includes(i)){store[id].push(i);saveStore();refreshCounts()}}
-function pinText(o){const n=o.b.id==='office'?0:nDone(o.b.id),m=o.b.id==='office'?0:PR[o.b.id].length;return (o.b.id==='office'?'Main office':o.b.name)+(n?` · ${n}/${m}`:'')}
+function pinText(o){if(o.b.id==='hall'){const a=nAtt();return'Lecture Hall'+(a?` · ${a} attended`:'')}if(!PR[o.b.id]&&o.b.id!=='office')return o.b.name;if(o.b.id===me.band){const k=nDone(o.b.id);return'★ '+o.b.name+(k?` · ${k}/${PR[o.b.id].length}`:'')}const n=o.b.id==='office'?0:nDone(o.b.id),m=o.b.id==='office'?0:PR[o.b.id].length;return (o.b.id==='office'?'Main office':o.b.name)+(n?` · ${n}/${m}`:'')}
 function refreshCounts(){for(const o of Object.values(blds))o.pin.textContent=pinText(o);if(cur)render()}
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/en-US/.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 const words=t=>t.trim().split(/\s+/).filter(Boolean).length;
@@ -507,12 +592,12 @@ function itemHTML(it,s){
  if(t==='drop'){let n=0;h+=`<div class="psg drop">${it.text.replace(/\{([^}]+)\}/g,(m,g)=>{const k=n++,o=g.split('|');return`<select data-v="${k}" class="${s.bad&&s.bad.includes(k)?'bad':''}" aria-label="Blank ${k+1}"><option value="">choose</option>${o.map(x=>{x=x.replace('*','');return`<option ${s.v[k]===x?'selected':''}>${x}</option>`}).join('')}</select>`})}</div>`}
  if(t==='write'){h+=(it.bank?`<p class="bank">Word bank: ${it.bank.map(w=>`<span>${w}</span>`).join('')}</p>`:'')+`<textarea data-w rows="${it.min>40?9:3}" placeholder="Type your answer here">${s.txt}</textarea><ul class="cl">${clHTML(wchecks(it,s.txt))}</ul>${s.ok?`<details open><summary>Model answer</summary><p>${it.model}</p></details>`:''}`}
  if(t==='qs')h+=s.q.map((q,i)=>`<label class="ql">Question ${i+1}<input data-q="${i}" value="${q.replace(/"/g,'&quot;')}" placeholder="Type a question" autocomplete="off"></label>`).join('')+`<ul class="cl">${clHTML(s.q.map((q,i)=>[`Question ${i+1}: at least 3 words, ends with ?`,qok(q)]))}</ul>${s.ok?`<details open><summary>Sample questions</summary><p>${it.model.join('<br>')}</p></details>`:''}`;
- if(t==='speak')h+=`<p class="tip">Say your answer out loud to a partner or your teacher. On the real test you record it.</p><div class="frames">${it.frames.map(f=>`<p>${f}</p>`).join('')}</div><p class="pq">Check yourself</p><div class="cks">${it.checks.map((c,i)=>`<button class="ck ${s.ck.includes(i)?'on':''}" data-ck="${i}" aria-pressed="${s.ck.includes(i)}"><i></i>${c}</button>`).join('')}</div>`;
+ if(t==='speak')h+=recHTML(s)+`<p class="tip">Record your answer, play it back and re-record if you want, just like the real test. No mic? Say it to a partner or your teacher.</p><div class="frames">${it.frames.map(f=>`<p>${f}</p>`).join('')}</div><p class="pq">Check yourself</p><div class="cks">${it.checks.map((c,i)=>`<button class="ck ${s.ck.includes(i)?'on':''}" data-ck="${i}" aria-pressed="${s.ck.includes(i)}"><i></i>${c}</button>`).join('')}</div>`;
  return h}
 const clHTML=a=>a.map(([l,ok])=>`<li class="${ok?'ok':''}"><i></i>${l}</li>`).join('');
 function renderP(){
- const b=blds[P.id].b,items=PR[P.id];
- if(P.sum){const n=nDone(P.id),nx=BANDS[BANDS.indexOf(b)+1];prac.innerHTML=`<div class="pw" tabindex="-1" style="--c:${b.color};--d:${b.color}"><header class="ph"><div><p class="kick">${b.name} practice room</p></div><button class="x" data-act="close" aria-label="Close practice">×</button></header><div class="pbody sum"><h2>${n} of ${items.length} items complete</h2><p>${n===items.length?'Every item in this wing is done. Nice work.':'Tap a dot to go back to any item you have not finished.'}</p>${dotsHTML(items)}<div class="pf">${nx?`<button class="pri" data-act="band" data-to="${nx.id}">Go to ${nx.name}</button>`:''}<button data-act="reset">Clear this wing’s progress</button></div></div></div>`;return}
+ const b=(blds[P.id]||ROOMV[P.id]).b,items=PR[P.id];
+ if(P.sum){const n=nDone(P.id),bi=BANDS.indexOf(b),nx=bi<0?null:BANDS[bi+1];prac.innerHTML=`<div class="pw" tabindex="-1" style="--c:${b.color};--d:${b.color}"><header class="ph"><div><p class="kick">${b.name} practice room</p></div><button class="x" data-act="close" aria-label="Close practice">×</button></header><div class="pbody sum"><h2>${n} of ${items.length} items complete</h2><p>${n===items.length?'Every item in this wing is done. Nice work.':'Tap a dot to go back to any item you have not finished.'}</p>${dotsHTML(items)}<div class="pf">${nx?`<button class="pri" data-act="band" data-to="${nx.id}">Go to ${nx.name}</button>`:''}<button data-act="reset">Clear this wing’s progress</button></div><div class="pf">${sendLink({activity:'Practice room',band:b.name,domain:'All four',score:`${n}/${items.length}`,details:'Items done: '+(store[P.id]||[]).map(j=>`${j+1} (${DN[items[j].d]} · ${items[j].k})`).join(', ')},'Send my progress to my teacher')}</div></div></div>`;return}
  const it=items[P.i],s=P.st[P.i]||(P.st[P.i]=initS(it));
  prac.innerHTML=`<div class="pw" tabindex="-1" style="--c:${b.color};--d:${DC[it.d]}"><header class="ph"><div><p class="kick">${b.name} practice room · item ${P.i+1} of ${items.length}</p><p class="ptag">${DN[it.d]} · ${it.k} · <abbr title="Standard ${parseInt(it.sc)}: ${STD[parseInt(it.sc)-1]}">${it.sc}</abbr>${isDone(P.id,P.i)?' · <b>done</b>':''}</p></div><button class="x" data-act="close" aria-label="Close practice">×</button></header>
  ${dotsHTML(items)}<div class="pbody"><p class="pq lead">${it.prompt}</p>${itemHTML(it,s)}</div>
@@ -530,7 +615,7 @@ function check(){const it=PR[P.id][P.i],s=P.st[P.i];let ok=false,need='';const t
  s.ok=ok;s.fb=ok?'ok':'no';s.msg=ok?['Correct!','Great job!','You got it!','Well done!'][P.i%4]+(t==='write'||t==='qs'?' Compare with the model below.':''):(need||'Not yet. Look again and try another answer.');
  if(ok)markDone(P.id,P.i);renderP()}
 function openP(id,i){const items=PR[id];P={id,st:{},sum:false,i:i??Math.max(0,items.findIndex((x,j)=>!isDone(id,j)))};prac.hidden=false;document.body.classList.add('pr');renderP();prac.querySelector('.pw').focus()}
-function closeP(){try{speechSynthesis.cancel()}catch(e){}prac.hidden=true;document.body.classList.remove('pr');P=null}
+function closeP(){stopAllRec();try{speechSynthesis.cancel()}catch(e){}prac.hidden=true;document.body.classList.remove('pr');P=null}
 prac.addEventListener('click',e=>{if(e.target===prac)return closeP();const s=P.sum?null:P.st[P.i],it=P.sum?null:PR[P.id][P.i];
  const a=e.target.closest('[data-act]');if(a){const k=a.dataset.act;
   if(k==='close')closeP();else if(k==='say')say(it.audio);else if(k==='check')check();
@@ -546,7 +631,427 @@ prac.addEventListener('input',e=>{if(!P||P.sum)return;const it=PR[P.id][P.i],s=P
  if(t.matches('[data-w]')){s.txt=t.value;prac.querySelector('.cl').innerHTML=clHTML(wchecks(it,s.txt))}
  if(t.matches('[data-q]')){s.q[+t.dataset.q]=t.value;prac.querySelector('.cl').innerHTML=clHTML(s.q.map((q,i)=>[`Question ${i+1}: at least 3 words, ends with ?`,qok(q)]))}});
 prac.addEventListener('change',e=>{if(!P||P.sum)return;const t=e.target;if(t.matches('[data-v]')){const s=P.st[P.i];s.v[+t.dataset.v]=t.value;s.bad=(s.bad||[]).filter(k=>k!==+t.dataset.v);t.classList.remove('bad')}});
-addEventListener('keydown',e=>{if(e.key==='Escape'&&P)closeP()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(N)closeN();else if(A)closeA();else if(P)closeP();else if(L)closeL()});
+
+/* ---------- lecture hall ---------- */
+const COACH={
+ O:{name:'Coach Morgan',role:'Head coach · how the test works',c:'#24466f',skin:'#8d5a3b',hair:'#1e1a17',st:0},
+ L:{name:'Coach Rivera',role:'Listening coach',c:DC.L,skin:'#c68a5e',hair:'#2a1c14',st:1},
+ R:{name:'Coach Okafor',role:'Reading coach',c:DC.R,skin:'#6a4028',hair:'#141010',st:2},
+ S:{name:'Coach Lin',role:'Speaking coach',c:DC.S,skin:'#ecc7a2',hair:'#18120e',st:3},
+ W:{name:'Coach Haddad',role:'Writing coach',c:DC.W,skin:'#b98260',hair:'#3a2618',st:0}};
+const HAIR=[
+ ['','<path d="M35 50c-3-19 8-29 25-29s28 10 25 29c-4-8-12-13-25-13s-21 5-25 13z" fill="H"/>'],
+ ['<path d="M84 42c10 8 10 26 3 34-3-11-4-22-3-34z" fill="H"/>','<path d="M35 52c-3-21 8-31 25-31s28 10 25 31c-3-10-11-16-25-16s-22 6-25 16z" fill="H"/>'],
+ ['','<path d="M37 44c0-13 9-19 23-19s23 6 23 19c-6-5-14-7-23-7s-17 2-23 7z" fill="H"/>'],
+ ['<path d="M32 78c-6-32 6-54 28-54s34 22 28 54z" fill="H"/>','<path d="M36 50c2-16 11-24 24-24s22 8 24 24c-8-6-15-10-24-10s-16 4-24 10z" fill="H"/>']];
+function coachSVG(k,cls='cav'){const c=COACH[k],[bk,fr]=HAIR[c.st].map(s=>s.replace(/fill="H"/g,`fill="${c.hair}"`));
+ return `<svg class="${cls}" viewBox="0 0 120 140" aria-hidden="true">${bk}<path d="M12 140c0-28 20-44 48-44s48 16 48 44z" fill="${c.c}"/><path d="M47 97l13 13 13-13" fill="#fff" opacity=".85"/><rect x="52" y="74" width="16" height="22" rx="4" fill="${c.skin}"/><path d="M52 100q3 15 8 22M68 100q-3 15-8 22" stroke="#f1f1f1" stroke-width="2" fill="none"/><rect x="55" y="121" width="10" height="7" rx="2" fill="#c9ccd0"/><circle cx="37" cy="56" r="5" fill="${c.skin}"/><circle cx="83" cy="56" r="5" fill="${c.skin}"/><circle cx="60" cy="54" r="24" fill="${c.skin}"/>${fr}<circle cx="51" cy="55" r="2.7" fill="#1b1b1b"/><circle cx="69" cy="55" r="2.7" fill="#1b1b1b"/><path d="M46 48q5-3 10 0M64 48q5-3 10 0" stroke="#2a1d16" stroke-width="2" fill="none" stroke-linecap="round"/><path class="mouth" d="M51 65q9 8 18 0z" fill="#7a2b26"/></svg>`}
+const TIPS={
+L:[['Listen and Match','Warm up with rapid picture-word matching: say it, students point. Mix school and community words.'],['Follow Instructions','Play a placement game with position words: above, below, next to, between.'],['Listen for Information','Hand out a half-filled chart or graph, read the missing data aloud, and have students fill only the gaps.'],['Short Conversation','Preview the question first. Teach students to listen for who, where and why.'],['Long Conversation','Pause after each part and have partners say what changed.'],['Student Discussion','Use a T-chart: each speaker’s opinion on top, their reason underneath.'],['Read-Aloud','Retell with first, next and last cards while you read aloud.'],['Debate','Label what each speaker says as claim, reason or evidence. Then ask: what evidence did each one use?'],['Presentation','Model two-column notes: main idea on the left, details and key terms on the right.'],['Lecture','Model two-column notes: main idea on the left, details and key terms on the right.']],
+R:[['Read and Match','Build automatic word reading with quick picture sorts.'],['Match Picture','Build automatic word reading with quick picture sorts.'],['Read-Along','Echo-read sentences and have students point to each word as they hear it.'],['Word Wall','Sort word-wall words by theme, then ask what the theme is.'],['Read for Details','Students build the scene a sentence describes, then check each detail against the text.'],['Correspondence','Teach the parts of a note or email: who wrote it, why, and what they want.'],['Procedural','Number the steps and ask what comes right before or right after.'],['Literary','Track how a character feels at the start and the end, and what caused the change.'],['Informational','Find the main idea, then two details that prove it. Read graphs and captions too.'],['Short Paragraphs','Practice word meaning in context: cover the word, use the clues, then check.'],['Argument','Color-code a sample essay: claim, reasons, evidence, counterclaim and rebuttal.']],
+S:[['Classroom Tableau','Fire quick who, what and where questions about a picture, and expect full-sentence answers.'],['Show and Share','Students bring an object and use the frame: This is my ___. I like it because ___.'],['Picture Description','Play “What is silly?” with odd pictures. Students say what is silly and why.'],['Compare Pictures','Drill two frames: “Both pictures…” and “In A…, but in B…”. One same, one different, every time.'],['Analyze a Visual','Two steps: say what the chart shows using a number, then take a side with two reasons.'],['Language Arts','After a read-aloud, answer three things: what happened, how the character changed, and why.'],['Observe and Report','Run a quick demo and have students retell it with first, next, then and finally.'],['Opinion','Opinion, because, another reason. Run short timed rounds with partners.'],['Conversation','Practice three-turn exchanges with role cards.']],
+W:[['Word Builder','Phonics with letter tiles: say the word, find the missing sound.'],['Sentence Builder','Cut sentences into word cards and rebuild them: capital first, end mark last.'],['Picture Caption','One complete sentence: who, doing what, where. Capital letter and period.'],['Storyboard','Write one sentence per picture first, then add transitions and details.'],['Opinion','Answer the question directly, give two reasons with examples, then close politely.'],['Peer Email','Answer the question directly, give two reasons with examples, then close politely.'],['Discrete Editing','Short mini-lessons on verb tense, subject-verb agreement, pronouns and transitions.'],['Writing Questions','Teach question starters: who, what, when, where, why, how. Every question ends with a question mark.'],['Construct a Claim','Claim, two reasons with evidence, a counterclaim, and a rebuttal.']]};
+const tipFor=(d,n)=>(TIPS[d].find(([k])=>n.includes(k))||[0,'Model one item together, then let partners try the next.'])[1];
+const ulist=a=>`<ul class="lb">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const early=b=>b.id==='k'||b.id==='g1';
+function domFact(d,b){if(d==='L')return'Listening is machine-scored. Students hear audio, often with pictures or avatars, and answer selected-response items.';if(d==='R')return'Reading is machine-scored. Passages get longer and more academic as the bands go up.';if(d==='S')return'Speaking is scored by human raters using holistic rubrics. Students record each answer and can stop, replay and re-record.';return early(b)?'Writing in this band is all drag-and-drop: letters into words and words into sentences.':'Open-ended writing is scored by human raters using holistic rubrics.'}
+function planFor(d,b){const e=early(b);return{L:['Preview the question before the audio plays.',e?'Point and retell with picture cards.':'Take two-column notes during talks and debates.','Listen for signal words: first, then, because, but, so.'],R:['Read the question first, then go find the answer in the text.',e?'Practice decodable and sight words every day.':'Mark the main idea and two supporting details.','Use pictures, graphs, captions and titles. They hold answers too.'],S:['Answer in complete sentences, every time.','Use the frame: answer, reason, example.','Rehearse recording: stop, replay and re-record when needed.'],W:e?['Practice letter-sound tiles daily.','Rebuild cut-up sentences: capital first, end mark last.','Say the sentence out loud before building it.']:['Answer every part of the prompt.','Plan first: main idea or claim, then two reasons.','Reread for capitals, end marks and verb tense.']}[d]}
+function lecSlides(d,bid){const b=BANDS.find(x=>x.id===bid)||BANDS[5],C=COACH[d],S=[];
+ if(d==='O'){const mx=Math.max(...DOM.map(k=>b.c[k][1]));
+  S.push({h:'Welcome to the Lecture Hall',body:`<p>One head coach gives the overview. Then four domain coaches teach the test specs for the grade band you choose.</p><div class="crew">${DOM.map(k=>`<div style="--d:${COACH[k].c}">${coachSVG(k,'cav sm')}<b>${COACH[k].name}</b><small>${DN[k]}</small></div>`).join('')}</div>`,say:`Welcome to the Lecture Hall. I'm ${C.name}, the head coach. I'll walk you through how the ELPA21 summative works. After me, Coach Rivera teaches Listening, Coach Okafor teaches Reading, Coach Lin teaches Speaking, and Coach Haddad teaches Writing.`});
+  S.push({h:'Four separate domain tests',body:ulist(['Listening, Reading, Speaking and Writing are four separate tests.','Students take all four on a computer.','There is one testing opportunity per school year.']),say:'ELPA21 is really four separate tests: Listening, Reading, Speaking and Writing. Students take all of them on a computer, and they get one opportunity per school year.'});
+  S.push({h:'Time and exemptions',body:ulist(['The tests are untimed.','Students can be exempted from up to three domains.','Train for stamina, not speed.']),say:'There is no time limit, so train stamina, not speed. Students can be exempted from up to three domains.'});
+  S.push({h:'Who scores what',body:`<div class="two"><div style="--d:${DC.L}"><b>Machine-scored</b>Listening and Reading</div><div style="--d:${DC.S}"><b>Human raters</b>Speaking and Writing, with holistic rubrics</div></div><p>Listening and Reading together make the <b>Comprehension</b> score. On Speaking, students can start, stop, replay and re-record as often as they need.</p>`,say:'Listening and Reading are machine-scored. Speaking and Writing are scored by human raters using holistic rubrics. Listening and Reading combine into a Comprehension score. On Speaking, students can start, stop, replay and re-record their answers with no limit.'});
+  S.push({h:'Proficiency determination',body:`<p>Each domain is reported at Levels 1 to 5.</p><div class="lvl"><div style="--c:#e4572e"><b>Emerging</b>: Level 1 or 2 in all four domains.</div><div style="--c:#f3a712"><b>Progressing</b>: above Level 2 in at least one domain, not yet Proficient.</div><div style="--c:#1f9e89"><b>Proficient</b>: Level 4 or 5 in every domain.</div></div>`,say:'Each domain gets a level from 1 to 5. Level 1 or 2 in all four domains is Emerging. Above Level 2 in at least one domain, but not yet proficient, is Progressing. Level 4 or 5 in every single domain is Proficient, and that student can be considered for exit. So one domain at Level 3 keeps a student in Progressing.'});
+  S.push({h:`${b.name} at a glance`,body:`<p>${tot(b,0)} items · ${tot(b,1)} score points</p><div class="bars">${DOM.map(k=>`<div class="bar"><span>${DN[k]}</span><i><b style="width:${b.c[k][1]/mx*100}%;background:${DC[k]}"></b></i><em>${b.c[k][0]} <small>items</small> · ${b.c[k][1]} <small>pts</small></em></div>`).join('')}</div>`,say:`Here is the ${b.name} test. It has ${tot(b,0)} items worth ${tot(b,1)} points. `+DOM.map(k=>`${DN[k]}: ${b.c[k][0]} items, ${b.c[k][1]} points.`).join(' ')});
+  S.push({h:'Reading a subclaim',body:`<p>Score reports group items by subclaim. <b>4W</b> means Standard 4, Writing.</p><ol class="cols">${STD.map(s=>`<li>${s}</li>`).join('')}</ol>`,say:'Score reports group items into subclaims. A label like 4W means Standard 4, in Writing. Ten ELP standards sit behind them, from constructing meaning to using conventions.'});
+  S.push({h:'Exit ticket',quiz:1,qs:[{q:'A student scores Level 4 in Listening, Reading and Writing, and Level 3 in Speaking. What is the determination?',opts:['Emerging','Progressing','Proficient'],a:1},{q:'Which two domains are scored by human raters?',opts:['Listening and Reading','Speaking and Writing','Reading and Writing'],a:1}],say:'Exit ticket time. Answer both questions, then check your work.'});
+  return S}
+ const[n,p]=b.c[d],tp=tot(b,1),pct=Math.round(p/tp*100),names=b.t[d].map(s=>s.split('|')[0]);
+ const top=[...DOM].sort((x,y)=>b.c[y][0]-b.c[x][0])[0]===d;
+ S.push({h:`${DN[d]} · ${b.name}`,body:`<div class="big"><div><b>${n}</b><span>items</span></div><div><b>${p}</b><span>score points</span></div><div><b>${pct}%</b><span>of all points</span></div></div><p>${domFact(d,b)}</p>`,say:`Hi, I'm ${C.name}. Today we cover the ${b.name} ${DN[d]} test. It has ${n} items worth ${p} score points, about ${pct} percent of all ${tp} points. ${top?`That makes ${DN[d]} the biggest domain by item count in this band. `:''}${p>n?'Several items are scored on multi-point rubrics, so the points add up to more than the items. ':''}${domFact(d,b)}`});
+ S.push({h:'The task lineup',body:`<ol class="lu">${names.map(x=>`<li>${x}</li>`).join('')}</ol>`,say:`Students will see ${names.length} task types in ${DN[d]}. Let's take them one at a time.`});
+ b.t[d].forEach((s,j)=>{const[nm,ds]=s.split('|'),tip=tipFor(d,nm);S.push({h:nm,tag:`Task ${j+1} of ${names.length}`,body:`<p class="what">${ds}</p><div class="ctip"><b>Coach's tip</b>${tip}</div>`,say:`${nm}. ${ds} Coach's tip: ${tip}`})});
+ const sc=b.sub[d].split(' ');
+ S.push({h:'Subclaims on the score report',body:`<div class="sub">${sc.map(c=>`<span>${c} · ${STD[parseInt(c)-1]}</span>`).join('')}</div>`,say:`On the score report, these tasks feed ${sc.length} subclaims: `+sc.map(c=>`Standard ${parseInt(c)}, ${STD[parseInt(c)-1]}`).join('; ')+'.'});
+ const i=BANDS.indexOf(b),pv=BANDS[i-1],nx=BANDS[i+1],row=x=>`<tr${x===b?' class="me"':''}><td>${x.name}</td><td>${x.c[d][0]}</td><td>${x.c[d][1]}</td></tr>`;
+ S.push({h:'Band spotlight',body:`<p class="note" style="margin-top:0">${b.note}</p><table><thead><tr><th>Band</th><th>${DN[d]} items</th><th>Pts</th></tr></thead><tbody>${[pv,b,nx].filter(Boolean).map(row).join('')}</tbody></table>`,say:`${b.note} `+(pv?`In ${pv.name}, ${DN[d]} had ${pv.c[d][0]} items. `:'')+(nx?`In ${nx.name}, it has ${nx.c[d][0]}.`:'')});
+ const pl=planFor(d,b);
+ S.push({h:"Coach's game plan",body:ulist(pl),say:`Here's my game plan for ${DN[d]}. One: ${pl[0]} Two: ${pl[1]} Three: ${pl[2]}`});
+ const nums=[...new Set(BANDS.map(x=>x.c[d][0]))].filter(v=>v!==n).sort((x,y)=>Math.abs(x-n)-Math.abs(y-n)).slice(0,3);for(const v of[n+3,n-2,n+5])if(nums.length<3&&v>0&&!nums.includes(v))nums.push(v);const o1=[n,...nums].sort((x,y)=>x-y);
+ const lw=s=>s.replace(/\(.*\)|–.*$/g,'').trim().split(' ').pop();
+ const right=names[(i+DOM.indexOf(d))%names.length],cand=DOM.filter(k=>k!==d).flatMap(k=>b.t[k].map(s=>s.split('|')[0])),wrong=[];
+ for(let j=0;j<cand.length&&wrong.length<2;j++){const w=cand[(j+i*2)%cand.length];if(!wrong.includes(w)&&!names.some(x=>lw(x)===lw(w)))wrong.push(w)}
+ const o2=[right,...wrong],r=(i+d.charCodeAt(0))%o2.length,o2r=[...o2.slice(r),...o2.slice(0,r)];
+ S.push({h:'Exit ticket',quiz:1,qs:[{q:`How many ${DN[d]} items are on the ${b.name} test?`,opts:o1.map(String),a:o1.indexOf(n)},{q:`Which of these is a ${DN[d]} task in ${b.name}?`,opts:o2r,a:o2r.indexOf(right)}],say:'Exit ticket time. Answer both questions, then check your work.'});
+ return S}
+let hallBand='g912',L=null,att={};
+try{att=JSON.parse(localStorage.getItem('elpa21-lectures')||'{}')||{}}catch(e){}
+const lkey=(k,b)=>k==='O'?'O':k+'-'+b,attended=k=>!!att[k],nAtt=()=>Object.keys(att).length,NLEC=BANDS.length*4+1;
+function markAtt(k){if(!att[k]){att[k]=1;try{localStorage.setItem('elpa21-lectures',JSON.stringify(att))}catch(e){}refreshCounts()}}
+function hallHTML_v1(){const b=BANDS.find(x=>x.id===hallBand);
+ return `<p class="kick" style="--c:${HALL.color}">${HALL.tag}</p><h2>Lecture Hall</h2><p class="meta">Coaches teach the ELPA21 test specs one domain at a time. Pick a grade band, then take a seat. Each lecture is narrated and ends with a two-question exit ticket.</p>
+ <h3 class="sec" style="margin-top:0">Grade band</h3><div class="bandpick" role="group" aria-label="Grade band">${BANDS.map(x=>`<button data-hb="${x.id}" aria-pressed="${x.id===hallBand}" style="--c:${x.color}" aria-label="${x.name}">${x.chip}</button>`).join('')}</div>
+ <div class="lects">${['O',...DOM].map(k=>{const C=COACH[k],dn=attended(lkey(k,hallBand));return`<button class="lect" data-lecture="${k}" data-band="${hallBand}" style="--d:${C.c}">${coachSVG(k)}<span><b>${k==='O'?'How the test works':`${DN[k]} specs · ${b.name}`}</b><small>${C.name} · ${lecSlides(k,hallBand).length} slides</small></span><em>${dn?'✓ Attended':'Take a seat'}</em></button>`}).join('')}</div>
+ <p class="note">Attended: <b>${nAtt()} of ${NLEC}</b> lectures across all bands.</p>
+ <p class="src">Lectures use the same test specifications and 2020–21 item counts as the wings. Coach tips are classroom suggestions, not test rules. Narration uses your device's built-in voice.</p>
+ <div class="nav"><button data-go="office">← Main office</button><button data-go="${hallBand}">${b.name} wing →</button></div>`}
+const lec=document.getElementById('lec'),lec0=document.createElement('div');
+function talk(on){if(!L)return;L.talking=on;lec.querySelector('.stage')?.classList.toggle('talk',on)}
+function voiceFor_v1(k){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));return vs.length?vs[['O','L','R','S','W'].indexOf(k)%vs.length]:null}catch(e){return null}}
+function hush(){if(L){L.tok++;talk(false)}try{speechSynthesis.cancel()}catch(e){}}
+function speakL_v1(){const s=L.slides[L.i],tok=++L.tok;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.say);u.lang='en-US';u.rate=.95;const v=voiceFor(L.dom);if(v)u.voice=v;
+ u.onstart=()=>{if(L&&L.tok===tok)talk(true)};
+ u.onend=u.onerror=()=>{if(!L||L.tok!==tok)return;talk(false);if(L.auto&&L.playing&&L.i<L.slides.length-1){L.i++;renderL();speakL()}else{L.playing=false;renderL()}};
+ speechSynthesis.speak(u)}catch(e){L.playing=false;renderL()}}
+function quizHTML_v1(s){const b=BANDS.find(x=>x.id===L.band);
+ return s.qs.map((q,qi)=>`<p class="pq">${qi+1}. ${q.q}</p><div class="opts">${q.opts.map((o,j)=>`<button class="opt ${L.ans[qi]===j?'sel':''}" data-qa="${qi}:${j}"><span>${'ABCD'[j]}</span>${o}</button>`).join('')}</div>`).join('')
+ +`<div class="pf"><button class="pri" data-la="grade">Check my exit ticket</button></div><p class="fb ${L.fb||''}" role="status">${L.msg||''}</p>`
+ +(L.passed&&L.dom!=='O'?`<div class="pf"><button data-la="practice">Practice ${DN[L.dom]} in the ${b.name} room →</button></div>`:'')}
+function renderL_v1(){const C=COACH[L.dom],S=L.slides,s=S[L.i],b=BANDS.find(x=>x.id===L.band);
+ lec.innerHTML=`<div class="lw" tabindex="-1" style="--c:${HALL.color};--d:${C.c}"><header class="ph"><div><p class="kick">Lecture Hall · ${L.dom==='O'?'Test overview':`${DN[L.dom]} · ${b.name}`}</p><p class="ptag">${C.name} · ${C.role}</p></div><button class="x" data-la="close" aria-label="Close lecture">×</button></header>
+ <div class="stage"><section class="screen" aria-live="polite"><p class="sn">${s.tag||`Slide ${L.i+1} of ${S.length}`}</p><h3>${s.h}</h3>${s.quiz?quizHTML(s):s.body}</section><div class="podium">${coachSVG(L.dom)}<p class="bubble">${s.say}</p></div></div>
+ <div class="lprog" aria-label="Slide ${L.i+1} of ${S.length}"><i style="width:${(L.i+1)/S.length*100}%"></i></div>
+ <footer class="pf"><button data-la="prev" ${L.i?'':'disabled'}>Back</button><button class="pri" data-la="play">${L.playing?'❚❚ Pause':'▶ Play narration'}</button><button data-la="next">${L.i<S.length-1?'Next':'Leave hall'}</button></footer>
+ <label class="auto"><input type="checkbox" data-la-auto ${L.auto?'checked':''}> Auto-advance while narrating</label></div>`;
+ if(L.talking)talk(true)}
+function gradeL_v1(){const s=L.slides[L.i];if(s.qs.some((q,qi)=>L.ans[qi]==null)){L.fb='no';L.msg='Answer both questions first.'}
+ else{const miss=s.qs.filter((q,qi)=>L.ans[qi]!==q.a).length;if(miss){L.fb='no';L.msg=`${miss} of ${s.qs.length} not quite. Look back at the slides and try again.`}else{L.fb='ok';L.msg='Exit ticket passed. Lecture attended!';L.passed=true;markAtt(lkey(L.dom,L.band))}}renderL()}
+function openL_v1(dom,band){if(P)closeP();L={dom,band,i:0,tok:0,playing:false,auto:true,ans:{},slides:lecSlides(dom,band)};lec.hidden=false;renderL();lec.querySelector('.lw').focus()}
+function closeL(){hush();lec.hidden=true;L=null;if(cur)render()}
+lec0.addEventListener('click',e=>{if(e.target===lec)return closeL();if(!L)return;
+ const a=e.target.closest('[data-la]');if(a){const k=a.dataset.la;
+  if(k==='close')closeL();
+  else if(k==='play'){L.playing=!L.playing;if(L.playing)speakL();else hush();renderL()}
+  else if(k==='prev'||k==='next'){if(k==='next'&&L.i===L.slides.length-1)return closeL();L.i+=k==='next'?1:-1;L.msg='';L.fb='';if(L.playing){renderL();speakL()}else{hush();renderL()}}
+  else if(k==='grade')gradeL();
+  else if(k==='practice'){const b=L.band;closeL();select(b);openP(b)}return}
+ const q=e.target.closest('[data-qa]');if(q){const[qi,j]=q.dataset.qa.split(':').map(Number);L.ans[qi]=j;L.msg='';L.fb='';renderL()}});
+lec0.addEventListener('change',e=>{if(L&&e.target.matches('[data-la-auto]'))L.auto=e.target.checked});
+
+/* ---------- v3: plan, modes, studio, gym, notes, results ---------- */
+const FORM='https://form.jotform.com/263355632637058',SHARE='https://radan55.github.io/elpa21academy/';
+const cu=n=>{try{return window.claude&&window.claude.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
+let DICT=null,DLS=null,dictS=null;
+setTimeout(()=>{cu('dictation').then(d=>{DICT=d;if(d){try{d.onFinal(({text})=>{if(dictS){dictS.tr=((dictS.tr||'')+' '+text).trim();if(P)renderP()}});d.onState(({state})=>{if(dictS){dictS.rec=state==='listening';if(P)renderP()}})}catch(e){}}});cu('downloads').then(d=>{DLS=d})},0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}return a};
+const lw2=s=>s.replace(/\(.*\)|–.*$/g,'').trim().split(' ').pop();
+const bandOf=id=>BANDS.find(x=>x.id===id)||BANDS[5];
+
+/* profile & plan */
+let me={name:'',period:'',band:'',lv:{}};try{me=Object.assign(me,JSON.parse(localStorage.getItem('elpa21-me')||'{}'));me.lv=me.lv||{}}catch(e){}
+function saveMe(r){try{localStorage.setItem('elpa21-me',JSON.stringify(me))}catch(e){}placeRing();for(const o of Object.values(blds))o.pin.textContent=pinText(o);if(r)render()}
+function sendURL(o){return FORM+'?'+new URLSearchParams({studentName:me.name||'',classPeriod:me.period||'',activity:o.activity||'',gradeBand:o.band||'',domain:o.domain||'',score:o.score||'',details:o.details||''}).toString()}
+const sendLink=(o,label='Send to my teacher')=>`<a class="send" href="${esc(sendURL(o))}" target="_blank" rel="noopener">${label} ↗</a>`;
+function determ(lv){const v=DOM.map(k=>+lv[k]||0);if(v.some(x=>!x))return null;if(v.every(x=>x<=2))return'Emerging';if(v.every(x=>x>=4))return'Proficient';return'Progressing'}
+const focusDoms=()=>DOM.filter(k=>me.lv[k]&&+me.lv[k]<4).sort((a,b)=>me.lv[a]-me.lv[b]);
+const myRing=new THREE.Mesh(new THREE.RingGeometry(.9,1,72).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffcf3a,transparent:true,opacity:.9,toneMapped:false,side:THREE.DoubleSide}));
+myRing.visible=false;myRing.position.y=.12;scene.add(myRing);
+function placeRing(){const o=blds[me.band];if(!o||!PR[me.band]){myRing.visible=false;return}const r=Math.hypot(o.b.w,o.b.d)/2+4;myRing.position.set(o.b.x,.12,o.b.z);myRing.userData.r=r;myRing.scale.set(r,1,r);myRing.visible=true}
+function planHTML(){const dt=determ(me.lv),fd=focusDoms(),b=me.band;
+ return `<section class="plan"><h3 class="sec" style="margin-top:0">My ELPA21 plan</h3>
+ <div class="pgrid"><label>Name<input data-me="name" value="${esc(me.name)}" autocomplete="off" placeholder="First and last"></label><label>Class period<input data-me="period" value="${esc(me.period)}" autocomplete="off" placeholder="e.g. 3rd"></label>
+ <label class="wide">My grade band<select data-me="band"><option value="">Choose</option>${BANDS.map(x=>`<option value="${x.id}" ${x.id===b?'selected':''}>${x.name}</option>`).join('')}</select></label></div>
+ <p class="meta" style="margin:10px 0 6px">My last ELPA21 levels</p><div class="lvgrid">${DOM.map(k=>`<label style="--d:${DC[k]}">${DN[k]}<select data-lv="${k}"><option value="">–</option>${[1,2,3,4,5].map(v=>`<option ${+me.lv[k]===v?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')}</div>
+ ${dt?`<p class="det">Determination: <b>${dt}</b>${dt==='Proficient'?' · can be considered for exit':''}</p>${dt==='Emerging'?'<div class="pf"><button data-go="newc">Start in the Newcomer Hall →</button></div>':''}`:'<p class="tip">Enter all four levels to see the determination.</p>'}
+ ${fd.length&&PR[b]?`<p class="meta" style="margin:8px 0 6px">Focus first (below Level 4):</p><div class="focus">${fd.map(k=>`<div style="--d:${DC[k]}"><b>${DN[k]} · Level ${me.lv[k]}</b><span><button data-plec="${k}">Lecture</button><button data-pd="${k}">Practice</button></span></div>`).join('')}</div>`:''}
+ ${fd.length&&!b?'<p class="tip">Choose your grade band to get your focus list.</p>':''}${b?'<p class="tip">Your wing has a gold ring on the campus.</p>':''}</section>`}
+
+/* lecture modes, Spanish, student voice */
+let hallMode='T',stBand='',gmBand='';try{hallMode=localStorage.getItem('elpa21-mode')||'T'}catch(e){}
+const MODES={T:'Teacher',S:'Student',E:'Español'};
+const DNE={L:'Listening (escuchar)',R:'Reading (leer)',S:'Speaking (hablar)',W:'Writing (escribir)'};
+const ROLE_ES={O:'Coach principal',L:'Coach de Listening',R:'Coach de Reading',S:'Coach de Speaking',W:'Coach de Writing'};
+const UI={en:{play:'▶ Play narration',pause:'❚❚ Pause',back:'Back',next:'Next',leave:'Leave hall',auto:'Auto-advance while narrating',check:'Check my exit ticket',both:'Answer both questions first.',miss:(m,t)=>`${m} of ${t} not quite. Look back at the slides and try again.`,pass:'Exit ticket passed. Lecture attended!',tryit:'Try one now',slide:(i,n)=>`Slide ${i} of ${n}`,task:(i,n)=>`Task ${i} of ${n}`,prac:(d,b)=>`Practice ${d} in the ${b} room →`,send:'Send to my teacher',hall:'Lecture Hall',over:'Test overview'},
+ es:{play:'▶ Escuchar',pause:'❚❚ Pausa',back:'Atrás',next:'Siguiente',leave:'Salir',auto:'Avanzar solo mientras habla',check:'Revisar mi boleto de salida',both:'Contesta las dos preguntas primero.',miss:(m,t)=>`${m} de ${t} no está bien. Repasa las diapositivas e inténtalo otra vez.`,pass:'¡Pasaste el boleto de salida! Clase completada.',tryit:'Pruébalo ahora',slide:(i,n)=>`Diapositiva ${i} de ${n}`,task:(i,n)=>`Tarea ${i} de ${n}`,prac:(d,b)=>`Practica ${d} en el salón de ${b} →`,send:'Enviar a mi maestro',hall:'Auditorio',over:'Cómo funciona'}};
+const STIP={
+L:[['Listen and Match','Look at all the pictures first. Then listen for the one key word.','Mira todas las imágenes primero. Luego escucha la palabra clave.','Escuchas una palabra o una oración y eliges la imagen que corresponde.'],['Follow Instructions','Listen for place words like above, below, next to and between.','Escucha palabras de lugar: above (arriba), below (abajo), next to (al lado), between (entre).','Escuchas instrucciones y pones objetos en el lugar correcto de una escena.'],['Listen for Information','Look at the chart first so you know which blanks to listen for.','Mira la tabla primero para saber qué información falta.','Escuchas información y la arrastras a una gráfica, imagen u organizador.'],['Short Conversation','Read the question first. Listen for who, where and why.','Lee la pregunta primero. Escucha quién, dónde y por qué.','Escuchas una conversación corta y contestas preguntas.'],['Long Conversation','Keep track of what changes in each part.','Fíjate en lo que cambia en cada parte.','Escuchas una conversación larga en partes y contestas preguntas.'],['Student Discussion','Each student has an opinion and a reason. Catch both.','Cada estudiante tiene una opinión y una razón. Escucha las dos.','Escuchas a dos estudiantes dar sus opiniones y razones.'],['Read-Aloud','Picture the story in order: first, next, last.','Imagina la historia en orden: primero, después, al final.','Escuchas un cuento leído en voz alta y contestas preguntas.'],['Debate','Listen for the evidence each speaker uses: numbers, surveys, facts.','Escucha la evidencia de cada persona: números, encuestas, datos.','Escuchas a dos personas debatir y contestas preguntas sobre sus argumentos.'],['Presentation','Listen for the main idea first, then the details.','Escucha primero la idea principal y luego los detalles.','Escuchas una presentación académica con imágenes y contestas preguntas.'],['Lecture','Listen for the main idea first, then the details.','Escucha primero la idea principal y luego los detalles.','Escuchas una clase o discusión académica y contestas preguntas.']],
+R:[['Read and Match','Read every word. Then check each picture.','Lee cada palabra. Luego revisa cada imagen.','Lees una palabra u oración y eliges la imagen que corresponde.'],['Match Picture','Read every word. Then check each picture.','Lee cada palabra. Luego revisa cada imagen.','Lees una palabra u oración y eliges la imagen que corresponde.'],['Read-Along','Follow the words with your eyes while you listen.','Sigue las palabras con los ojos mientras escuchas.','Escuchas una oración y tocas la palabra que oyes.'],['Word Wall','Think about what all the words have in common.','Piensa qué tienen en común todas las palabras.','Relacionas palabras con imágenes de un tema.'],['Read for Details','Check each detail in the text, one at a time.','Revisa cada detalle del texto, uno por uno.','Lees un texto corto y pones objetos donde dice el texto.'],['Correspondence','Ask: who wrote it, and what do they want?','Pregúntate: ¿quién lo escribió y qué quiere?','Lees una nota, carta o correo y contestas preguntas.'],['Procedural','Number the steps. Questions often ask what comes next.','Numera los pasos. Muchas preguntas son sobre qué sigue.','Lees instrucciones paso a paso y contestas preguntas.'],['Literary','Notice how the character feels at the start and at the end.','Fíjate cómo se siente el personaje al principio y al final.','Lees un cuento y contestas preguntas sobre la idea principal, los detalles y el vocabulario.'],['Informational','Find the main idea. Read the graphs and captions too.','Busca la idea principal. Lee también las gráficas y los pies de foto.','Lees un texto informativo de ciencias, matemáticas o tecnología y contestas preguntas.'],['Short Paragraphs','Use the words around a hard word to guess its meaning.','Usa las palabras alrededor de una palabra difícil para adivinar su significado.','Lees un párrafo corto y contestas una pregunta de opción múltiple.'],['Argument','Find the claim, the evidence and the other side.','Busca la afirmación, la evidencia y el otro punto de vista.','Lees un ensayo de argumento de un estudiante y contestas preguntas.']],
+S:[['Classroom Tableau','Answer in a full sentence: The boy is reading a book.','Contesta con una oración completa: The boy is reading a book.','Miras una escena de la escuela y contestas preguntas en voz alta.'],['Show and Share','Use: This is my ___. I like it because ___.','Usa: This is my ___. I like it because ___.','Haces preguntas o presentas un objeto y explicas por qué te gusta.'],['Picture Description','Say what is silly and why.','Di qué es chistoso y por qué.','Describes cosas raras o chistosas en una imagen.'],['Compare Pictures','Say one way they are the same (Both…) and one way they are different (but…).','Di algo igual (Both…) y algo diferente (but…).','Comparas dos imágenes: cómo se parecen y cómo son diferentes.'],['Analyze a Visual','First say what the chart shows, with a number. Then give your side and two reasons.','Primero di qué muestra la gráfica, con un número. Luego da tu opinión y dos razones.','Explicas una gráfica y luego apoyas o rechazas una afirmación.'],['Language Arts','Tell what happened, how the character changed, and why.','Di qué pasó, cómo cambió el personaje y por qué.','Escuchas una presentación sobre un cuento y contestas preguntas en voz alta.'],['Observe and Report','Use first, next, then and finally.','Usa first, next, then y finally.','Ves una demostración de ciencias y cuentas los pasos en orden.'],['Opinion','Say your choice, then because, then another reason.','Di tu opción, luego because y otra razón.','Eliges una opción y das tu opinión con razones.'],['Conversation','Answer the question, then add one more detail.','Contesta la pregunta y agrega un detalle más.','Contestas a compañeros o a una maestra en una conversación.']],
+W:[['Word Builder','Say the word slowly. Which sound is missing?','Di la palabra despacio. ¿Qué sonido falta?','Arrastras letras para completar una palabra.'],['Sentence Builder','Start with the capital letter. End with the period.','Empieza con la mayúscula. Termina con el punto.','Ordenas palabras para formar una oración sobre una imagen.'],['Picture Caption','Who + doing what + where. Capital letter and period.','Quién + qué hace + dónde. Mayúscula y punto.','Escribes una oración sobre una imagen.'],['Storyboard','Write one sentence per picture, then add first, next, then, finally.','Escribe una oración por imagen y luego agrega first, next, then, finally.','Escribes un cuento sobre cuatro imágenes.'],['Opinion','Answer the question, give two reasons and use because.','Contesta la pregunta, da dos razones y usa because.','Escribes tu opinión con razones para contestarle a un amigo.'],['Peer Email','Answer the question, give two reasons and use because.','Contesta la pregunta, da dos razones y usa because.','Contestas el correo de un compañero con tu preferencia y dos razones.'],['Discrete Editing','Read the whole sentence with each choice. Check the verb tense.','Lee la oración completa con cada opción. Revisa el tiempo del verbo.','Eliges la palabra correcta para corregir oraciones.'],['Writing Questions','Start with who, what, when, where, why or how. End with a question mark.','Empieza con who, what, when, where, why o how. Termina con signo de interrogación.','Escuchas un anuncio y escribes tres preguntas.'],['Construct a Claim','Claim, two reasons with examples, the other side, and your answer to it.','Afirmación, dos razones con ejemplos, el otro punto de vista y tu respuesta.','Escribes un ensayo para defender un lado de un tema.']]};
+const stipFor=(d,n)=>STIP[d].find(([k])=>n.includes(k))||[0,'Do one example with a partner first.','Haz un ejemplo con un compañero primero.','Una tarea de la prueba.'];
+const SPLAN={L:[['Read the question before the audio plays.','Picture what you hear.','Listen for signal words: first, because, but, so.'],['Lee la pregunta antes de escuchar.','Imagina lo que escuchas.','Escucha palabras clave: first, because, but, so.']],
+ R:[['Read the question first, then find the answer in the text.','Look at pictures, graphs and titles.','Check every answer choice before you pick.'],['Lee la pregunta primero y busca la respuesta en el texto.','Mira las imágenes, gráficas y títulos.','Revisa todas las opciones antes de elegir.']],
+ S:[['Speak in full sentences.','Answer, reason, example.','Replay your answer. Re-record if you need to.'],['Habla con oraciones completas.','Respuesta, razón, ejemplo.','Escucha tu respuesta. Grábala otra vez si hace falta.']],
+ W:[['Answer every part of the question.','Plan first: your idea, then two reasons.','Reread: capital letters, periods, verb tense.'],['Contesta todas las partes de la pregunta.','Planea primero: tu idea y dos razones.','Revisa: mayúsculas, puntos y tiempos verbales.']]};
+function sfact(d,b,es){const e=early(b);return{L:['A computer plays the audio and scores your answers.','La computadora pone el audio y califica tus respuestas.'],R:['A computer scores your answers. Texts get longer in higher grades.','La computadora califica tus respuestas. Los textos son más largos en grados más altos.'],S:['You record your answers and a real person scores them. You can replay and re-record.','Grabas tus respuestas y una persona las califica. Puedes escucharlas y grabar otra vez.'],W:e?['You drag letters and words. No typing.','Arrastras letras y palabras. No escribes en el teclado.']:['You type your answers and a real person scores them.','Escribes tus respuestas en la computadora y una persona las califica.']}[d][es?1:0]}
+function exitT(d,b,es){const n=b.c[d][0],i=BANDS.indexOf(b),names=b.t[d].map(s=>s.split('|')[0]);
+ const nums=[...new Set(BANDS.map(x=>x.c[d][0]))].filter(v=>v!==n).sort((x,y)=>Math.abs(x-n)-Math.abs(y-n)).slice(0,3);for(const v of[n+3,n-2,n+5])if(nums.length<3&&v>0&&!nums.includes(v))nums.push(v);const o1=[n,...nums].sort((x,y)=>x-y);
+ const right=names[(i+DOM.indexOf(d))%names.length],cand=DOM.filter(k=>k!==d).flatMap(k=>b.t[k].map(s=>s.split('|')[0])),wrong=[];
+ for(let j=0;j<cand.length&&wrong.length<2;j++){const w=cand[(j+i*2)%cand.length];if(!wrong.includes(w)&&!names.some(x=>lw2(x)===lw2(w)))wrong.push(w)}
+ const o2=[right,...wrong],r=(i+d.charCodeAt(0))%o2.length,o2r=[...o2.slice(r),...o2.slice(0,r)];
+ return{h:es?'Boleto de salida':'Exit ticket',quiz:1,qs:[{q:es?`¿Cuántas preguntas de ${DNE[d]} tiene la prueba de ${b.name}?`:`How many ${DN[d]} questions are on the ${b.name} test?`,opts:o1.map(String),a:o1.indexOf(n)},{q:es?`¿Cuál de estas es una tarea de ${DNE[d]} en ${b.name}?`:`Which of these is a ${DN[d]} task in ${b.name}?`,opts:o2r,a:o2r.indexOf(right)}],say:es?'Boleto de salida. Contesta las dos preguntas y luego revisa.':'Exit ticket time. Answer both questions, then check your work.'}}
+function stuSlides(d,bid,es){const b=bandOf(bid),C=COACH[d],S=[],X=(e,s)=>es?s:e,DX=es?DNE:DN;
+ if(d==='O'){const mx=Math.max(...DOM.map(k=>b.c[k][1]));
+  S.push({h:X('Welcome to the Lecture Hall','Bienvenidos al Auditorio'),body:`<p>${X('Meet your coaches. Each one teaches one part of the test.','Conoce a tus coaches. Cada uno enseña una parte de la prueba.')}</p><div class="crew">${DOM.map(k=>`<div style="--d:${COACH[k].c}">${coachSVG(k,'cav sm')}<b>${COACH[k].name}</b><small>${DX[k]}</small></div>`).join('')}</div>`,say:X(`Welcome! I'm ${C.name}, the head coach. ELPA21 checks your English in four ways: listening, reading, speaking and writing. Let's see how it works.`,`¡Bienvenidos! Soy ${C.name}, el coach principal. ELPA21 mide tu inglés de cuatro maneras: escuchar, leer, hablar y escribir. Vamos a ver cómo funciona.`)});
+  const a=X(['Listening, Reading, Speaking and Writing.','You take them on a computer.','You take ELPA21 once a year.'],['Listening, Reading, Speaking y Writing.','Las tomas en una computadora.','Tomas ELPA21 una vez al año.']);
+  S.push({h:X('Four tests','Cuatro pruebas'),body:ulist(a),say:X('There are four tests. ','Son cuatro pruebas. ')+a.join(' ')});
+  const t=X(['There is no timer.','Take your time and check your work.','Read every question carefully.'],['No hay reloj.','Tómate tu tiempo y revisa tu trabajo.','Lee cada pregunta con cuidado.']);
+  S.push({h:X('No time limit','Sin límite de tiempo'),body:ulist(t),say:t.join(' ')});
+  S.push({h:X('Your levels','Tus niveles'),body:`<p>${X('You get a level from 1 to 5 on each test.','Recibes un nivel del 1 al 5 en cada prueba.')}</p><div class="lvl"><div style="--c:#e4572e"><b>Emerging</b>: ${X('Level 1 or 2 on all four.','Nivel 1 o 2 en las cuatro.')}</div><div style="--c:#f3a712"><b>Progressing</b>: ${X('Above Level 2 on at least one, but not Proficient yet.','Más de nivel 2 en al menos una, pero todavía no Proficient.')}</div><div style="--c:#1f9e89"><b>Proficient</b>: ${X('Level 4 or 5 on all four. You can be considered for exit.','Nivel 4 o 5 en las cuatro. Pueden considerar tu salida del programa.')}</div></div>`,say:X('You get a level from 1 to 5 on each test. To be Proficient, you need Level 4 or 5 on all four tests. Then you can be considered for exit. Every test counts!','Recibes un nivel del 1 al 5 en cada prueba. Para ser Proficient necesitas nivel 4 o 5 en las cuatro pruebas. Así pueden considerar tu salida del programa. ¡Cada prueba cuenta!')});
+  S.push({h:`${b.name}`,body:`<p>${tot(b,0)} ${X('questions','preguntas')} · ${tot(b,1)} ${X('points','puntos')}</p><div class="bars">${DOM.map(k=>`<div class="bar"><span>${k}</span><i><b style="width:${b.c[k][1]/mx*100}%;background:${DC[k]}"></b></i><em>${b.c[k][0]} <small>${X('qs','preg.')}</small> · ${b.c[k][1]} <small>${X('pts','ptos')}</small></em></div>`).join('')}</div>`,say:X(`The ${b.name} test has ${tot(b,0)} questions. `,`La prueba de ${b.name} tiene ${tot(b,0)} preguntas. `)+DOM.map(k=>`${DX[k]}: ${b.c[k][0]}.`).join(' ')});
+  S.push({h:X('Exit ticket','Boleto de salida'),quiz:1,qs:[{q:X('Maria has Level 4 in Listening, Reading and Writing, and Level 3 in Speaking. What is she?','María tiene nivel 4 en Listening, Reading y Writing, y nivel 3 en Speaking. ¿Qué es?'),opts:['Emerging','Progressing','Proficient'],a:1},{q:X('Which tests are scored by a real person?','¿Qué pruebas califica una persona?'),opts:['Listening & Reading','Speaking & Writing','Reading & Writing'],a:1}],say:X('Exit ticket time. Answer both questions, then check your work.','Boleto de salida. Contesta las dos preguntas y luego revisa.')});
+  return S}
+ const[n,p]=b.c[d],names=b.t[d].map(s=>s.split('|')[0]),fact=sfact(d,b,es);
+ S.push({h:`${DX[d]} · ${b.name}`,body:`<div class="big"><div><b>${n}</b><span>${X('questions','preguntas')}</span></div><div><b>${p}</b><span>${X('points','puntos')}</span></div><div><b>${names.length}</b><span>${X('task types','tipos de tarea')}</span></div></div><p>${fact}</p>`,say:X(`Hi! I'm ${C.name}. Let's get you ready for the ${b.name} ${DN[d]} test. You will answer ${n} questions worth ${p} points. ${fact}`,`¡Hola! Soy ${C.name}. Vamos a prepararte para la prueba de ${DNE[d]} de ${b.name}. Vas a contestar ${n} preguntas que valen ${p} puntos. ${fact}`)});
+ S.push({h:X('What you will see','Lo que vas a ver'),body:`<ol class="lu">${names.map(x=>`<li>${x}</li>`).join('')}</ol>${es?'<p class="tip">Los nombres están en inglés, como en la prueba.</p>':''}`,say:X(`There are ${names.length} kinds of tasks. Let's look at each one.`,`Hay ${names.length} tipos de tareas. Vamos a ver cada una.`)});
+ b.t[d].forEach((s,j)=>{const[nm,ds]=s.split('|'),st=stipFor(d,nm),desc=es?st[3]:ds,tip=es?st[2]:st[1];S.push({h:nm,task:[j+1,names.length],try:nm,body:`<p class="what">${desc}</p><div class="ctip"><b>${X('Your move','Tu estrategia')}</b>${tip}</div>`,say:`${nm}. ${desc} ${X('Your move:','Tu estrategia:')} ${tip}`})});
+ const pl=SPLAN[d][es?1:0];
+ S.push({h:X("Coach's game plan",'El plan del coach'),body:ulist(pl),say:X(`My game plan for you. One: ${pl[0]} Two: ${pl[1]} Three: ${pl[2]}`,`Mi plan para ti. Uno: ${pl[0]} Dos: ${pl[1]} Tres: ${pl[2]}`)});
+ S.push(exitT(d,b,es));return S}
+function slidesFor(d,bid,m){if(m==='T'){const S=lecSlides(d,bid);S.forEach(s=>{if(s.tag&&s.tag.startsWith('Task'))s.try=s.h});return S}return stuSlides(d,bid,m==='E')}
+function tryIdx(bid,d,nm){if(!PR[bid])return-1;const n=nm.toLowerCase(),f2=n.split(/\s+/).slice(0,2).join(' ');return PR[bid].findIndex(it=>it.d===d&&(n.includes(it.k.toLowerCase())||it.k.toLowerCase().includes(f2)))}
+function hallHTML(){const b=bandOf(hallBand),fd=me.band===hallBand?focusDoms():[];
+ return `<p class="kick" style="--c:${HALL.color}">${HALL.tag}</p><h2>Lecture Hall</h2><p class="meta">Coaches teach the ELPA21 test specs one domain at a time. Each lecture is narrated, has “Try one now” practice after the task slides, and ends with a two-question exit ticket.</p>
+ <h3 class="sec" style="margin-top:0">Who is watching?</h3><div class="bandpick" role="group" aria-label="Lecture version">${Object.entries(MODES).map(([k,v])=>`<button data-hm="${k}" aria-pressed="${k===hallMode}" style="--c:${HALL.color}">${v}</button>`).join('')}</div>
+ <p class="tip">${{T:'Teacher version: test specs, subclaims and teaching tips.',S:'Student version: the coach talks to students, with a move for every task.',E:'Versión en español para estudiantes. Los nombres de las tareas quedan en inglés, como en la prueba.'}[hallMode]}</p>
+ <h3 class="sec">Grade band</h3><div class="bandpick" role="group" aria-label="Grade band">${BANDS.map(x=>`<button data-hb="${x.id}" aria-pressed="${x.id===hallBand}" style="--c:${x.color}" aria-label="${x.name}">${x.chip}</button>`).join('')}</div>
+ <div class="lects">${['O',...DOM].map(k=>{const C=COACH[k],dn=attended(lkey(k,hallBand)),es=hallMode==='E';return`<button class="lect" data-lecture="${k}" data-band="${hallBand}" style="--d:${C.c}">${coachSVG(k)}<span><b>${k==='O'?(es?'Cómo funciona la prueba':'How the test works'):`${(es?DNE:DN)[k]} · ${b.name}`}</b><small>${C.name} · ${slidesFor(k,hallBand,hallMode).length} ${es?'diapositivas':'slides'}</small></span><em>${dn?'✓ Attended':fd.includes(k)?'★ Focus':'Take a seat'}</em></button>`}).join('')}</div>
+ <p class="note">Attended: <b>${nAtt()} of ${NLEC}</b> lectures across all bands.</p>
+ <div class="pf"><button data-notes="${hallBand}">🖨 Printable lecture notes: ${b.name}</button></div>
+ <p class="src">Lectures use the same test specifications and 2020–21 item counts as the wings. Coach tips are classroom suggestions, not test rules. Narration uses your device's built-in voice.</p>
+ <div class="nav"><button data-go="office">← Main office</button><button data-go="${hallBand}">${b.name} wing →</button></div>`}
+function voiceFor(k,es){try{const all=speechSynthesis.getVoices();let vs=all.filter(v=>(es?/^es[-_](US|MX)/i:/^en[-_]US/i).test(v.lang));if(!vs.length&&es)vs=all.filter(v=>/^es/i.test(v.lang));return vs.length?vs[['O','L','R','S','W'].indexOf(k)%vs.length]:null}catch(e){return null}}
+function speakL(){const s=L.slides[L.i],tok=++L.tok,es=L.mode==='E';try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.say);u.lang=es?'es-US':'en-US';u.rate=.95;const v=voiceFor(L.dom,es);if(v)u.voice=v;
+ u.onstart=()=>{if(L&&L.tok===tok)talk(true)};
+ u.onend=u.onerror=()=>{if(!L||L.tok!==tok)return;talk(false);if(L.auto&&L.playing&&L.i<L.slides.length-1){L.i++;renderL();speakL()}else{L.playing=false;renderL()}};
+ speechSynthesis.speak(u)}catch(e){L.playing=false;renderL()}}
+const UIL=()=>UI[L&&L.mode==='E'?'es':'en'];
+function quizHTML(s){const b=bandOf(L.band),U=UIL();
+ return s.qs.map((q,qi)=>`<p class="pq">${qi+1}. ${q.q}</p><div class="opts">${q.opts.map((o,j)=>`<button class="opt ${L.ans[qi]===j?'sel':''}" data-qa="${qi}:${j}"><span>${'ABCD'[j]}</span>${o}</button>`).join('')}</div>`).join('')
+ +`<div class="pf"><button class="pri" data-la="grade">${U.check}</button></div><p class="fb ${L.fb||''}" role="status">${L.msg||''}</p>`
+ +(L.passed?`<div class="pf">${L.dom!=='O'?`<button data-la="practice">${U.prac((L.mode==='E'?DNE:DN)[L.dom],b.name)}</button>`:''}${sendLink({activity:`Lecture exit ticket (${MODES[L.mode]})`,band:L.dom==='O'?'All bands':b.name,domain:L.dom==='O'?'Overview':DN[L.dom],score:`${s.qs.length}/${s.qs.length}`,details:`Passed the ${L.dom==='O'?'test overview':DN[L.dom]} lecture exit ticket`},U.send)}</div>`:'')}
+function renderL(){const C=COACH[L.dom],S=L.slides,s=S[L.i],b=bandOf(L.band),U=UIL(),es=L.mode==='E';
+ const tag=s.task?U.task(...s.task):s.tag||U.slide(L.i+1,S.length),ti=s.try?tryIdx(L.band,L.dom,s.try):-1;
+ lec.innerHTML=`<div class="lw" tabindex="-1" lang="${es?'es':'en'}" style="--c:${HALL.color};--d:${C.c}"><header class="ph"><div><p class="kick">${U.hall} · ${L.dom==='O'?U.over:`${(es?DNE:DN)[L.dom]} · ${b.name}`} · ${MODES[L.mode]}</p><p class="ptag">${C.name} · ${es?ROLE_ES[L.dom]:C.role}</p></div><button class="x" data-la="close" aria-label="Close lecture">×</button></header>
+ <div class="stage"><section class="screen" aria-live="polite"><p class="sn">${tag}</p><h3>${s.h}</h3>${s.quiz?quizHTML(s):s.body}${s.try?`<div class="pf">${ti>=0?`<button class="tryb" data-la="try" data-i="${ti}">${U.tryit} →</button>`:''}${vidLink(L.dom,s.try,es)}</div>`:''}</section><div class="podium">${coachSVG(L.dom)}<p class="bubble">${s.say}</p></div></div>
+ <div class="lprog" aria-label="${U.slide(L.i+1,S.length)}"><i style="width:${(L.i+1)/S.length*100}%"></i></div>
+ <footer class="pf"><button data-la="prev" ${L.i?'':'disabled'}>${U.back}</button><button class="pri" data-la="play">${L.playing?U.pause:U.play}</button><button data-la="next">${L.i<S.length-1?U.next:U.leave}</button></footer>
+ <label class="auto"><input type="checkbox" data-la-auto ${L.auto?'checked':''}> ${U.auto}</label></div>`;
+ if(L.talking)talk(true)}
+function gradeL(){const s=L.slides[L.i],U=UIL();if(s.qs.some((q,qi)=>L.ans[qi]==null)){L.fb='no';L.msg=U.both}
+ else{const miss=s.qs.filter((q,qi)=>L.ans[qi]!==q.a).length;if(miss){L.fb='no';L.msg=U.miss(miss,s.qs.length)}else{L.fb='ok';L.msg=U.pass;L.passed=true;markAtt(lkey(L.dom,L.band))}}renderL()}
+function openL(dom,band,mode){if(P)closeP();const m=mode||hallMode;L={dom,band,mode:m,i:0,tok:0,playing:false,auto:true,ans:{},slides:slidesFor(dom,band,m)};lec.hidden=false;renderL();lec.querySelector('.lw').focus()}
+lec.addEventListener('click',e=>{if(e.target===lec)return closeL();if(!L)return;
+ const a=e.target.closest('[data-la]');if(a){const k=a.dataset.la;
+  if(k==='close')closeL();
+  else if(k==='play'){L.playing=!L.playing;if(L.playing)speakL();else hush();renderL()}
+  else if(k==='prev'||k==='next'){if(k==='next'&&L.i===L.slides.length-1)return closeL();L.i+=k==='next'?1:-1;L.msg='';L.fb='';if(L.playing){renderL();speakL()}else{hush();renderL()}}
+  else if(k==='grade')gradeL();
+  else if(k==='try'){L.playing=false;hush();renderL();openP(L.band,+a.dataset.i)}
+  else if(k==='practice'){const b=L.band;closeL();select(b);openP(b)}return}
+ const q=e.target.closest('[data-qa]');if(q){const[qi,j]=q.dataset.qa.split(':').map(Number);L.ans[qi]=j;L.msg='';L.fb='';renderL()}});
+lec.addEventListener('change',e=>{if(L&&e.target.matches('[data-la-auto]'))L.auto=e.target.checked});
+
+/* speaking recorder */
+let MR=null;
+function recHTML(s){return `<div class="rec">${s.rec?`<button data-act="stoprec" class="on">■ Stop</button><span class="live">● Recording…</span>`:`<button data-act="rec">● ${s.url||s.tr?'Re-record':'Record'}</button>`}${s.url&&!s.rec?`<audio controls src="${s.url}"></audio>`:''}${s.tr?`<p class="trn"><b>What we heard:</b> ${esc(s.tr)}</p>`:''}${s.recMsg?`<p class="trn tip">${s.recMsg}</p>`:''}</div>`}
+function noMic(s){if(DICT){s.dict=true;s.recMsg='Audio recording is blocked here, but the page can write down what you say. Tap Record again.'}else s.recMsg='Recording isn’t available in this browser. Say your answer to a partner, or record it on <a href="https://snorkl.app" target="_blank" rel="noopener">Snorkl ↗</a>.';if(P)renderP()}
+function startRec(s){s.recMsg='';
+ if(s.dict){dictS=s;s.tr='';try{DICT.start().catch(()=>{s.rec=false;s.dict=false;s.recMsg='Microphone not allowed. Say your answer to a partner.';if(P)renderP()})}catch(e){}s.rec=true;renderP();return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder)return noMic(s);
+ navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{const ch=[];MR=new MediaRecorder(st);MR.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};MR.onstop=()=>{const bl=new Blob(ch,{type:MR.mimeType||'audio/webm'});if(s.url)URL.revokeObjectURL(s.url);s.url=URL.createObjectURL(bl);s.rec=false;st.getTracks().forEach(t=>t.stop());if(P)renderP()};MR.start();s.rec=true;renderP()}).catch(()=>noMic(s))}
+function stopRec(s){if(s&&s.dict){try{DICT.stop()}catch(e){}s.rec=false;renderP();return}try{if(MR&&MR.state!=='inactive')MR.stop()}catch(e){}}
+function stopAllRec(){try{if(MR&&MR.state!=='inactive')MR.stop()}catch(e){}try{if(dictS&&dictS.rec&&DICT)DICT.stop()}catch(e){}}
+prac.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a||!P||P.sum)return;const s=P.st[P.i];if(!s)return;if(a.dataset.act==='rec')startRec(s);else if(a.dataset.act==='stoprec')stopRec(s)});
+
+/* speaking studio */
+function studioHTML(){const sb=stBand||(PR[me.band]?me.band:'g912'),b=bandOf(sb);
+ return `<p class="kick" style="--c:${STUDIO.color}">${STUDIO.tag}</p><h2>Speaking Studio</h2><p class="meta">Record yourself, play it back and re-record, the same way the real Speaking test works. Then check your answer against the list.</p>
+ <div class="bandpick" role="group" aria-label="Grade band">${BANDS.map(x=>`<button data-sb="${x.id}" aria-pressed="${x.id===sb}" style="--c:${x.color}" aria-label="${x.name}">${x.chip}</button>`).join('')}</div>
+ <div class="lects">${PR[sb].map((it,i)=>it.d==='S'?`<button class="lect" data-st="${sb}:${i}" style="--d:${DC.S}">${coachSVG('S')}<span><b>${it.k}</b><small>${esc(it.prompt)}</small></span><em>${isDone(sb,i)?'✓ Done':'● Record'}</em></button>`:'').join('')}</div>
+ <h3 class="sec">Speaking tasks in ${b.name}</h3><ul class="tasks" style="--d:${DC.S}">${b.t.S.map(s=>{const[n,d]=s.split('|');return`<li><b>${n}</b><span>${d}</span></li>`}).join('')}</ul>
+ <p class="note"><b>Want AI feedback?</b> Post one of these prompts as a Snorkl assignment. Students record there and get instant feedback. <a href="https://snorkl.app" target="_blank" rel="noopener">Open Snorkl ↗</a></p>
+ <p class="src">Recordings stay on this device and are gone when you close the item. If your browser blocks the microphone, the page tells you what to do instead.</p>
+ <div class="nav"><button data-tohall="${sb}">Speaking lecture</button><button data-go="${sb}">${b.name} wing →</button></div>`}
+
+/* gym arcade */
+function board(){try{return JSON.parse(localStorage.getItem('elpa21-arcade')||'[]')||[]}catch(e){return[]}}
+function genQs(bid){const b=bandOf(bid),Q=[];
+ const mk=(d,q,right,wrong,x={})=>{const o=shuf([right,...wrong]);Q.push(Object.assign({d,q,opts:o,a:o.indexOf(right)},x))};
+ for(const d of DOM){const n=b.c[d][0],nums=[...new Set(BANDS.map(x=>x.c[d][0]))].filter(v=>v!==n).slice(0,3);for(const v of[n+4,n-3,n+7])if(nums.length<3&&v>0&&!nums.includes(v))nums.push(v);
+  mk(d,`How many ${DN[d]} items are on the ${b.name} test?`,String(n),nums.map(String));
+  const names=b.t[d].map(s=>s.split('|')[0]),cand=DOM.filter(k=>k!==d).flatMap(k=>b.t[k].map(s=>s.split('|')[0])).filter(w=>!names.some(x=>lw2(x)===lw2(w)));
+  b.t[d].forEach(s=>{const[nm,ds]=s.split('|'),w=shuf([...cand]).slice(0,2);if(w.length===2)mk(d,`Which of these is a ${DN[d]} task in ${b.name}?`,nm,w);const o=shuf(names.filter(x=>x!==nm)).slice(0,2);if(o.length===2)mk(d,`Which ${DN[d]} task is this? “${ds}”`,nm,o)})}
+ mk('S','Which domain is scored by human raters?',shuf(['Speaking','Writing'])[0],['Listening','Reading']);
+ mk('L','Which two domains make the Comprehension score?','Listening + Reading',['Speaking + Writing','Reading + Writing']);
+ for(let j=0;j<4;j++){const lv=DOM.map(()=>1+(Math.random()*5|0));if(j===0)lv.fill(4+(Math.random()*2|0));if(j===1)lv.fill(1+(Math.random()*2|0));const ans=determ(Object.fromEntries(DOM.map((k,i)=>[k,lv[i]])));mk(DOM[j],`Levels: L ${lv[0]}, R ${lv[1]}, S ${lv[2]}, W ${lv[3]}. What is the determination?`,ans,['Emerging','Progressing','Proficient'].filter(x=>x!==ans))}
+ PR[bid].forEach(it=>{
+  if(it.type==='mc')mk(it.d,it.q,it.opts[it.a],it.opts.filter((x,i)=>i!==it.a),{ctx:it.text,chart:it.chart,audio:it.audio});
+  if(it.type==='drop'){const bl=blanks(it);bl.forEach((o,k)=>{let n=0;const sent=it.text.replace(/\{([^}]+)\}/g,(m,g)=>{const kk=n++;return kk===k?'_____':g.split('|').find(x=>x.endsWith('*')).slice(0,-1)});const right=o.find(x=>x.endsWith('*')).slice(0,-1);mk('W','Choose the word that fits the blank.',right,o.filter(x=>!x.endsWith('*')),{ctx:sent})})}});
+ return shuf(Q)}
+const arc=document.getElementById('arc');let A=null,arcT=null;
+function startA(bid){if(P)closeP();if(L)closeL();clearInterval(arcT);A={bid,pool:genQs(bid),i:0,score:0,streak:0,best:0,right:0,tot:0,end:performance.now()+90000,over:false};arc.hidden=false;renderA();arcT=setInterval(tickA,250);arc.querySelector('.pw').focus()}
+function tickA(){if(!A||A.over)return;const left=Math.max(0,A.end-performance.now()),el=arc.querySelector('[data-tm]'),bar=arc.querySelector('.tbar i');if(el)el.textContent=Math.ceil(left/1000);if(bar)bar.style.width=left/900+'%';if(left<=0)finishA()}
+function finishA(){A.over=true;A.lock=false;clearInterval(arcT);try{speechSynthesis.cancel()}catch(e){}renderA()}
+function closeA(){clearInterval(arcT);try{speechSynthesis.cancel()}catch(e){}A=null;arc.hidden=true;if(cur)render()}
+function renderA(){const b=bandOf(A.bid);
+ if(A.over){const pct=A.tot?Math.round(A.right/A.tot*100):0;
+  arc.innerHTML=`<div class="pw" tabindex="-1" style="--c:${GYM.color};--d:${GYM.color}"><header class="ph"><div><p class="kick">Gym Arcade · ${b.name}</p><p class="ptag">Time!</p></div><button class="x" data-aa="close" aria-label="Close arcade">×</button></header>
+  <div class="pbody sum"><h2>${A.score} points</h2><p>${A.right} of ${A.tot} correct (${pct}%) · best streak ${A.best}</p>
+  ${A.saved?'<p class="fb ok">Saved to the leaderboard.</p>':`<label class="ql">Name for the leaderboard<input data-an value="${esc(me.name)}" maxlength="24" autocomplete="off"></label><div class="pf"><button class="pri" data-aa="save">Save my score</button></div>`}
+  <div class="pf"><button data-aa="again">Play again</button>${sendLink({activity:'Gym arcade',band:b.name,domain:'Mixed',score:String(A.score),details:`${A.right}/${A.tot} correct, best streak ${A.best}`})}</div></div></div>`;return}
+ const q=A.pool[A.i%A.pool.length];
+ arc.innerHTML=`<div class="pw" tabindex="-1" style="--c:${GYM.color};--d:${DC[q.d]}"><header class="ph"><div><p class="kick">Gym Arcade · ${b.name}</p></div><button class="x" data-aa="close" aria-label="Close arcade">×</button></header>
+ <div class="ahud"><span>Score <b>${A.score}</b></span><span>Streak <b>${A.streak}</b></span><span>Time <b data-tm>${Math.ceil(Math.max(0,A.end-performance.now())/1000)}</b></span></div><div class="tbar"><i style="width:${Math.max(0,A.end-performance.now())/900}%"></i></div>
+ <p><span class="dtag">${DN[q.d]}</span></p>${q.audio?`<div class="aud"><button data-aa="say">▶ Play audio</button></div>`:''}${q.ctx?`<div class="psg">${esc(q.ctx).replace(/\n/g,'<br>')}</div>`:''}${q.chart?chartHTML(q.chart):''}
+ <p class="pq lead">${esc(q.q)}</p><div class="opts">${q.opts.map((o,j)=>`<button class="opt ${A.pick===j?(j===q.a?'ok':'no'):A.pick!=null&&j===q.a?'ok':''}" data-ao="${j}"><span>${'ABCD'[j]}</span>${esc(o)}</button>`).join('')}</div>
+ <p class="fb ${A.fb||''}" role="status">${A.msg||''}</p></div>`}
+arc.addEventListener('click',e=>{if(e.target===arc)return closeA();if(!A)return;const a=e.target.closest('[data-aa]');
+ if(a){const k=a.dataset.aa,q=A.pool[A.i%A.pool.length];
+  if(k==='close')closeA();else if(k==='again')startA(A.bid);else if(k==='say'&&q.audio)say(q.audio);
+  else if(k==='save'){const inp=arc.querySelector('[data-an]'),n=(inp&&inp.value.trim())||'Player';if(!me.name){me.name=n;saveMe(false)}const lb=board();lb.push({n,s:A.score,b:bandOf(A.bid).name});lb.sort((x,y)=>y.s-x.s);try{localStorage.setItem('elpa21-arcade',JSON.stringify(lb.slice(0,20)))}catch(e){}A.saved=1;renderA()}return}
+ const o=e.target.closest('[data-ao]');if(!o||A.lock||A.over)return;const q=A.pool[A.i%A.pool.length],j=+o.dataset.ao;A.lock=true;A.pick=j;A.tot++;
+ if(j===q.a){A.score+=10+2*A.streak;A.streak++;A.best=Math.max(A.best,A.streak);A.right++;A.fb='ok';A.msg=A.streak>2?`Streak ×${A.streak}!`:'Correct!'}else{A.streak=0;A.fb='no';A.msg='Not quite. The green one is right.'}
+ renderA();setTimeout(()=>{if(!A||A.over)return;try{speechSynthesis.cancel()}catch(e){}A.i++;A.pick=null;A.msg='';A.fb='';A.lock=false;renderA()},j===q.a?650:1400)});
+function gymHTML(){const gb=gmBand||(PR[me.band]?me.band:'g912'),b=bandOf(gb),lb=board().slice(0,10);
+ return `<p class="kick" style="--c:${GYM.color}">${GYM.tag}</p><h2>Gym Arcade</h2><p class="meta">90-second rounds that mix all four domains: test specs, reading, listening and grammar fixes. Answer streaks earn bonus points.</p>
+ <div class="bandpick" role="group" aria-label="Grade band">${BANDS.map(x=>`<button data-gb="${x.id}" aria-pressed="${x.id===gb}" style="--c:${x.color}" aria-label="${x.name}">${x.chip}</button>`).join('')}</div>
+ <button class="go" data-arc="${gb}" style="--c:${GYM.color}"><span><b>Start a 90-second round</b><small>${b.name} · mixed domains</small></span><em>Play</em></button>
+ <h3 class="sec">Leaderboard <small class="meta">· this device</small></h3>
+ ${lb.length?`<table class="lbt"><thead><tr><th>#</th><th>Name</th><th>Band</th><th>Score</th></tr></thead><tbody>${lb.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.n)}</td><td>${esc(r.b)}</td><td>${+r.s||0}</td></tr>`).join('')}</tbody></table>`:'<p class="tip">No scores yet. Be the first.</p>'}
+ <div class="nav"><button data-go="office">← Main office</button><button data-go="${gb}">${b.name} wing →</button></div>`}
+
+/* printable notes */
+const notes=document.getElementById('notes');let N=null;
+function notesSheet(bid){const b=bandOf(bid);
+ return `<article class="sheet"><header class="nh"><div><p class="kick" style="--c:${b.color}">ELPA21 Academy · Lecture Hall notes</p><h1>${b.name} test specs</h1><p class="meta">Summative: four separate domain tests, computer-based, untimed, one opportunity per year · ${tot(b,0)} items · ${tot(b,1)} score points</p></div><div class="qr" data-qr></div></header>
+ <table class="nt"><thead><tr><th>Domain</th><th>Items</th><th>Points</th><th>Scored by</th><th>Subclaims</th></tr></thead><tbody>${DOM.map(k=>`<tr><td><b>${DN[k]}</b></td><td>${b.c[k][0]}</td><td>${b.c[k][1]}</td><td>${k==='L'||k==='R'?'Machine':'Human raters'}</td><td>${b.sub[k]}</td></tr>`).join('')}</tbody></table>
+ <div class="ncols">${DOM.map(k=>`<section style="--d:${DC[k]}"><h2>${DN[k]}</h2><ul>${b.t[k].map(s=>{const[n,d]=s.split('|');return`<li><b>${n}.</b> ${d}<i>Tip: ${tipFor(k,n)}</i></li>`}).join('')}</ul></section>`).join('')}</div>
+ <p class="nnote"><b>Band note:</b> ${b.note}</p>
+ <p class="nnote"><b>Proficiency:</b> Emerging = Level 1–2 in all four domains · Progressing = above Level 2 in at least one domain, not yet Proficient · Proficient = Level 4–5 in every domain (can be considered for exit).</p>
+ <p class="nnote"><b>Standards behind the subclaims:</b> ${STD.map((s,i)=>`${i+1} ${s}`).join(' · ')}</p>
+ <div class="nlines"><b>Teacher reflection (NBCT evidence)</b><span>Students who need this most, and their current levels:</span><span>How I will use these specs in instruction this week:</span><span>Evidence of impact (exit tickets, practice, arcade scores):</span></div>
+ <p class="src">Counts: 2020–21 ELPA21 online summative forms (technical report). Task types and subclaims: ELPA21 test specifications. Tips are classroom suggestions. Check MDE's current ELPA21 materials before quoting numbers. Scan the code to open the 3D Academy.</p></article>`}
+function openN(bid){N=bid;notes.innerHTML=`<div class="nbar"><button data-nn="print">🖨 Print or save as PDF</button>${DLS?'<button data-nn="dl">Download</button>':''}<button data-nn="close">Close</button><small>If the print window doesn't open${DLS?', use Download and print from your browser':', print from your browser menu'}.</small></div>`+notesSheet(bid);notes.hidden=false;document.body.classList.add('np');drawQR()}
+function closeN(){N=null;notes.hidden=true;notes.innerHTML='';document.body.classList.remove('np')}
+function drawQR(){const el=notes.querySelector('[data-qr]');if(!el)return;const draw=()=>{try{const q=window.qrcode(0,'M');q.addData(SHARE);q.make();el.innerHTML=q.createSvgTag({cellSize:3,margin:0,scalable:true})+'<small>Open the 3D Academy</small>'}catch(e){el.innerHTML='<small>'+SHARE+'</small>'}};
+ if(window.qrcode)return draw();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js';s.onload=draw;s.onerror=()=>{el.innerHTML='<small>'+SHARE+'</small>'};document.head.append(s)}
+notes.addEventListener('click',e=>{const a=e.target.closest('[data-nn]');if(!a)return;const k=a.dataset.nn;
+ if(k==='close')closeN();else if(k==='print'){try{window.print()}catch(err){}}
+ else if(k==='dl'&&DLS){const css=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>ELPA21 ${bandOf(N).name} lecture notes</title><link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"><style>${css}body{overflow:auto;height:auto;background:#fff}</style></head><body><div id="notes" style="position:static">${notes.querySelector('.sheet').outerHTML}</div></body></html>`;
+  Promise.resolve(DLS.save({filename:`elpa21-${N}-lecture-notes.html`,data:html})).catch(()=>{})}});
+
+/* panel wiring */
+pbody.addEventListener('click',e=>{const t=e.target.closest('[data-hm],[data-notes],[data-plec],[data-pd],[data-st],[data-sb],[data-gb],[data-arc]');if(!t)return;const ds=t.dataset;
+ if(ds.hm){hallMode=ds.hm;try{localStorage.setItem('elpa21-mode',hallMode)}catch(e){}render()}
+ else if(ds.notes)openN(ds.notes);
+ else if(ds.plec&&PR[me.band])openL(ds.plec,me.band,'S');
+ else if(ds.pd&&PR[me.band]){const i=PR[me.band].findIndex(x=>x.d===ds.pd);openP(me.band,Math.max(0,i))}
+ else if(ds.st){const[bid,i]=ds.st.split(':');openP(bid,+i)}
+ else if(ds.sb){stBand=ds.sb;render()}else if(ds.gb){gmBand=ds.gb;render()}else if(ds.arc)startA(ds.arc)});
+pbody.addEventListener('input',e=>{const t=e.target;if(t.dataset.me==='name'||t.dataset.me==='period')me[t.dataset.me]=t.value.trim()});
+pbody.addEventListener('change',e=>{const t=e.target;if(t.dataset.me!=null){me[t.dataset.me]=t.value.trim();saveMe(t.tagName==='SELECT')}else if(t.dataset.lv){me.lv[t.dataset.lv]=t.value;saveMe(true)}});
+placeRing();
+
+/* ---------- newcomer hall ---------- */
+Object.assign(ICON,{
+pencil:'<path d="M10 54 14 40 44 10l10 10-30 30z" fill="#f6b91a"/><path d="M44 10l10 10 4-4c2-2 2-4 0-6l-4-4c-2-2-4-2-6 0z" fill="#e86a8a"/><path d="M10 54l4-14 10 10z" fill="#f1d3a4"/><path d="M10 54l2-6 4 4z" fill="#333"/>',
+bus:'<rect x="6" y="14" width="52" height="34" rx="6" fill="#f2b200"/><rect x="12" y="20" width="12" height="10" fill="#cfe6ff"/><rect x="27" y="20" width="12" height="10" fill="#cfe6ff"/><rect x="42" y="20" width="10" height="10" fill="#cfe6ff"/><rect x="6" y="36" width="52" height="3" fill="#333"/><circle cx="18" cy="50" r="6" fill="#222"/><circle cx="46" cy="50" r="6" fill="#222"/>',
+chair:'<rect x="18" y="8" width="28" height="26" rx="3" fill="#8a5a32"/><rect x="14" y="32" width="36" height="6" fill="#6d4524"/><rect x="16" y="38" width="4" height="20" fill="#6d4524"/><rect x="44" y="38" width="4" height="20" fill="#6d4524"/>',
+clock:'<circle cx="32" cy="32" r="24" fill="#fff" stroke="#2f6fd6" stroke-width="5"/><path d="M32 32V16M32 32l10 6" stroke="#222" stroke-width="4" stroke-linecap="round"/>',
+bag:'<rect x="14" y="16" width="36" height="42" rx="10" fill="#c0392b"/><path d="M24 16v-4a8 8 0 0 1 16 0v4" stroke="#7a2318" stroke-width="4" fill="none"/><rect x="20" y="36" width="24" height="14" rx="4" fill="#e45b4b"/>',
+door:'<rect x="16" y="6" width="32" height="54" rx="2" fill="#8a5a32"/><rect x="20" y="10" width="24" height="20" fill="#a77446"/><circle cx="42" cy="36" r="3" fill="#f6b91a"/>',
+car:'<path d="M8 40l6-14c1-3 4-4 7-4h22c3 0 6 1 7 4l6 14z" fill="#2f6fd6"/><rect x="6" y="38" width="52" height="12" rx="4" fill="#2f6fd6"/><rect x="18" y="26" width="12" height="10" fill="#cfe6ff"/><rect x="34" y="26" width="12" height="10" fill="#cfe6ff"/><circle cx="18" cy="50" r="6" fill="#222"/><circle cx="46" cy="50" r="6" fill="#222"/>',
+dog:'<ellipse cx="34" cy="40" rx="20" ry="12" fill="#a0612e"/><circle cx="16" cy="28" r="10" fill="#a0612e"/><path d="M8 22l-2 12 6-4z" fill="#6d3d18"/><circle cx="14" cy="26" r="2" fill="#222"/><circle cx="7" cy="30" r="2" fill="#222"/><rect x="20" y="46" width="5" height="12" fill="#a0612e"/><rect x="42" y="46" width="5" height="12" fill="#a0612e"/><path d="M53 36q8-6 6-14" stroke="#a0612e" stroke-width="4" fill="none"/>'});
+const ES=s=>` <span class="es">${s}</span>`;
+const LM='Listen. Tap the picture you hear.'+ES('Escucha. Toca la imagen que oyes.'),RM='Read. Tap the picture that matches.'+ES('Lee. Toca la imagen correcta.');
+const NROOMS=[
+{id:'n1',n:'Listen & Match',es:'Escucha y relaciona',d:'L',like:'Listen and Match',icon:'clock',items:[
+ {d:'L',k:'Listen and Match',sc:'8L',type:'pick',prompt:LM,audio:'pencil.',opts:['book','pencil','apple'],a:1},
+ {d:'L',k:'Listen and Match',sc:'8L',type:'pick',prompt:LM,audio:'bus.',opts:['car','house','bus'],a:2},
+ {d:'L',k:'Listen and Match',sc:'8L',type:'pick',prompt:LM,audio:'chair.',opts:['chair','door','tree'],a:0},
+ {d:'L',k:'Listen and Match',sc:'8L',type:'pick',prompt:LM,audio:'clock.',opts:['sun','clock','ball'],a:1},
+ {d:'L',k:'Listen and Match',sc:'1L',type:'pick',prompt:'Listen. Which animal is under the tree?'+ES('Escucha. ¿Qué animal está debajo del árbol?'),audio:'The dog is under the tree.',opts:['dog','cat','fish'],a:0},
+ {d:'L',k:'Listen and Match',sc:'1L',type:'pick',prompt:'Listen. Where is the book?'+ES('Escucha. ¿Dónde está el libro?'),audio:'I put my book in my backpack.',opts:['bag','chair','car'],a:0}]},
+{id:'n2',n:'Read & Match',es:'Lee y relaciona',d:'R',like:'Read and Match',icon:'book',items:[
+ {d:'R',k:'Read and Match',sc:'8R',type:'pick',prompt:RM,word:'bus',opts:['bus','car','door'],a:0},
+ {d:'R',k:'Read and Match',sc:'8R',type:'pick',prompt:RM,word:'door',opts:['chair','door','house'],a:1},
+ {d:'R',k:'Read and Match',sc:'8R',type:'pick',prompt:RM,word:'backpack',opts:['bag','book','ball'],a:0},
+ {d:'R',k:'Read and Match',sc:'1R',type:'pick',prompt:RM,word:'I see a dog.',opts:['cat','fish','dog'],a:2},
+ {d:'R',k:'Read and Match',sc:'1R',type:'pick',prompt:RM,word:'The car is blue.',opts:['car','bus','sun'],a:0},
+ {d:'R',k:'Read and Match',sc:'1R',type:'pick',prompt:RM,word:'It is eight o’clock.',opts:['clock','pencil','tree'],a:0}]},
+{id:'n3',n:'School Talk',es:'Conversaciones en la escuela',d:'L',like:'Short Conversation',icon:'door',items:[
+ {d:'L',k:'Short Conversation',sc:'2L',type:'mc',prompt:'Listen to the conversation.'+ES('Escucha la conversación.'),audio:'Student: Excuse me, where is the bathroom? Teacher: It is next to the office.',q:'Where is the bathroom?',opts:['Next to the office','In the gym','In the cafeteria'],a:0},
+ {d:'L',k:'Short Conversation',sc:'2L',type:'mc',prompt:'Listen to the conversation.'+ES('Escucha la conversación.'),audio:'Teacher: Do you have a pencil? Student: No. Can I borrow one, please? Teacher: Yes. Here you go.',q:'What does the student need?',opts:['A book','A pencil','A chair'],a:1},
+ {d:'L',k:'Short Conversation',sc:'2L',type:'mc',prompt:'Listen to the conversation.'+ES('Escucha la conversación.'),audio:'Girl: What time is lunch? Boy: Lunch is at twelve o’clock, in the cafeteria.',q:'When is lunch?',opts:['At 8:00','At 10:00','At 12:00'],a:2},
+ {d:'L',k:'Short Conversation',sc:'2L',type:'mc',prompt:'Listen to the conversation.'+ES('Escucha la conversación.'),audio:'Nurse: How do you feel? Student: I feel sick. My head hurts.',q:'Where is the student?',opts:['At the nurse’s office','In the library','On the bus'],a:0}]},
+{id:'n4',n:'Read a Note',es:'Lee una nota',d:'R',like:'Short Correspondence',icon:'pencil',items:[
+ {d:'R',k:'Short Correspondence',sc:'2R',type:'mc',prompt:'Read. Then answer.'+ES('Lee y contesta.'),text:'Hi Ana,\nThe bus comes at 7:15. Wait at the corner by the store.\nMom',q:'What time does the bus come?',opts:['7:00','7:15','7:50'],a:1},
+ {d:'R',k:'Short Informational',sc:'1R',type:'mc',prompt:'Read. Then answer.'+ES('Lee y contesta.'),text:'LUNCH MENU · Monday\nChicken and rice\nApple\nMilk',q:'What fruit is on the menu?',opts:['Banana','Orange','Apple'],a:2},
+ {d:'R',k:'Short Informational',sc:'1R',type:'mc',prompt:'Read. Then answer.'+ES('Lee y contesta.'),text:'Class Schedule\n1st: English · Room 12\n2nd: Math · Room 5\n3rd: Science · Room 20',q:'Where is Math class?',opts:['Room 5','Room 12','Room 20'],a:0},
+ {d:'R',k:'Short Correspondence',sc:'2R',type:'mc',prompt:'Read. Then answer.'+ES('Lee y contesta.'),text:'Text from Leo: “No school on Friday! See you Monday.”',q:'When is there no school?',opts:['Monday','Wednesday','Friday'],a:2}]},
+{id:'n5',n:'Word & Sentence Builder',es:'Palabras y oraciones',d:'W',like:'Word Builder · Sentence Builder',icon:'pencil',items:[
+ {d:'W',k:'Word Builder',sc:'10W',type:'spell',icon:'bus',word:'bus',m:1,letters:['a','u','o'],prompt:'Drag the missing letter.'+ES('Pon la letra que falta.')},
+ {d:'W',k:'Word Builder',sc:'10W',type:'spell',icon:'dog',word:'dog',m:1,letters:['o','i','e'],prompt:'Drag the missing letter.'+ES('Pon la letra que falta.')},
+ {d:'W',k:'Word Builder',sc:'10W',type:'spell',icon:'car',word:'car',m:1,letters:['o','a','u'],prompt:'Drag the missing letter.'+ES('Pon la letra que falta.')},
+ {d:'W',k:'Word Builder',sc:'10W',type:'spell',icon:'pencil',word:'pencil',m:1,letters:['a','i','e'],prompt:'Drag the missing letter.'+ES('Pon la letra que falta.')},
+ {d:'W',k:'Sentence Builder',sc:'3W',type:'order',icon:'bus',sentence:'The bus is yellow.',prompt:'Put the words in order.'+ES('Ordena las palabras.')},
+ {d:'W',k:'Sentence Builder',sc:'3W',type:'order',icon:'dog',sentence:'I have a big dog.',prompt:'Put the words in order.'+ES('Ordena las palabras.')},
+ {d:'W',k:'Sentence Builder',sc:'3W',type:'order',icon:'clock',sentence:'It is time for school.',prompt:'Put the words in order.'+ES('Ordena las palabras.')}]},
+{id:'n6',n:'Say It',es:'Dilo',d:'S',like:'Classroom Tableau · Picture Description',icon:'bag',items:[
+ {d:'S',k:'Introduce Yourself',sc:'2S',type:'speak',prompt:'Tell about you.'+ES('Habla de ti.'),audio:'Tell me about you. What is your name? Where are you from? What language do you speak?',frames:['My name is ___.','I am from ___.','I speak ___.'],checks:['I said my name.','I said where I am from.','I said my language.']},
+ {d:'S',k:'Classroom Tableau',sc:'3S',type:'speak',prompt:'What is it? What do you do with it?'+ES('¿Qué es? ¿Para qué lo usas?'),audio:'What is it? What do you do with it?',icons:['pencil'],frames:['This is a ___.','I use it to ___.'],checks:['I named the thing.','I said what I do with it.']},
+ {d:'S',k:'Picture Description',sc:'3S',type:'speak',prompt:'What is silly in this picture?'+ES('¿Qué es chistoso en esta imagen?'),audio:'What is silly in this picture? Tell why.',icons:['fishtree'],frames:['The ___ is in the ___.','That is silly because ___.'],checks:['I said what is silly.','I said why.']},
+ {d:'S',k:'Ask for Help',sc:'2S',type:'speak',prompt:'You don’t understand the homework. Ask your teacher for help.'+ES('No entiendes la tarea. Pide ayuda a tu maestro.'),audio:'You do not understand the homework. Ask your teacher for help.',frames:['Excuse me, can you help me, please?','I don’t understand ___.','Can you say it again, please?'],checks:['I said excuse me.','I asked for help.','I said please.']},
+ {d:'S',k:'Compare Pictures',sc:'3S',type:'speak',prompt:'How are the car and the bus the same? How are they different?'+ES('¿En qué se parecen el carro y el autobús? ¿En qué son diferentes?'),audio:'How are the car and the bus the same? How are they different?',icons:['car','bus'],frames:['Both have ___.','The car is ___, but the bus is ___.'],checks:['I said one way they are the same.','I said one way they are different.']}]},
+{id:'n7',n:'Write It',es:'Escríbelo',d:'W',like:'Picture Caption · Editing',icon:'house',items:[
+ {d:'W',k:'Discrete Editing',sc:'10W',type:'drop',prompt:'Choose the right word.'+ES('Elige la palabra correcta.'),text:'I {am*|is|are} a new student. My teacher {is*|am|are} nice. We {are*|is|am} in Room 12.'},
+ {d:'W',k:'Picture Caption',sc:'3W',type:'write',icon:'bus',prompt:'Write one sentence about the picture.'+ES('Escribe una oración sobre la imagen.'),min:4,checks:[['Starts with a capital letter','^\\s*[A-Z]'],['Ends with a period','[.!?]\\s*$']],bank:['bus','yellow','big','school'],model:'The school bus is big and yellow.'},
+ {d:'W',k:'Write About You',sc:'3W',type:'write',prompt:'Write 3 sentences about you: your name, your country, and something you like.'+ES('Escribe 3 oraciones sobre ti: tu nombre, tu país y algo que te gusta.'),min:12,checks:[['Says your name (My name is…)','\\bmy name is\\b'],['Says where you are from (I am from…)','\\bi am from\\b'],['Says what you like (I like…)','\\bi like\\b']],bank:['My name is','I am from','I like'],model:'My name is Carlos. I am from Guatemala. I like soccer and music.'}]}];
+const ROOMV={};NROOMS.forEach(r=>{PR[r.id]=r.items;ROOMV[r.id]={b:{id:r.id,name:'Newcomer · '+r.n,color:NEWC.color,tag:r.n}}});
+const PHR=[['Hello. My name is ___.','Hola. Me llamo ___.'],['Can you help me, please?','¿Me puede ayudar, por favor?'],['I don’t understand.','No entiendo.'],['Can you say it again, please?','¿Lo puede repetir, por favor?'],['Can you speak slowly, please?','¿Puede hablar más despacio, por favor?'],['May I go to the bathroom?','¿Puedo ir al baño?'],['I need a pencil.','Necesito un lápiz.'],['Where is the office?','¿Dónde está la oficina?'],['How do you say ___ in English?','¿Cómo se dice ___ en inglés?'],['What does ___ mean?','¿Qué significa ___?'],['I am finished.','Terminé.'],['Thank you!','¡Gracias!']];
+let noES=false;try{noES=localStorage.getItem('elpa21-noes')==='1'}catch(e){}document.body.classList.toggle('noes',noES);
+function newcHTML(){const nd=NROOMS.reduce((s,r)=>s+nDone(r.id),0),nt=NROOMS.reduce((s,r)=>s+r.items.length,0);
+ return `<p class="kick" style="--c:${NEWC.color}">${NEWC.tag}</p><h2>Newcomer Hall</h2><p class="meta">ELPA21 practice for Level 1–2 English: pictures, short audio and sentence frames, in the same formats as the test.${ES('Práctica para ELPA21 con imágenes, audio corto y frases de apoyo.')}</p>
+ <div class="pf" style="margin:0 0 14px"><button data-nes>${noES?'Show Spanish help':'Hide Spanish help'}</button><button data-nlec>Lecture Hall en español</button></div>
+ <p class="note" style="margin:0 0 12px">Rooms finished: <b>${nd} of ${nt}</b> items</p>
+ <div class="lects">${NROOMS.map(r=>`<button class="lect" data-nr="${r.id}" style="--d:${DC[r.d]}">${svg(r.icon,'ic')}<span><b>${r.n}</b><small>${r.es} · ${DN[r.d]} · like “${r.like}”</small></span><em>${nDone(r.id)}/${r.items.length}</em></button>`).join('')}</div>
+ <h3 class="sec">Phrasebook · tap to hear${ES('Toca para escuchar')}</h3>
+ <div class="phr">${PHR.map(([en,es])=>`<button data-say="${esc(en)}">${en}<small class="es">${es}</small></button>`).join('')}</div>
+ <p class="src">Original practice items modeled on ELPA21 task types. Audio uses your device's built-in voice.</p>
+ <div class="nav"><button data-go="office">← Main office</button><button data-go="studio">Speaking Studio →</button></div>`}
+pbody.addEventListener('click',e=>{const t=e.target.closest('[data-nr],[data-nes],[data-say],[data-nlec]');if(!t)return;const ds=t.dataset;
+ if(ds.nr!=null)openP(ds.nr);
+ else if(ds.nes!=null){noES=!noES;document.body.classList.toggle('noes',noES);try{localStorage.setItem('elpa21-noes',noES?'1':'0')}catch(e){}render()}
+ else if(ds.say!=null)say(ds.say.replace(/_+/g,'blank'));
+ else if(ds.nlec!=null){hallMode='E';try{localStorage.setItem('elpa21-mode','E')}catch(e){}hallBand=PR[me.band]&&BANDS.some(b=>b.id===me.band)?me.band:'g912';select('hall')}});
+
+/* ---------- wayfinding ---------- */
+const GRADES=[['K','k'],['1','g1'],['2','g23'],['3','g23'],['4','g45'],['5','g45'],['6','g68'],['7','g68'],['8','g68'],['9','g912'],['10','g912'],['11','g912'],['12','g912']];
+const WHERE={k:'Front left of the campus, next to the yellow buses. One floor.',g1:'Front right of the campus, across from the Kindergarten wing. One floor.',g23:'Middle left, facing the courtyard. Two floors.',g45:'Middle right, facing the courtyard. Two floors.',g68:'Back left, behind the courtyard. Three floors.',g912:'Back right, behind the courtyard. Three floors.',newc:'Far back in the middle, behind the 6–8 and 9–12 wings.'};
+function wayHTML(){const b=me.band&&blds[me.band]&&PR[me.band]?blds[me.band].b:null,em=determ(me.lv)==='Emerging';
+ return `<section class="way"><h3 class="sec" style="margin-top:0">Find your building${ES('Encuentra tu edificio')}</h3>
+ <p class="meta" style="margin:0 0 8px">Tap your grade.${ES('Toca tu grado.')}</p>
+ <div class="grades" role="group" aria-label="Your grade">${GRADES.map(([g,id])=>`<button data-grade="${id}" data-g="${g}" aria-pressed="${me.grade===g}" aria-label="Grade ${g}">${g}</button>`).join('')}</div>
+ <button class="newb" data-grade="newc" data-g="new">I am new to English${ES('Soy nuevo en inglés')}</button>
+ ${b?`<div class="you" style="--c:${b.color};--d:${b.color}"><b>Your building: ${b.name} wing</b><span>${WHERE[b.id]}</span>${em?`<span>New to English? Start in the Newcomer Hall: ${WHERE.newc}</span>`:''}<div class="pf"><button class="pri" data-go="${b.id}">Take me there →</button>${em?'<button data-go="newc">Newcomer Hall →</button>':''}</div></div>`:''}</section>`}
+pbody.addEventListener('click',e=>{const t=e.target.closest('[data-grade]');if(!t)return;const id=t.dataset.grade;
+ if(id==='newc'){say('Welcome! Your building is the Newcomer Hall.');select('newc');return}
+ me.band=id;me.grade=t.dataset.g;saveMe(false);const b=blds[id].b;say(`Your building is the ${b.name} wing.`);select(id)});
+if(!location.hash.slice(1)&&!me.band)setTimeout(()=>{if(!cur)select('office')},900);
+
+/* ---------- video library ---------- */
+const VQ={
+L:[['Listen and Match','ESL listening practice pictures vocabulary for teens','Quick picture games: hear it, spot it.'],['Follow Instructions','prepositions of place song ESL','A catchy song for in, on, under, next to and between.'],['Listen for Information','ESL listening practice charts and tables','Fill in the missing info like a detective.'],['Short Conversation','everyday English conversations for teens slow','Real teen talk, slowed down.'],['Long Conversation','English listening practice school conversation','Longer school chats in parts.'],['Student Discussion','agree and disagree in English ESL lesson','How people say “I agree” and “I disagree.”'],['Read-Aloud','short stories read aloud for English learners','Story time with pictures.'],['Debate','student debate for kids claim and evidence','Watch two sides battle it out with evidence.'],['Presentation','Cornell notes explained for students','The note trick that makes lectures easy.'],['Lecture','how to take notes during a lecture for students','Catch the main idea and the details.']],
+R:[['Read and Match','sight words for older English learners','Fast word-reading practice.'],['Match Picture','sight words for older English learners','Fast word-reading practice.'],['Read-Along','read along English sentences for beginners','Follow the words as you hear them.'],['Word Wall','ESL vocabulary categories game','Sort words into groups.'],['Read for Details','reading for details ESL lesson','Hunt for the small details.'],['Correspondence','how to read an email in English ESL','Who wrote it, and what do they want?'],['Procedural','sequence words first next then finally','First, next, then, finally!'],['Literary','short film character change lesson','Animated short films that show how characters change.'],['Informational','main idea and supporting details for students','Find the big idea and the proof.'],['Short Paragraphs','context clues video for students','Figure out hard words like a detective.'],['Argument','claim evidence reasoning explained for students','Claim, evidence, reasoning in plain words.']],
+S:[['Classroom Tableau','describe a picture in English ESL','Say what you see in full sentences.'],['Show and Share','show and tell English phrases ESL','Talk about something you love.'],['Picture Description','what is wrong with this picture ESL speaking','Spot the silly mistakes and explain them.'],['Compare Pictures','compare and contrast two pictures speaking English','Both… but…: compare two pictures.'],['Analyze a Visual','how to describe a bar graph in English','Talk about charts like a news reporter.'],['Language Arts','character change short film analysis','How a character changes, and why.'],['Observe and Report','easy science experiments for kids explained step by step','Cool experiments, then retell the steps.'],['Opinion','giving opinions in English phrases ESL','In my opinion… because…'],['Conversation','small talk English practice for teens','Everyday back-and-forth talk.']],
+W:[['Word Builder','phonics for older English learners','Letter sounds, no baby stuff.'],['Sentence Builder','simple sentence structure ESL','Build a sentence step by step.'],['Picture Caption','write a sentence about a picture ESL','One strong sentence about a picture.'],['Storyboard','how to write a narrative story for students','Turn four pictures into a story.'],['Opinion','how to write an opinion paragraph for students','State it, prove it, wrap it up.'],['Peer Email','how to write an informal email in English','Write to a friend the right way.'],['Discrete Editing','subject verb agreement video for students','Fix the grammar mistakes fast.'],['Writing Questions','wh questions in English ESL','Who, what, when, where, why, how.'],['Construct a Claim','argumentative essay counterclaim rebuttal for students','Win the argument on paper.']]};
+const VPIN={};
+const ytURL=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const vqFor=(d,n)=>VQ[d].find(([k])=>n.includes(k))||[0,`ELPA21 ${DN[d]} ${n} practice`,'Practice this task type.'];
+const vidLink=(d,n,es)=>{const v=vqFor(d,n);return`<a class="vid" href="${esc(ytURL(es?v[1]+' en español':v[1]))}" target="_blank" rel="noopener">📺 ${es?'Videos':'Study videos'} ↗</a>`};
+let libBand='',libDom='L';
+function libHTML(){const lb=libBand||(PR[me.band]&&BANDS.some(x=>x.id===me.band)?me.band:'g912'),b=bandOf(lb);
+ return `<p class="kick" style="--c:${LIB.color}">${LIB.tag}</p><h2>Video Library</h2><p class="meta">Study videos for every ELPA21 task type. Each button opens YouTube results picked for that task, in English or Spanish.${ES('Videos para cada tipo de tarea. Puedes verlos en inglés o en español.')}</p>
+ <div class="bandpick" role="group" aria-label="Grade band">${BANDS.map(x=>`<button data-lb="${x.id}" aria-pressed="${x.id===lb}" style="--c:${x.color}" aria-label="${x.name}">${x.chip}</button>`).join('')}</div>
+ <div class="tabs" role="tablist">${DOM.map(k=>`<button role="tab" data-ld="${k}" style="--d:${DC[k]}" aria-selected="${k===libDom}">${DN[k]}</button>`).join('')}</div>
+ <div class="vids">${b.t[libDom].map(s=>{const[n,d]=s.split('|'),v=vqFor(libDom,n),pin=VPIN[n];return`<div class="vcard" style="--d:${DC[libDom]}"><b>${n}</b><span class="hook">${v[2]}</span><small>${d}</small>${pin?`<a class="vid" href="https://www.youtube.com/watch?v=${pin}" target="_blank" rel="noopener">⭐ Teacher’s pick ↗</a>`:''}<div class="vbtn"><a class="vid" href="${esc(ytURL(v[1]))}" target="_blank" rel="noopener">▶ Watch on YouTube</a><a class="vid alt" href="${esc(ytURL(v[1]+' en español'))}" target="_blank" rel="noopener">En español</a></div></div>`}).join('')}</div>
+ <p class="src">YouTube results change over time, so preview before class. Want specific videos pinned as “Teacher’s pick” for everyone? Send Claude the links.</p>
+ <div class="nav"><button data-tohall="${lb}">${DN[libDom]} lecture</button><button data-go="${lb}">${b.name} wing →</button></div>`}
+pbody.addEventListener('click',e=>{const t=e.target.closest('[data-lb],[data-ld]');if(!t)return;if(t.dataset.lb)libBand=t.dataset.lb;else libDom=t.dataset.ld;render()});
 
 /* ---------- camera flights ---------- */
 let fly=null;
@@ -581,6 +1086,7 @@ renderer.setAnimationLoop(now=>{
  const t=now/1000;
  for(let i=0;i<fp.count;i++){const x=fBase[i*3],y=fBase[i*3+1],u=(x+1.6)/3.2;fp.setZ(i,Math.sin(x*2.4-t*3.2+y*.6)*.2*u);fp.setY(i,y-u*u*.12)}
  fp.needsUpdate=true;flagGeo.computeVertexNormals();
+ if(myRing.visible){const k=myRing.userData.r*(1+.035*Math.sin(t*3));myRing.scale.set(k,1,k)}
  if(fly){const k=Math.min(1,(now-fly.s)/fly.d),e=ease(k);camera.position.lerpVectors(fly.p0,fly.p1,e);controls.target.lerpVectors(fly.t0,fly.t1,e);if(k>=1)fly=null}
  controls.enabled=!fly;controls.update();
  renderer.render(scene,camera);
