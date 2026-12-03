@@ -8,6 +8,10 @@ An explorable 3D school campus for English learners and their teachers. Each bui
 
 Open `index.html` in a browser, or view it on GitHub Pages. It's a single file; three.js loads from jsDelivr.
 
+## The Plastic Problem practice set
+
+`plastic/index.html` is a four-domain ELPA21-style practice page for "The Plastic Problem" (*Scholastic Action*, December 2026/January 2027). Students need the magazine. The Results tab sends each student's scores and answers to a Jotform form.
+
 ## Sources
 
 - Item and point counts: ELPA21 2020–2021 Technical Report, Summative (online forms).
