@@ -153,6 +153,12 @@ footer{font-size:14px;color:var(--soft)}
 .famform{margin-top:28px;background:var(--bg);border-radius:16px;padding:clamp(14px,2.4vw,24px)}
 .famform iframe{display:block;width:100%;height:1150px;border:0;border-radius:12px;background:#fff}
 .famform a{color:var(--goldtxt);font-weight:700}
+.law{margin-top:28px;background:var(--panel);border-radius:16px;border-left:6px solid var(--gold);padding:clamp(16px,2.6vw,26px)}
+.law h3{margin:0 0 6px}
+.law ul{margin:12px 0 0;padding-left:20px}
+.law li{margin:0 0 8px}
+.law .src{font-size:14px;color:var(--soft);margin:12px 0 0}
+.law a{color:var(--goldtxt);font-weight:700}
 @media(max-width:800px){.tests,.helps,.acad{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.steps,.cards{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:minmax(0,1fr)}.facts small{font-size:13px}.rows div{grid-template-columns:minmax(0,1fr);gap:2px}nav{display:none}.day li{grid-template-columns:5.2em minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.bub{animation:bob 6s ease-in-out infinite}.bub:nth-of-type(2n){animation-delay:-3s}@keyframes bob{50%{transform:translateY(-6px)}}}
@@ -240,6 +246,7 @@ footer{font-size:14px;color:var(--soft)}
     <h2 class="t" data-es="Para familias">For families</h2>
     <p class="lede t" data-es="Usted es el primer maestro de su hijo. Estos son sus derechos y algunas maneras de ayudar en casa.">You are your child's first teacher. Here are your rights and a few ways to help at home.</p>
     <div class="cards" id="fam"></div>
+    <div class="law" id="attendance"></div>
     <div style="margin-top:22px" id="faq"></div>
     <div class="famform" id="family-form">
       <h3 class="t" style="margin-top:0" data-es="Haga una pregunta o pida una reunión">Ask a question or ask for a meeting</h3>
@@ -363,6 +370,35 @@ const fam=[
   {en:['The right to decline','You may decline EL services. Your child is still an English learner, still takes ELPA21 each spring, and the school still supports them in class.'],es:['El derecho a rechazar','Puede rechazar los servicios de EL. Su hijo sigue siendo estudiante de inglés, sigue tomando ELPA21 cada primavera y la escuela sigue apoyándolo en clase.']},
   {en:['Help at home','Read and talk with your child in your home language. Ask what they learned today. Strong home-language skills help English grow.'],es:['Ayuda en casa','Lea y converse con su hijo en su idioma. Pregúntele qué aprendió hoy. Un idioma de casa fuerte ayuda a que crezca el inglés.']}
 ];
+const law={
+  en:{h:'Mississippi’s new school attendance law',
+    p:'A new state law, Senate Bill 2103, started on July 1, 2026. Here is what it means for your child.',
+    li:['<b>Who it covers:</b> children who are 6 by September 1 and not yet 17 by September 1, and 5-year-olds in full-day public kindergarten.',
+      '<b>A full day counts only at 66%:</b> your child must be in school for at least 66% of the school day to be counted present. Missing more than a third of the day counts as a full-day absence.',
+      '<b>5 excused absences per semester:</b> excused reasons include illness or injury, medical or dental visits, court, religious holidays, school activities and approved educational trips. More than 5 needs the superintendent’s approval for special circumstances.',
+      '<b>Doctor’s notes:</b> after the third absence for illness, each one needs a written excuse from a medical provider. The district decides how many parent notes it accepts before it asks for other papers.',
+      '<b>School events do not count:</b> games, band, choir and academic or club events sponsored by the school are not absences.',
+      '<b>3 absences:</b> the school contacts you when your child has 3 or more absences that put them at risk.',
+      '<b>5 unexcused absences:</b> the school must report your child to the school attendance officer.',
+      '<b>8 unexcused absences:</b> this is enough for a case against the parent or guardian in court, after the attendance officer has contacted you and sent written notice.'],
+    tip:'If your child must miss school, tell the school the same day and keep any doctor’s notes. Need help with a form or a meeting about absences? Ask Mr. Daniel. An interpreter is free.',
+    src:'Source: Mississippi Senate Bill 2103 (2026), signed April 8, 2026, which changes state law § 37-13-91.',
+    link:'Read the law'},
+  es:{h:'La nueva ley de asistencia escolar de Mississippi',
+    p:'Una nueva ley estatal, el Proyecto de Ley del Senado 2103, empezó el 1 de julio de 2026. Esto es lo que significa para su hijo.',
+    li:['<b>A quién se aplica:</b> a niños que tienen 6 años al 1 de septiembre y todavía no tienen 17 al 1 de septiembre, y a niños de 5 años en kínder público de día completo.',
+      '<b>Un día completo cuenta solo con el 66%:</b> su hijo debe estar en la escuela por lo menos el 66% del día escolar para contar como presente. Faltar más de un tercio del día cuenta como una ausencia de día completo.',
+      '<b>5 ausencias justificadas por semestre:</b> las razones justificadas incluyen enfermedad o lesión, citas médicas o dentales, la corte, días religiosos, actividades de la escuela y viajes educativos aprobados. Más de 5 necesita la aprobación del superintendente por circunstancias especiales.',
+      '<b>Notas del médico:</b> después de la tercera ausencia por enfermedad, cada una necesita una excusa escrita de un proveedor médico. El distrito decide cuántas notas de los padres acepta antes de pedir otros documentos.',
+      '<b>Los eventos de la escuela no cuentan:</b> los partidos, la banda, el coro y los eventos académicos o de clubes patrocinados por la escuela no son ausencias.',
+      '<b>3 ausencias:</b> la escuela se comunica con usted cuando su hijo tiene 3 o más ausencias que lo ponen en riesgo.',
+      '<b>5 ausencias injustificadas:</b> la escuela debe reportar a su hijo al oficial de asistencia escolar.',
+      '<b>8 ausencias injustificadas:</b> esto basta para un caso contra el padre, la madre o el tutor en la corte, después de que el oficial de asistencia se haya comunicado con usted y le haya enviado un aviso por escrito.'],
+    tip:'Si su hijo tiene que faltar, avise a la escuela el mismo día y guarde las notas del médico. ¿Necesita ayuda con un formulario o una reunión sobre ausencias? Pregúntele al Sr. Daniel. El intérprete es gratis.',
+    src:'Fuente: Proyecto de Ley del Senado 2103 de Mississippi (2026), firmado el 8 de abril de 2026, que cambia la ley estatal § 37-13-91.',
+    link:'Leer la ley (en inglés)'},
+  href:'https://billstatus.ls.state.ms.us/documents/2026/html/SB/2100-2199/SB2103SG.htm'
+};
 const faq=[
   {en:['Should we stop speaking our language at home?','No. Keep using your home language. It helps your child learn, and it is part of who they are.'],es:['¿Debemos dejar de hablar nuestro idioma en casa?','No. Siga usando su idioma. Ayuda a su hijo a aprender y es parte de quién es.']},
   {en:['Does the EL program cost anything?','No. EL services in public school are free.'],es:['¿El programa de EL tiene algún costo?','No. Los servicios de EL en la escuela pública son gratuitos.']},
@@ -504,6 +540,7 @@ function render(){
   el('steps').innerHTML=steps.map((s,i)=>`<li><span class="n">${i+1}</span><h3>${pick(s)[0]}</h3><p>${pick(s)[1]}</p></li>`).join('');
   el('day').innerHTML=day.map(d=>`<li><time>${d.t}</time><div><b>${pick(d)[0]}</b><span>${pick(d)[1]}</span></div></li>`).join('');
   el('fam').innerHTML=fam.map(f=>`<div class="card"><h3>${pick(f)[0]}</h3><p>${pick(f)[1]}</p></div>`).join('');
+  {const L=pick(law);el('attendance').innerHTML=`<h3>${L.h}</h3><p>${L.p}</p><ul>${L.li.map(x=>`<li>${x}</li>`).join('')}</ul><p>${L.tip}</p><p class="src">${L.src} <a href="${law.href}" target="_blank" rel="noopener">${L.link}</a></p>`;}
   el('faq').innerHTML=faq.map(f=>`<details><summary>${pick(f)[0]}</summary><p>${pick(f)[1]}</p></details>`).join('');
   el('staffcards').innerHTML=staff.map(s=>`<div class="card"><h3>${pick(s)[0]}</h3><p>${pick(s)[1]}${s.href?` <a href="${s.href}">${lang==='es'?(s.links?'Ver la serie':'Ver'):(s.links?'See the series':'Open')}</a>`:''}</p>${s.links?`<ul class="slinks">${s.links.map(l=>`<li><a href="${l[0]}">${lang==='es'?l[2]:l[1]}</a></li>`).join('')}</ul>`:''}</div>`).join('');
   document.querySelectorAll('.t').forEach(n=>{if(!n.dataset.en)n.dataset.en=n.innerHTML;n.innerHTML=lang==='es'?n.dataset.es:n.dataset.en});
