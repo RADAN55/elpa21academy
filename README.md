@@ -12,6 +12,10 @@ Open `index.html` in a browser, or view it on GitHub Pages. It's a single file; 
 
 `plastic/index.html` is a four-domain ELPA21-style practice page for "The Plastic Problem" (*Scholastic Action*, December 2026/January 2027). Students need the magazine. The Results tab sends each student's scores and answers to a Jotform form.
 
+## MAAP Academy (grades 9–12)
+
+`maap/index.html` is a sister campus for Mississippi's high school MAAP end-of-course tests: Algebra I, English II and Biology. Each building shows what its test covers from MDE's 2026 MAAP blueprints, with 28 original practice questions, Spanish help, key words, sentence frames and links to MDE's official practice files. The Review Arena is a 90-second mixed review game, and its leaderboard stays on each device. If 3D can't load, the page shows a list view with the same content. The U.S. History end-of-course test is not included because Mississippi stopped giving it starting in 2025–26.
+
 ## Sources
 
 - Item and point counts: ELPA21 2020–2021 Technical Report, Summative (online forms).
