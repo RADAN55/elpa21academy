@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laurel High EL Program</title>
+<meta name="claude:search" content="A bilingual English and Spanish department web page for a high school English learner program. Families, students and teachers read how students are welcomed, screened, placed, taught and exited, with a family rights section, staff supports, and a state test center for the three high school end-of-course exams with official practice links, testing supports for English learners and a daily practice question with answer feedback, plus links to two 3D practice campuses: MAAP Academy for grades 9 to 12 and ELPA21 Academy. It has an illustrated hill path with five stations and greetings in several languages, navy and gold colors, and a language switch. Also called an ESL or ENL department page or program website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday school page, warm and clear, read by families on phones and by staff
+   IDEA a trail map: the program is a path up a hill with five stations, from welcome to exit
+   PICTURE an illustrated evening hillside with a winding road, five numbered signposts and greeting bubbles in several languages
+   COLOUR his EL Publishing brand: navy #1E2761 ground for the hero and contact, gold #C9A227 accent, white pages, one soft sky blue
+   TYPE Fraunces for titles, Source Sans 3 for text
+   LAYOUT title and language switch across the top, the trail picture full width beneath; sections below in two columns, stacking under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#151a33,#eef0f8);--soft:light-dark(#4a5070,#b9bfd8);--navy:#1E2761;--navy2:#2b3680;--gold:#C9A227;--goldtxt:light-dark(#8a6c0c,#e3c35a);--line:light-dark(#dfe2ee,#2a3160);--panel:light-dark(#f4f5fb,#161c40);--ph:light-dark(#fff6d8,#3a3214)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--soft);max-width:62ch}
+.ph{background:var(--ph);border:1px dashed var(--gold);border-radius:6px;padding:1px 7px;font-size:.92em;white-space:normal}
+.ph::before{content:"To confirm: ";font-weight:700;color:var(--goldtxt)}
+:root[lang=es] .ph::before{content:"Por confirmar: "}
+header{background:var(--navy);color:#fff;position:relative;z-index:5}
+@media(min-width:900px){header{position:sticky;top:0}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.brand{font-weight:700;font-size:16px;margin-right:auto}
+.brand span{color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+nav a{text-decoration:none;opacity:.9;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline;text-decoration-color:var(--gold)}
+.lang{display:flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.lang button{font:600 15px "Source Sans 3",sans-serif;background:none;color:#fff;border:0;padding:8px 16px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--gold);color:#151a33}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--navy);color:#fff;padding-bottom:0}
+.hero h1{font-size:clamp(38px,5.4vw,58px);max-width:14ch}
+.hero .lede{color:#d6daf0;margin-top:14px}
+.htop{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.school{color:var(--gold);font-weight:700;font-size:18px;margin-bottom:10px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--gold)}
+.btn.solid{background:var(--gold);color:#151a33}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#ffffff22;border-radius:12px;overflow:hidden}
+.facts div{background:var(--navy2);padding:14px 16px}
+.facts b{display:block;font-family:Fraunces,serif;font-size:clamp(24px,3vw,32px);color:var(--gold);white-space:nowrap}
+.facts small{font-size:14px;color:#d6daf0;line-height:1.3;display:block}
+.fig{position:relative;height:clamp(250px,30vw,360px);margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig text{font-family:"Source Sans 3",sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}
+.lanes{display:grid;gap:10px;margin-top:8px}
+.lane{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:14px 16px;border-radius:10px;background:var(--panel);border-left:6px solid var(--c)}
+.lane b{font-family:Fraunces,serif;font-size:19px}
+.lane span{color:var(--soft);font-size:16px}
+.steps{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.steps li{background:var(--panel);border-radius:12px;padding:18px 16px;border-top:5px solid var(--gold)}
+.steps .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font:700 18px Fraunces,serif;margin-bottom:10px}
+.steps p{font-size:16px;color:var(--soft);margin:0}
+.alt{background:var(--panel)}
+.alt .lane,.alt .card{background:var(--bg)}
+.day{list-style:none;margin:6px 0 0;padding:0}
+.day li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.day time{font:700 22px Fraunces,serif;color:var(--goldtxt);white-space:nowrap}
+.day b{display:block}
+.day span{color:var(--soft);font-size:16px}
+.note{font-size:14px;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border-radius:12px;padding:18px}
+.card p{font-size:16px;color:var(--soft);margin:0}
+.card a{color:var(--goldtxt);font-weight:700}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+details p{margin:8px 0 0;color:var(--soft)}
+.contact{background:var(--navy);color:#fff}
+.contact .lede{color:#d6daf0}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px 56px;align-items:start}
+.who{font-family:Fraunces,serif;font-size:clamp(26px,3vw,34px)}
+.rows div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid #ffffff2e}
+.rows dt{color:var(--gold);font-weight:700}
+.rows dd{margin:0}
+.contact .ph{color:#151a33}
+footer{font-size:14px;color:var(--soft)}
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.acad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 6px}
+.ac{display:block;background:var(--panel);border-radius:12px;padding:18px;border-left:6px solid var(--c,#2f6fd6);color:var(--ink);text-decoration:none}
+.ac:hover{box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.ac .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--goldtxt);margin:0 0 4px}
+.ac b{display:block;font-size:21px;margin-bottom:4px}
+.ac span{color:var(--soft);font-size:16px}
+.ac em{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;color:var(--c,#2f6fd6)}
+.test{background:var(--panel);border-radius:12px;padding:18px;border-top:5px solid var(--navy2)}
+.test .meta{font-size:15px;color:var(--goldtxt);font-weight:700;margin-bottom:8px}
+.test ul{margin:0;padding-left:18px;font-size:16px;color:var(--soft)}
+.test .basis{font-size:14px;color:var(--soft);margin:10px 0 0}
+.quiz{margin-top:30px;border:2px solid var(--gold);border-radius:16px;padding:clamp(16px,2.6vw,28px)}
+.qtop{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;justify-content:space-between}
+.qtop h3{margin:0}
+.qdate{color:var(--goldtxt);font-weight:700;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tabs button,.more{font:600 15px "Source Sans 3",sans-serif;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--navy2);background:none;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.02em;background:var(--panel);border-radius:6px;padding:3px 9px;margin-bottom:10px}
+.psg{background:var(--panel);border-left:4px solid var(--gold);border-radius:8px;padding:12px 16px;margin:0 0 12px}
+.psg small{display:block;color:var(--soft);font-size:13px;margin-top:6px}
+.qq{font-weight:700;font-size:18px}
+.chs{display:grid;gap:8px;margin:12px 0}
+.ch{display:flex;gap:10px;align-items:baseline;text-align:left;font:16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 14px;min-height:46px;cursor:pointer}
+.ch b{color:var(--goldtxt)}
+.ch.ok{border-color:#2f9e6a;background:light-dark(#e8f6ef,#12301f)}
+.ch.no{border-color:#c2410c;background:light-dark(#fdeee6,#3a1d10)}
+.fb{border-radius:10px;padding:12px 16px;background:var(--panel)}
+.fb b{display:block;margin-bottom:4px}
+.helps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px;margin-top:14px;font-size:16px}
+.helps h4{margin:0 0 4px;font-size:15px}
+.helps ul{margin:0;padding-left:18px;color:var(--soft)}
+.helps p{color:var(--soft);margin:0}
+.res h3{margin-top:14px}
+.res ul{margin:4px 0 0;padding-left:18px;font-size:16px}
+.res a{color:var(--goldtxt);font-weight:600}
+.sup{list-style:none;padding:0;margin:0}
+.sup li{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.sup b{display:block}
+.sup span{color:var(--soft)}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:last-child{grid-column:1/-1}}
+@media(max-width:800px){.htop,.two,.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.tests,.helps,.acad{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps,.cards{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:minmax(0,1fr)}.facts small{font-size:13px}.rows div{grid-template-columns:minmax(0,1fr);gap:2px}nav{display:none}.day li{grid-template-columns:5.2em minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.bub{animation:bob 6s ease-in-out infinite}.bub:nth-of-type(2n){animation-delay:-3s}@keyframes bob{50%{transform:translateY(-6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">Laurel High School <span>·</span> <span class="t" data-es="Programa de Estudiantes de Inglés">English Learner Program</span></div>
+    <nav aria-label="Sections">
+      <a href="#serve" class="t" data-es="A quién servimos">Who we serve</a>
+      <a href="#path" class="t" data-es="El camino">The path</a>
+      <a href="#class" class="t" data-es="En clase">In class</a>
+      <a href="#families" class="t" data-es="Familias">Families</a>
+      <a href="#maap" class="t" data-es="MAAP">MAAP</a>
+      <a href="#staff" class="t" data-es="Personal">Staff</a>
+      <a href="#contact" class="t" data-es="Contacto">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Idioma">
+      <button id="b-en" type="button" aria-pressed="true">English</button>
+      <button id="b-es" type="button" aria-pressed="false">Español</button>
+    </div>
+  </div>
+</header>
+
+<section class="band hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div class="htop">
+      <div>
+        <div class="school t" data-es="Laurel High School · Grados 9 a 12">Laurel High School · Grades 9–12</div>
+        <h1 id="h1" class="t" data-es="Programa de Estudiantes de Inglés">English Learner Program</h1>
+        <p class="lede t" data-es="Ayudamos a los estudiantes multilingües a desarrollar el inglés que necesitan en cada clase, mientras su idioma de casa sigue siendo una fortaleza.">We help multilingual students build the English they need for every class, while their home language stays a strength.</p>
+        <div class="cta">
+          <a class="btn solid t" href="#families" data-es="Para familias">For families · Para familias</a>
+          <a class="btn t" href="#staff" data-es="Para maestros">For teachers</a>
+        </div>
+      </div>
+      <div class="facts" aria-label="Program at a glance">
+        <div><b>9–12</b><small class="t" data-es="grados atendidos">grades served</small></div>
+        <div><b>90 min</b><small class="t" data-es="bloque diario de inglés">daily EL block</small></div>
+        <div><b>4</b><small class="t" data-es="destrezas: escuchar, hablar, leer, escribir">skills: listen, speak, read, write</small></div>
+      </div>
+    </div>
+    <div class="fig" id="fig" role="img" aria-label="A trail up a hill with five stations: welcome, plan, learn, grow, exit. Greetings in several languages float above."><svg id="trail"></svg></div>
+  </div>
+</section>
+
+<section class="band" id="serve">
+  <div class="wrap two">
+    <div>
+      <h2 class="t" data-es="A quién servimos">Who we serve</h2>
+      <p class="t" data-es="Servimos a estudiantes de los grados 9 a 12 cuyo idioma de casa no es el inglés y que todavía están aprendiendo inglés académico. Algunos acaban de llegar a los Estados Unidos; otros han estudiado aquí por años y están cerca de terminar el programa.">We serve students in grades 9–12 whose home language is not English and who are still building academic English. Some arrived in the United States recently; others have studied here for years and are close to exiting the program.</p>
+      <p class="t" data-es="Los estudiantes trabajan en dos grupos según su nivel en ELPA21, la prueba estatal de dominio del inglés: Emergente (niveles 1 y 2) y En progreso (niveles 3 y 4). Dentro de cada clase, el trabajo se adapta en cuatro carriles para que cada estudiante tenga el reto justo.">Students work in two tracks based on their ELPA21 level, the state English proficiency test: Emerging (Levels 1–2) and Progressing (Levels 3–4). Inside every class, work is set in four lanes so each student gets the right amount of challenge.</p>
+      <p class="note"><span class="ph t" data-es="número de estudiantes e idiomas de casa de este año">number of students and home languages this year</span></p>
+    </div>
+    <div class="lanes" id="lanes"></div>
+  </div>
+</section>
+
+<section class="band alt" id="path">
+  <div class="wrap">
+    <h2 class="t" data-es="El camino de un estudiante en el programa">A student's path through the program</h2>
+    <p class="lede t" data-es="Estos pasos siguen la guía del Departamento de Educación de Mississippi para estudiantes de inglés.">These steps follow the Mississippi Department of Education's guidance for English learners.</p>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="class">
+  <div class="wrap two">
+    <div>
+      <h2 class="t" data-es="Cómo es la clase">What class looks like</h2>
+      <p class="t" data-es="Cada semana gira en torno a un texto informativo sobre un tema que interesa a los estudiantes. Lo leen, lo comentan, escriben sobre él y practican los tipos de preguntas de ELPA21.">Each week centers on one informational text about a topic students care about. They read it, talk about it, write about it, and practice ELPA21-style questions.</p>
+      <p class="t" data-es="Cada lección muestra los estándares de Mississippi, un objetivo de contenido, un objetivo de lenguaje y metas en forma de «puedo...». Los materiales funcionan en los Chromebooks de los estudiantes, y el español se usa como puente cuando ayuda a entender.">Every lesson posts the Mississippi standards, a content objective, a language objective and "I can" goals. Materials work on students' Chromebooks, and Spanish is used as a bridge when it helps understanding.</p>
+    </div>
+    <div>
+      <h3 class="t" data-es="Un bloque típico de 90 minutos">A typical 90-minute block</h3>
+      <ol class="day" id="day"></ol>
+      <p class="note t" data-es="Ejemplo; el orden cambia según la semana.">Example only; the order changes from week to week.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="families">
+  <div class="wrap">
+    <h2 class="t" data-es="Para familias">For families</h2>
+    <p class="lede t" data-es="Usted es el primer maestro de su hijo. Estos son sus derechos y algunas maneras de ayudar en casa.">You are your child's first teacher. Here are your rights and a few ways to help at home.</p>
+    <div class="cards" id="fam"></div>
+    <div style="margin-top:22px" id="faq"></div>
+  </div>
+</section>
+
+<section class="band alt" id="maap">
+  <div class="wrap">
+    <h2 class="t" data-es="Centro de evaluación MAAP">MAAP Assessment Center</h2>
+    <p class="lede t" data-es="MAAP es el Programa de Evaluación Académica de Mississippi. En la escuela secundaria, los estudiantes toman tres exámenes de fin de curso. Aquí está lo que cubre cada uno, los apoyos para estudiantes de inglés y una pregunta de práctica para cada día escolar.">MAAP is the Mississippi Academic Assessment Program. In high school, students take three end-of-course tests. Here is what each one covers, the supports for English learners, and a practice question for every school day.</p>
+    <div class="tests" id="tests"></div>
+    <p class="note t" style="margin-top:10px" data-es="Fuente: Planes de MAAP (blueprints) del Departamento de Educación de Mississippi, agosto y octubre de 2026. El examen de Historia de EE. UU. ya no se da desde el año escolar 2025–26.">Source: Mississippi Department of Education MAAP blueprints, August and October 2026. The U.S. History test is no longer given, starting in the 2025–26 school year.</p>
+
+    <h3 class="t" style="margin-top:28px" data-es="Practica en 3D">Practice in 3D</h3>
+    <div class="acad">
+      <a class="ac" style="--c:#b5523b" href="https://radan55.github.io/elpa21academy/maap/" target="_blank" rel="noopener"><p class="k t" data-es="Grados 9 a 12">Grades 9–12</p><b>MAAP Academy</b><span class="t" data-es="Un campus en 3D con un edificio para Álgebra I, Inglés II y Biología: qué cubre cada examen, salones de práctica con ayuda en español y un juego de repaso.">A 3D campus with a building for Algebra I, English II and Biology: what each test covers, practice rooms with Spanish help, and a review game.</span><em class="t" data-es="Entrar a la academia ↗">Enter the academy ↗</em></a>
+      <a class="ac" style="--c:#2a7ab0" href="https://radan55.github.io/elpa21academy/" target="_blank" rel="noopener"><p class="k t" data-es="Dominio del inglés">English proficiency</p><b>ELPA21 Academy</b><span class="t" data-es="El campus en 3D para practicar las cuatro partes de ELPA21: escuchar, leer, hablar y escribir.">The 3D campus for practicing all four parts of ELPA21: listening, reading, speaking and writing.</span><em class="t" data-es="Entrar a la academia ↗">Enter the academy ↗</em></a>
+    </div>
+
+    <div class="quiz" id="practice">
+      <div class="qtop"><h3 class="t" data-es="Práctica del día">Practice of the day</h3><span class="qdate" id="qdate"></span></div>
+      <p class="note t" style="margin:6px 0 0" data-es="Preguntas originales escritas para esta página al estilo de MAAP. No son preguntas reales del examen.">Original questions written for this page in the style of MAAP. They are not real test questions.</p>
+      <div class="tabs" role="tablist" id="qtabs"></div>
+      <div id="qbody" aria-live="polite"></div>
+      <button class="more t" id="qmore" type="button" style="margin-top:14px" data-es="Otra pregunta">Another question</button>
+    </div>
+
+    <div class="two" style="margin-top:34px">
+      <div>
+        <h3 class="t" data-es="¿Quién toma MAAP?">Who takes MAAP?</h3>
+        <p class="t" data-es="Los estudiantes toman cada examen de fin de curso cerca del final del curso: Álgebra I, Inglés II y Biología. Aprobar estos exámenes forma parte de los requisitos de graduación de Mississippi; si un estudiante no aprueba, hay otras opciones que puede revisar con su consejero.">Students take each end-of-course test near the end of the course: Algebra I, English II and Biology. Passing these tests is part of Mississippi’s graduation requirements; if a student does not pass, there are other options to go over with a counselor.</p>
+        <p class="t" data-es="Los estudiantes de inglés toman MAAP con los apoyos que indica su Plan de Servicios de Lenguaje.">English learners take MAAP with the supports listed in their Language Service Plan.</p>
+        <p><span class="ph t" data-es="fechas de los exámenes en Laurel High">Laurel High testing dates</span></p>
+        <h3 class="t" style="margin-top:22px" data-es="Apoyos para estudiantes de inglés">Supports for English learners</h3>
+        <ul class="sup" id="sup"></ul>
+        <p class="note t" style="margin-top:10px" data-es="Para el personal: los apoyos de cada estudiante salen de su LSP. Los ejemplos vienen del Manual de Adaptaciones para Exámenes de Mississippi; confirme cada uno en la edición de febrero de 2026.">For staff: each student’s supports come from their LSP. These examples come from the Mississippi Testing Accommodations Manual; confirm each one in the February 2026 edition.</p>
+      </div>
+      <div class="res">
+        <h3 class="t" style="margin-top:0" data-es="Práctica oficial">Official practice</h3>
+        <p class="note t" data-es="Materiales gratuitos del Departamento de Educación de Mississippi. Algunas pruebas de práctica son de antes de los estándares de 2025; los planes (blueprints) muestran lo que se evalúa ahora.">Free materials from the Mississippi Department of Education. Some practice tests were written before the 2025 standards; the blueprints show what is tested now.</p>
+        <div id="res"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="staff">
+  <div class="wrap two">
+    <div>
+      <h2 class="t" data-es="Para maestros y personal">For teachers and staff</h2>
+      <p class="t" data-es="Todos los maestros son maestros de lenguaje. Estos apoyos ayudan a que los estudiantes de inglés participen en cada clase.">Every teacher is a language teacher. These supports help English learners take part in every class.</p>
+      <p class="t" data-es="Si piensa que un estudiante podría necesitar evaluación de inglés, o si un estudiante en seguimiento tiene dificultades, comuníquese con el especialista de EL.">If you think a student may need English screening, or a monitored student is struggling, contact the EL specialist.</p>
+    </div>
+    <div class="cards" id="staffcards"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2 class="t" data-es="Contacto">Contact</h2>
+      <p class="who">Richard A. Daniel, M.Ed.</p>
+      <p class="lede t" data-es="Especialista de ENL/EL, Laurel High School. Hablo inglés y español.">ENL/EL Specialist, Laurel High School. I speak English and Spanish.</p>
+    </div>
+    <dl class="rows">
+      <div><dt class="t" data-es="Correo">Email</dt><dd><a href="mailto:rdaniel@laurelschools.org">rdaniel@laurelschools.org</a></dd></div>
+      <div><dt class="t" data-es="Teléfono">Phone</dt><dd><span class="ph t" data-es="teléfono de la escuela o extensión">school phone or extension</span></dd></div>
+      <div><dt class="t" data-es="Salón">Room</dt><dd><span class="ph t" data-es="número de salón">room number</span></dd></div>
+      <div><dt class="t" data-es="Horario">Best times</dt><dd><span class="ph t" data-es="horas para reuniones con familias">times available for family meetings</span></dd></div>
+      <div><dt class="t" data-es="Distrito">District</dt><dd><span class="ph t" data-es="oficina o coordinador de EL del distrito">district EL office or coordinator</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p class="t" data-es="Borrador de página del departamento preparado por Richard A. Daniel, especialista de ENL/EL. No es una publicación oficial del distrito.">Draft department page prepared by Richard A. Daniel, ENL/EL Specialist. Not an official district publication.</p>
+    <p class="t" data-es="Fuente de los pasos del programa: Departamento de Educación de Mississippi, Padres y tutores: apoyos para estudiantes de inglés (2020), y las Pautas para Estudiantes de Inglés de Mississippi.">Program steps source: Mississippi Department of Education, Parents &amp; Guardians: Supports for English Learners (2020), and the Mississippi English Learner Guidelines.</p>
+  </div>
+</footer>
+
+<script>
+{
+const lanes=[
+  {c:'#7cc4e8',en:['Newcomer','New to English and often new to the country. Survival words, routines, and lots of pictures and talk.'],es:['Recién llegado','Nuevo en el inglés y, a menudo, en el país. Palabras básicas, rutinas, muchas imágenes y conversación.']},
+  {c:'#5aa9c9',en:['Emerging','ELPA21 Levels 1–2. Short sentences, word banks and sentence frames.'],es:['Emergente','Niveles 1 y 2 de ELPA21. Oraciones cortas, bancos de palabras y marcos de oraciones.']},
+  {c:'#C9A227',en:['Progressing','ELPA21 Levels 3–4. Longer texts, evidence, and writing for grade-level classes.'],es:['En progreso','Niveles 3 y 4 de ELPA21. Textos más largos, evidencia y escritura para clases de su grado.']},
+  {c:'#6f7fd6',en:['Challenge','Ready to stretch. Grade-level reading and tasks that look like the exit test.'],es:['Reto','Listo para más. Lectura de su grado y tareas parecidas a la prueba de salida.']}
+];
+const steps=[
+  {en:['Welcome and screen','At registration, every family fills out a Home Language Survey. If a language other than English is used, the student takes the ELPA21 Screener, usually within 30 days at the start of the year or 10 school days later in the year.'],es:['Bienvenida y evaluación','Al inscribirse, cada familia llena una Encuesta del Idioma del Hogar. Si se usa otro idioma además del inglés, el estudiante toma la prueba ELPA21 Screener, normalmente dentro de 30 días al inicio del año o de 10 días escolares más tarde en el año.']},
+  {en:['Make a plan','A Student Evaluation Team, including the family, writes a Language Service Plan. It lists the student’s English goals, classroom supports and testing accommodations, and it is updated every year.'],es:['Hacer un plan','Un Equipo de Evaluación del Estudiante, que incluye a la familia, escribe un Plan de Servicios de Lenguaje. Incluye las metas de inglés, los apoyos en clase y las adaptaciones para exámenes, y se actualiza cada año.']},
+  {en:['Learn every day','The student takes a daily EL block and gets supports in all classes, set to their level in listening, speaking, reading and writing.'],es:['Aprender cada día','El estudiante tiene un bloque diario de inglés y recibe apoyos en todas sus clases, según su nivel para escuchar, hablar, leer y escribir.']},
+  {en:['Show growth','Each spring the student takes the ELPA21 test in all four skills. Families receive a score report, usually in the fall.'],es:['Mostrar el progreso','Cada primavera el estudiante toma la prueba ELPA21 en las cuatro destrezas. Las familias reciben un informe de resultados, normalmente en el otoño.']},
+  {en:['Exit and check in','A student exits when ELPA21 shows Proficient: Level 4 or higher in all four skills. The school then checks on their progress every nine weeks for at least four years.'],es:['Salida y seguimiento','El estudiante sale del programa cuando ELPA21 muestra Competente: nivel 4 o más en las cuatro destrezas. Después, la escuela revisa su progreso cada nueve semanas durante al menos cuatro años.']}
+];
+const day=[
+  {t:'0–30',en:['Reading','Read the week’s text together and in pairs; key words and questions.'],es:['Lectura','Leemos el texto de la semana juntos y en parejas; palabras clave y preguntas.']},
+  {t:'30–60',en:['Writing','Talk first, then write with frames that fit each lane.'],es:['Escritura','Primero hablamos y luego escribimos con marcos para cada carril.']},
+  {t:'60–90',en:['ELPA21 practice','Short tasks in the four skills, then an exit ticket.'],es:['Práctica de ELPA21','Tareas cortas en las cuatro destrezas y un boleto de salida.']}
+];
+const fam=[
+  {en:['An interpreter, free','You may ask for an interpreter at meetings and for school papers in a language you understand.'],es:['Un intérprete, gratis','Puede pedir un intérprete en las reuniones y los documentos de la escuela en un idioma que usted entienda.']},
+  {en:['A seat at the table','You are part of the team that writes your child’s Language Service Plan. You can ask for a meeting at any time.'],es:['Un lugar en la mesa','Usted forma parte del equipo que escribe el Plan de Servicios de Lenguaje de su hijo. Puede pedir una reunión en cualquier momento.']},
+  {en:['The right to decline','You may decline EL services. Your child is still an English learner, still takes ELPA21 each spring, and the school still supports them in class.'],es:['El derecho a rechazar','Puede rechazar los servicios de EL. Su hijo sigue siendo estudiante de inglés, sigue tomando ELPA21 cada primavera y la escuela sigue apoyándolo en clase.']},
+  {en:['Help at home','Read and talk with your child in your home language. Ask what they learned today. Strong home-language skills help English grow.'],es:['Ayuda en casa','Lea y converse con su hijo en su idioma. Pregúntele qué aprendió hoy. Un idioma de casa fuerte ayuda a que crezca el inglés.']}
+];
+const faq=[
+  {en:['Should we stop speaking our language at home?','No. Keep using your home language. It helps your child learn, and it is part of who they are.'],es:['¿Debemos dejar de hablar nuestro idioma en casa?','No. Siga usando su idioma. Ayuda a su hijo a aprender y es parte de quién es.']},
+  {en:['Does the EL program cost anything?','No. EL services in public school are free.'],es:['¿El programa de EL tiene algún costo?','No. Los servicios de EL en la escuela pública son gratuitos.']},
+  {en:['Will my child still take regular classes?','Yes. English learners take their regular high school classes with supports, plus the EL block.'],es:['¿Mi hijo seguirá tomando sus clases regulares?','Sí. Los estudiantes de inglés toman sus clases regulares de la escuela con apoyos, además del bloque de inglés.']}
+];
+const staff=[
+  {en:['Monday Moves','One classroom move each week that takes five minutes and works in any subject.'],es:['Monday Moves','Una estrategia por semana que toma cinco minutos y sirve en cualquier materia.'],href:'https://radan55.github.io/everyteacher/monday-moves.html'},
+  {en:['Language Service Plans','Each EL’s plan lists the supports and accommodations to use in your class. Ask for a copy for your students.'],es:['Planes de Servicios de Lenguaje','El plan de cada estudiante indica los apoyos y adaptaciones para su clase. Pida una copia para sus estudiantes.']},
+  {en:['Using Spanish in content classes','A practical guide for Laurel High content teachers, no Spanish fluency needed.'],es:['El español en las clases de contenido','Una guía práctica para maestros de Laurel High; no hace falta hablar español con fluidez.']},
+  {en:['Plan a lesson together','Bring a lesson or unit and we will add language supports for each lane.'],es:['Planificar juntos','Traiga una lección o unidad y añadiremos apoyos de lenguaje para cada carril.']}
+];
+const tests=[
+  {k:'alg',en:['Algebra I','1 session · 180 minutes · 70 questions',['Algebra 46–55%','Functions 31–38%','Statistics and Probability 9–12%','Number and Quantity 5–9%'],'Based on the 2025 Mississippi College- and Career-Readiness Standards for Mathematics.'],es:['Álgebra I','1 sesión · 180 minutos · 70 preguntas',['Álgebra 46–55%','Funciones 31–38%','Estadística y probabilidad 9–12%','Números y cantidades 5–9%'],'Basado en los Estándares de Preparación Universitaria y Profesional de Mississippi 2025 para Matemáticas.']},
+  {k:'eng',en:['English II','Reading: 180 minutes · 60 questions. Writing: 90 minutes · 2 prompts',['Reading informational texts 52–55%','Reading literature 30–37%','Language 12–15%','Writing: a separate session'],'Based on the 2025 Mississippi College- and Career-Readiness Standards for English Language Arts.'],es:['Inglés II','Lectura: 180 minutos · 60 preguntas. Escritura: 90 minutos · 2 temas',['Lectura de textos informativos 52–55%','Lectura de literatura 30–37%','Lenguaje 12–15%','Escritura: una sesión aparte'],'Basado en los Estándares de Preparación Universitaria y Profesional de Mississippi 2025 para Lengua y Literatura.']},
+  {k:'bio',en:['Biology','1 session · 180 minutes · 65 questions',['Cells and energy 27–50%','Heredity and evolution 25–38%','Organisms and their environments 13–17%'],'Based on the 2018 Mississippi College- and Career-Readiness Standards for Science.'],es:['Biología','1 sesión · 180 minutos · 65 preguntas',['Células y energía 27–50%','Herencia y evolución 25–38%','Los organismos y su ambiente 13–17%'],'Basado en los Estándares de Preparación Universitaria y Profesional de Mississippi 2018 para Ciencias.']}
+];
+const sup=[
+  {en:['Extra time','If the Language Service Plan lists it. MDE’s 2026 blueprints say timing accommodations are available with a documented need on an IEP, a 504 Plan or an LSP.'],es:['Más tiempo','Si el Plan de Servicios de Lenguaje lo indica. Los planes de MDE de 2026 dicen que hay adaptaciones de tiempo cuando la necesidad está documentada en un IEP, un Plan 504 o un LSP.']},
+  {en:['Word-to-word dictionary','A printed bilingual dictionary with words only, no definitions or pictures.'],es:['Diccionario palabra por palabra','Un diccionario bilingüe impreso solo con palabras, sin definiciones ni dibujos.']},
+  {en:['Read aloud','Directions and questions can be read aloud if the LSP lists it. Reading passages on the English II test are not read aloud.'],es:['Lectura en voz alta','Las instrucciones y preguntas se pueden leer en voz alta si el LSP lo indica. Los textos de lectura del examen de Inglés II no se leen en voz alta.']},
+  {en:['Small group','Testing in a small group with fewer distractions.'],es:['Grupo pequeño','Tomar el examen en un grupo pequeño, con menos distracciones.']},
+  {en:['Chosen by the team','The team that writes the LSP, including the family, decides which supports each student gets.'],es:['Lo decide el equipo','El equipo que escribe el LSP, incluida la familia, decide qué apoyos recibe cada estudiante.']}
+];
+const M='https://www.mdek12.org/sites/default/files/Offices/MDE/OA/OSA/MAAP/',U='https://mdek12.org/wp-content/uploads/sites/41/2026/';
+const res=[
+  {en:'Algebra I',es:'Álgebra I',l:[
+    [M+'Math%20Samplers/math_alg_sampler_final_mde_with_key_0.pdf','Item sampler with answer key','Muestra de preguntas con respuestas'],
+    [M+'Math%20Practice%20Tests/math_alg_practicetest_final_mde_with_key_0.pdf','Practice test with answer key','Prueba de práctica con respuestas'],
+    [U+'08/Algebra-I-MAAP-Mathematics-Reference-Sheet_August-2026.pdf','Reference sheet (August 2026)','Hoja de referencia (agosto de 2026)'],
+    ['https://www.desmos.com/testing/mississippi','Desmos calculator used for testing','Calculadora Desmos para el examen'],
+    [U+'12/Correct-Math-Standards.pdf','2025 math standards','Estándares de matemáticas 2025']]},
+  {en:'English II',es:'Inglés II',l:[
+    [M+'ELA%20Samplers/ela_engii_sampler_final_mde_with_key_0.pdf','Item sampler with answer key','Muestra de preguntas con respuestas'],
+    [M+'ELA%20Practice%20Tests/ela_eng_ii_practicetest_final_mde_with_key.pdf','Practice test with answer key','Prueba de práctica con respuestas'],
+    [U+'09/English-II-Writers-Checklist_final.pdf','Writer’s checklist','Lista de control para escribir'],
+    [U+'11/MS_ELA_-6-EOC_RUBRIC_Final.10.28.pdf','Writing rubric, grades 6 to end of course','Rúbrica de escritura, grados 6 a fin de curso'],
+    [U+'10/Student-Samples-and-Annotations_EOC_released-items.pdf','Student writing samples with notes','Ejemplos de escritura con comentarios']]},
+  {en:'Biology',es:'Biología',l:[
+    [M+'2022-2023_biology_practice_test_with_key.pdf','Practice test 2022–23 with answer key','Prueba de práctica 2022–23 con respuestas'],
+    [M+'2021-2022_biology_practice_test_with_key.pdf','Practice test 2021–22 with answer key','Prueba de práctica 2021–22 con respuestas']]},
+  {en:'All tests',es:'Todos los exámenes',l:[
+    ['https://portal.te.drcedirect.com/MS','Online Tools Training: try the testing tools','Práctica con las herramientas del examen en línea'],
+    ['https://mdek12.org/studentassessment/maap/','MDE MAAP page','Página de MAAP de MDE'],
+    [U+'08/ELA_MAAP_Blueprints_rebrand_august2026.pdf','English blueprint','Plan (blueprint) de inglés'],
+    [U+'08/Math_MAAP_Blueprints_rebrand_august2026.pdf','Math blueprint','Plan (blueprint) de matemáticas'],
+    [U+'08/Science_MAAP_Blueprints_rebrand_august2026.pdf','Science blueprint','Plan (blueprint) de ciencias']]}
+];
+const frames={
+  alg:{en:'First I ___. Then I ___. So the answer is ___.',es:'Primero ___. Luego ___. Entonces la respuesta es ___.'},
+  eng:{en:'The answer is ___ because the text says “___.”',es:'La respuesta es ___ porque el texto dice “___”.'},
+  bio:{en:'I chose ___ because ___ causes ___.',es:'Elegí ___ porque ___ causa ___.'}
+};
+const bank={
+alg:[
+  {tag:'Algebra · A-REI',q:{en:'Solve for x: 3(x − 4) = 2x + 5',es:'Resuelve para x: 3(x − 4) = 2x + 5'},c:['x = 17','x = 9','x = 1','x = −7'],a:0,why:{en:'Distribute: 3x − 12 = 2x + 5. Subtract 2x: x − 12 = 5. Add 12: x = 17. If you got 9, check that you multiplied 3 by both x and 4.',es:'Distribuye: 3x − 12 = 2x + 5. Resta 2x: x − 12 = 5. Suma 12: x = 17. Si obtuviste 9, revisa que multiplicaste 3 por x y por 4.'},w:[['distribute','distribuir'],['solve','resolver'],['equation','ecuación']]},
+  {tag:'Functions · F-IF',q:{en:'If f(x) = 2x² − 3x, what is f(−2)?',es:'Si f(x) = 2x² − 3x, ¿cuánto es f(−2)?'},c:['14','2','−2','−14'],a:0,why:{en:'Replace x with −2: 2(−2)² − 3(−2) = 2(4) + 6 = 14. A negative number squared is positive.',es:'Cambia x por −2: 2(−2)² − 3(−2) = 2(4) + 6 = 14. Un número negativo al cuadrado es positivo.'},w:[['function','función'],['substitute','sustituir'],['squared','al cuadrado']]},
+  {tag:'Algebra · A-CED',q:{en:'A phone plan costs $25 a month plus $0.10 for each text. Which equation gives the monthly cost C for t texts?',es:'Un plan de teléfono cuesta $25 al mes más $0.10 por cada mensaje. ¿Qué ecuación da el costo mensual C por t mensajes?'},c:['C = 25t + 0.10','C = 25 + 0.10t','C = 25.10t','C = 0.10 + 25'],a:1,why:{en:'The $25 is paid once a month, so it stays alone. The $0.10 is paid for each text, so it multiplies t.',es:'Los $25 se pagan una vez al mes, así que quedan solos. Los $0.10 se pagan por cada mensaje, así que multiplican a t.'},w:[['plus','más'],['each','cada'],['monthly cost','costo mensual']]},
+  {tag:'Functions · F-LE',q:{en:'Which situation shows exponential growth?',es:'¿Qué situación muestra crecimiento exponencial?'},c:{en:['A plant grows 2 cm every week.','A savings account grows by 3% every year.','A car travels 60 miles every hour.','A worker earns $15 more each month.'],es:['Una planta crece 2 cm cada semana.','Una cuenta de ahorros crece un 3% cada año.','Un carro recorre 60 millas cada hora.','Un trabajador gana $15 más cada mes.']},a:1,why:{en:'Growing by the same percent each time multiplies the amount by the same factor (1.03). That is exponential. Adding the same amount each time is linear.',es:'Crecer el mismo porcentaje cada vez multiplica la cantidad por el mismo factor (1.03). Eso es exponencial. Sumar la misma cantidad cada vez es lineal.'},w:[['growth','crecimiento'],['percent','porcentaje'],['linear','lineal']]},
+  {tag:'Statistics and Probability · S-ID',q:{en:'In one class, the line of best fit for test score y and hours studied x is y = 4.5x + 62. What does 4.5 mean?',es:'En una clase, la recta de mejor ajuste para la nota y y las horas de estudio x es y = 4.5x + 62. ¿Qué significa 4.5?'},c:{en:['The predicted score with no studying','Each extra hour of study goes with about 4.5 more points','Students studied 4.5 hours on average','The highest score was 4.5 points above 62'],es:['La nota esperada sin estudiar','Cada hora más de estudio va con unos 4.5 puntos más','Los estudiantes estudiaron 4.5 horas en promedio','La nota más alta fue 4.5 puntos más que 62']},a:1,why:{en:'In y = mx + b, m is the slope: the change in y for each 1-unit change in x. The 62 is the y-intercept, the predicted score at 0 hours.',es:'En y = mx + b, m es la pendiente: el cambio en y por cada unidad que cambia x. El 62 es el intercepto en y, la nota esperada con 0 horas.'},w:[['slope','pendiente'],['line of best fit','recta de mejor ajuste'],['predicted','esperado']]},
+  {tag:'Number and Quantity · N-RN',q:{en:'Which of these numbers is irrational?',es:'¿Cuál de estos números es irracional?'},c:['3 + √2','√9 + 1','√2 · √2','1/2 + 0.5'],a:0,why:{en:'√2 is irrational, and adding a rational number like 3 keeps it irrational. √9 + 1 = 4, √2 · √2 = 2, and 1/2 + 0.5 = 1 are all rational.',es:'√2 es irracional, y al sumarle un número racional como 3 sigue siendo irracional. √9 + 1 = 4, √2 · √2 = 2 y 1/2 + 0.5 = 1 son racionales.'},w:[['irrational','irracional'],['square root','raíz cuadrada'],['rational','racional']]},
+  {tag:'Algebra · A-SSE',q:{en:'Which expression is equivalent to x² − 5x − 14?',es:'¿Qué expresión es equivalente a x² − 5x − 14?'},c:['(x − 7)(x + 2)','(x + 7)(x − 2)','(x − 7)(x − 2)','(x − 14)(x + 1)'],a:0,why:{en:'Find two numbers that multiply to −14 and add to −5: −7 and 2. Check: (x − 7)(x + 2) = x² + 2x − 7x − 14 = x² − 5x − 14.',es:'Busca dos números que multiplicados den −14 y sumados den −5: −7 y 2. Comprueba: (x − 7)(x + 2) = x² + 2x − 7x − 14 = x² − 5x − 14.'},w:[['equivalent','equivalente'],['factor','factorizar'],['expression','expresión']]}
+],
+eng:[
+  {tag:'Reading Informational Texts · RI.9-10 Key ideas',p:'In many cities, empty lots are turning into community gardens. Neighbors share tools, trade seeds, and show children how food grows. On some blocks, residents say the gardens have also brought people outside to talk with neighbors they had never met.',q:{en:'Which statement best expresses the central idea of the passage?',es:'¿Qué oración expresa mejor la idea central del texto?'},c:['Community gardens can bring neighbors together as well as grow food.','Children should learn how to grow food.','Empty lots are a problem in most cities.','Seeds are expensive, so neighbors trade them.'],a:0,why:{en:'The passage gives several benefits: shared tools, learning, and neighbors meeting. Only the first choice covers all of them. The others are details or ideas the text does not state.',es:'El texto da varios beneficios: herramientas compartidas, aprendizaje y vecinos que se conocen. Solo la primera opción los incluye todos. Las otras son detalles o ideas que el texto no dice.'},w:[['central idea','idea central'],['neighbors','vecinos'],['residents','residentes']]},
+  {tag:'Language · L.9-10 Vocabulary',p:'The coach’s decision was controversial. Half the crowd cheered, and the other half booed for ten minutes.',q:{en:'As used in the passage, what does controversial mean?',es:'En el texto, ¿qué significa controversial?'},c:['causing strong disagreement','easy to understand','made very quickly','popular with everyone'],a:0,why:{en:'The context clue is the crowd: half cheered and half booed. People disagreed, so controversial means causing disagreement. Spanish has the same word: controversial.',es:'La pista de contexto es el público: la mitad aplaudió y la otra mitad abucheó. La gente no estaba de acuerdo, así que controversial significa que causa desacuerdo. En español existe la misma palabra.'},w:[['context clue','pista de contexto'],['disagreement','desacuerdo'],['crowd','público']]},
+  {tag:'Reading Literature · RL.9-10 Key ideas',p:'Maya folded the letter twice, then a third time, until it was a small hard square. She pushed it to the bottom of her backpack, under the math book she never opened.',q:{en:'What can the reader infer about Maya?',es:'¿Qué puede inferir el lector sobre Maya?'},c:['She does not want anyone to find the letter.','She is excited to show the letter to her friends.','She is getting ready for a math test.','She wrote the letter to her teacher.'],a:0,why:{en:'Maya makes the letter small and hides it under a book she never opens. Those actions suggest she wants to keep it hidden.',es:'Maya dobla la carta muy pequeña y la esconde debajo de un libro que nunca abre. Esas acciones sugieren que quiere mantenerla escondida.'},w:[['infer','inferir'],['folded','dobló'],['hide','esconder']]},
+  {tag:'Reading Informational Texts · RI.9-10 Craft and structure',p:'Have you ever wondered why the first bell rings so early? The answer starts with buses. Many districts use the same buses for several schools, so each school starts at a different time.',q:{en:'Why does the author begin with a question?',es:'¿Por qué el autor empieza con una pregunta?'},c:['To get the reader interested in the topic','To show that the author does not know the answer','To prove that buses are late','To ask students to write back'],a:0,why:{en:'The author answers the question right away, so it is not a real question. It is a hook that makes the reader want to keep reading.',es:'El autor responde la pregunta enseguida, así que no es una pregunta real. Es un gancho para que el lector quiera seguir leyendo.'},w:[['author','autor'],['purpose','propósito'],['hook','gancho']]},
+  {tag:'Reading Literature · RL.9-10 Craft and structure',p:'The storm had passed by morning. Only then did Luis see what it had taken: the fence, the old oak, and his grandfather’s chair from the porch.',q:{en:'The author writes that the storm had “taken” things, as if it were a person. What is the effect of this choice?',es:'El autor escribe que la tormenta se había “llevado” cosas, como si fuera una persona. ¿Qué efecto tiene esta elección?'},c:['It makes the loss feel personal, as if something was stolen from Luis.','It shows that the storm was not very strong.','It explains how storms form.','It shows that Luis was happy in the morning.'],a:0,why:{en:'Giving the storm a human action (personification) makes it seem like a thief. The list ends with his grandfather’s chair, which makes the loss more personal.',es:'Darle a la tormenta una acción humana (personificación) la hace parecer un ladrón. La lista termina con la silla de su abuelo, lo que hace la pérdida más personal.'},w:[['effect','efecto'],['personification','personificación'],['loss','pérdida']]},
+  {tag:'Writing · W.9-10 Argument',q:{en:'A writing prompt asks: Should high schools start later in the morning? Which sentence is the strongest claim for an argument essay?',es:'Un tema de escritura pregunta: ¿Deberían las escuelas secundarias empezar más tarde? ¿Qué oración es la afirmación más fuerte para un ensayo argumentativo?'},c:['High schools should start at 8:30 a.m. so students get more sleep and learn better.','Some schools start early and some start late.','I am going to write about school start times.','Sleep is important.'],a:0,why:{en:'A strong claim takes a clear position and gives a reason. The other sentences only state a fact or announce the topic.',es:'Una afirmación fuerte toma una posición clara y da una razón. Las otras oraciones solo dicen un hecho o anuncian el tema.'},w:[['claim','afirmación'],['argument','argumento'],['reason','razón']]}
+],
+bio:[
+  {tag:'Cells as a System · BIO.1',q:{en:'A red blood cell is placed in very salty water. Water moves out of the cell, and the cell shrinks. What process is this?',es:'Una célula roja de la sangre se pone en agua muy salada. El agua sale de la célula y la célula se encoge. ¿Qué proceso es este?'},c:{en:['osmosis','photosynthesis','mitosis','protein synthesis'],es:['ósmosis','fotosíntesis','mitosis','síntesis de proteínas']},a:0,why:{en:'Osmosis is water moving across a membrane toward the side with more dissolved particles. The water outside has more salt, so water leaves the cell.',es:'La ósmosis es el movimiento del agua a través de una membrana hacia el lado con más partículas disueltas. Afuera hay más sal, así que el agua sale de la célula.'},w:[['membrane','membrana'],['shrink','encogerse'],['dissolved','disuelto']]},
+  {tag:'Energy Transfer · BIO.2',q:{en:'During photosynthesis, plants take in carbon dioxide and water and use energy from sunlight. What do they make?',es:'Durante la fotosíntesis, las plantas toman dióxido de carbono y agua y usan la energía del sol. ¿Qué producen?'},c:{en:['glucose and oxygen','carbon dioxide and water','protein and nitrogen','salt and oxygen'],es:['glucosa y oxígeno','dióxido de carbono y agua','proteína y nitrógeno','sal y oxígeno']},a:0,why:{en:'Photosynthesis stores the sun’s energy in glucose, a sugar, and releases oxygen. Cellular respiration does the reverse and makes carbon dioxide and water.',es:'La fotosíntesis guarda la energía del sol en la glucosa, un azúcar, y libera oxígeno. La respiración celular hace lo contrario y produce dióxido de carbono y agua.'},w:[['glucose','glucosa'],['carbon dioxide','dióxido de carbono'],['release','liberar']]},
+  {tag:'Reproduction and Heredity · BIO.3',q:{en:'In pea plants, tall (T) is dominant over short (t). Two Tt plants are crossed. What is the chance that an offspring is short?',es:'En las plantas de guisante, alto (T) es dominante sobre bajo (t). Se cruzan dos plantas Tt. ¿Qué probabilidad hay de que un descendiente sea bajo?'},c:['25%','50%','75%','0%'],a:0,why:{en:'A Punnett square for Tt × Tt gives TT, Tt, Tt and tt. Only tt is short, so 1 out of 4, or 25%.',es:'Un cuadro de Punnett de Tt × Tt da TT, Tt, Tt y tt. Solo tt es bajo: 1 de 4, o 25%.'},w:[['dominant','dominante'],['offspring','descendencia'],['Punnett square','cuadro de Punnett']]},
+  {tag:'Reproduction and Heredity · BIO.3',q:{en:'One strand of DNA reads A T G C. What is the matching strand?',es:'Una cadena de ADN dice A T G C. ¿Cuál es la cadena complementaria?'},c:['T A C G','A T G C','U A C G','G C A T'],a:0,why:{en:'In DNA, A pairs with T and G pairs with C. U (uracil) is found in RNA, not DNA.',es:'En el ADN, A se une con T y G se une con C. La U (uracilo) está en el ARN, no en el ADN.'},w:[['strand','cadena'],['base pair','par de bases'],['DNA','ADN']]},
+  {tag:'Adaptations and Evolution · BIO.4',q:{en:'An antibiotic kills most bacteria in a colony, but a few have a gene that lets them survive. They reproduce, and later most of the colony resists the antibiotic. What explains this?',es:'Un antibiótico mata casi todas las bacterias de una colonia, pero unas pocas tienen un gen que las hace sobrevivir. Se reproducen y después casi toda la colonia resiste el antibiótico. ¿Qué lo explica?'},c:{en:['natural selection','the antibiotic taught the bacteria to resist','photosynthesis','the bacteria chose to change'],es:['selección natural','el antibiótico enseñó a las bacterias a resistir','fotosíntesis','las bacterias decidieron cambiar']},a:0,why:{en:'The resistance gene was already there. The antibiotic removed the bacteria without it, so the survivors passed the gene on. That is natural selection.',es:'El gen de resistencia ya existía. El antibiótico eliminó las bacterias que no lo tenían, y las sobrevivientes pasaron el gen a sus descendientes. Eso es selección natural.'},w:[['survive','sobrevivir'],['resist','resistir'],['natural selection','selección natural']]},
+  {tag:'Interdependence of Organisms',q:{en:'In a field, grass → rabbits → foxes. If the foxes are removed, what will most likely happen first?',es:'En un campo: pasto → conejos → zorros. Si se quitan los zorros, ¿qué es lo más probable que pase primero?'},c:{en:['The rabbit population will increase.','The grass will grow taller right away.','The rabbits will start eating foxes.','Nothing will change.'],es:['La población de conejos aumentará.','El pasto crecerá más alto enseguida.','Los conejos empezarán a comer zorros.','Nada cambiará.']},a:0,why:{en:'Foxes eat rabbits. With no predators, more rabbits survive, so their population grows. Later, more rabbits may eat more of the grass.',es:'Los zorros comen conejos. Sin depredadores sobreviven más conejos y su población crece. Después, más conejos pueden comer más pasto.'},w:[['predator','depredador'],['population','población'],['increase','aumentar']]}
+]};
+/* DAILY-START: a scheduled update may replace only the array on the next line. Items use the bank format plus date (YYYY-MM-DD, Central time) and s (alg, eng or bio). */
+const daily=[];
+/* DAILY-END */
+const el=id=>document.getElementById(id);
+let lang='en';
+const pick=o=>o[lang];
+function render(){
+  el('lanes').innerHTML=lanes.map(l=>`<div class="lane" style="--c:${l.c}"><b>${pick(l)[0]}</b><span>${pick(l)[1]}</span></div>`).join('');
+  el('steps').innerHTML=steps.map((s,i)=>`<li><span class="n">${i+1}</span><h3>${pick(s)[0]}</h3><p>${pick(s)[1]}</p></li>`).join('');
+  el('day').innerHTML=day.map(d=>`<li><time>${d.t}</time><div><b>${pick(d)[0]}</b><span>${pick(d)[1]}</span></div></li>`).join('');
+  el('fam').innerHTML=fam.map(f=>`<div class="card"><h3>${pick(f)[0]}</h3><p>${pick(f)[1]}</p></div>`).join('');
+  el('faq').innerHTML=faq.map(f=>`<details><summary>${pick(f)[0]}</summary><p>${pick(f)[1]}</p></details>`).join('');
+  el('staffcards').innerHTML=staff.map(s=>`<div class="card"><h3>${pick(s)[0]}</h3><p>${pick(s)[1]}${s.href?` <a href="${s.href}">${lang==='es'?'Ver':'Open'}</a>`:''}</p></div>`).join('');
+  document.querySelectorAll('.t').forEach(n=>{if(!n.dataset.en)n.dataset.en=n.innerHTML;n.innerHTML=lang==='es'?n.dataset.es:n.dataset.en});
+  document.documentElement.lang=lang;
+  el('b-en').setAttribute('aria-pressed',lang==='en');
+  el('b-es').setAttribute('aria-pressed',lang==='es');
+  el('tests').innerHTML=tests.map(t=>{const v=pick(t);return`<div class="test"><h3>${v[0]}</h3><div class="meta">${v[1]}</div><ul>${v[2].map(x=>`<li>${x}</li>`).join('')}</ul><p class="basis">${v[3]}</p></div>`}).join('');
+  el('sup').innerHTML=sup.map(x=>`<li><b>${pick(x)[0]}</b><span>${pick(x)[1]}</span></li>`).join('');
+  el('res').innerHTML=res.map(g=>`<h3>${g[lang]}</h3><ul>${g.l.map(r=>`<li><a href="${r[0]}">${lang==='es'?r[2]:r[1]}</a></li>`).join('')}</ul>`).join('');
+  quiz();
+  draw();
+}
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=(()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}})();
+const sday=(()=>{const d=new Date(today+'T12:00:00Z'),wd=d.getUTCDay(),back=wd===6?1:wd===0?2:0,t=new Date(d-back*864e5),days=Math.round((t-Date.UTC(2026,7,3,12))/864e5);return{i:Math.floor(days/7)*5+((days%7)+7)%7,weekend:back>0,date:t}})();
+let subj='alg',extra=0,chosen=null;
+const subjName={alg:{en:'Algebra I',es:'Álgebra I'},eng:{en:'English II',es:'Inglés II'},bio:{en:'Biology',es:'Biología'}};
+function quiz(){
+  const L=lang,es=L==='es';
+  el('qtabs').innerHTML=['alg','eng','bio'].map(k=>`<button type="button" role="tab" data-k="${k}" aria-selected="${k===subj}">${subjName[k][L]}</button>`).join('');
+  const b=bank[subj],d=extra===0&&daily.find(x=>x&&x.date===today&&x.s===subj);
+  const it=d||b[(((sday.i+extra)%b.length)+b.length)%b.length];
+  const dl=sday.date.toLocaleDateString(es?'es-US':'en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'});
+  el('qdate').textContent=extra?(es?'Práctica extra':'Extra practice'):(sday.weekend?(es?'Repaso del fin de semana · ':'Weekend review · '):'')+(extra?'':dl);
+  const tx=o=>o&&typeof o==='object'&&!Array.isArray(o)?(o[L]??o.en):o;
+  const ch=Array.isArray(it.c)?it.c:(it.c[L]||it.c.en);
+  const fr=frames[subj][L];
+  let h=`<span class="tag">${esc(it.tag)}</span>`;
+  if(it.p)h+=`<div class="psg">${esc(it.p)}${es?'<small>El texto está en inglés, como en el examen.</small>':''}</div>`;
+  h+=`<p class="qq">${esc(tx(it.q))}</p><div class="chs">${ch.map((c,i)=>{let cl='';if(chosen!==null){if(i===it.a)cl=' ok';else if(i===chosen)cl=' no'}return`<button type="button" class="ch${cl}" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(c)}</span></button>`}).join('')}</div>`;
+  if(chosen!==null)h+=`<div class="fb"><b>${chosen===it.a?(es?'¡Correcto!':'Correct!'):(es?'Todavía no. La respuesta es '+'ABCD'[it.a]+'.':'Not yet. The answer is '+'ABCD'[it.a]+'.')}</b>${esc(tx(it.why))}</div>`;
+  h+=`<div class="helps"><div><h4>${es?'Palabras clave':'Key words'}</h4><ul>${(it.w||[]).map(w=>`<li>${esc(w[0])} · <i>${esc(w[1])}</i></li>`).join('')}</ul></div><div><h4>${es?'Marco de oración':'Sentence frame'}</h4><p>${esc(fr)}</p></div></div>`;
+  el('qbody').innerHTML=h;
+}
+el('qtabs').addEventListener('click',e=>{const k=e.target.closest('[data-k]');if(!k)return;subj=k.dataset.k;extra=0;chosen=null;quiz()});
+el('qbody').addEventListener('click',e=>{const c=e.target.closest('.ch');if(!c)return;chosen=+c.dataset.i;quiz()});
+el('qmore').addEventListener('click',()=>{extra++;chosen=null;quiz()});
+const s=el('trail');
+const greet=['Welcome','Bienvenidos','Bienvenue','Chào mừng','欢迎','أهلاً وسهلاً'];
+function draw(){
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const names=lang==='es'?['Bienvenida','Plan','Aprender','Progreso','Salida']:['Welcome','Plan','Learn','Grow','Exit'];
+  const by=H*.98,pts=[0,1,2,3,4].map(i=>{const x=W*(.08+.21*i);return[x,by-H*(.08+.085*i)-(i%2?H*.04:0)]});
+  let road=`M${-10},${by} C${W*.04},${by-H*.04} ${pts[0][0]-W*.04},${pts[0][1]+H*.02} ${pts[0][0]},${pts[0][1]}`;
+  for(let i=1;i<5;i++){const[a,b]=pts[i-1],[c,d]=pts[i];road+=` C${a+W*.08},${b} ${c-W*.08},${d} ${c},${d}`}
+  road+=` C${W*.98},${pts[4][1]-H*.06} ${W*1.02},${pts[4][1]-H*.1} ${W+20},${pts[4][1]-H*.12}`;
+  const hill=(y,amp,col,op)=>`<path d="M0,${H} L0,${y} Q${W*.25},${y-amp} ${W*.5},${y-amp*.4} T${W},${y-amp*1.2} L${W},${H}Z" fill="${col}" opacity="${op}"/>`;
+  let g='';
+  const small=W<520;
+  greet.forEach((t,i)=>{if(small&&i>2)return;const fs=small?13:15,w=t.length*fs*.62+26,x=W*(small?.04+.32*i:.04+.16*i),y=H*(.05+(i%2)*.09);
+    g+=`<g class="bub"><rect x="${x}" y="${y}" width="${w}" height="${fs+16}" rx="${(fs+16)/2}" fill="#ffffff" opacity=".95"/><path d="M${x+18},${y+fs+15} l6,9 l6,-9z" fill="#ffffff" opacity=".95"/><text x="${x+w/2}" y="${y+fs+5}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#1E2761">${t}</text></g>`});
+  let st='';
+  pts.forEach(([x,y],i)=>{
+    st+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-36}" stroke="#e9d9a0" stroke-width="3"/><circle cx="${x}" cy="${y-42}" r="17" fill="#C9A227" stroke="#1E2761" stroke-width="3"/><text x="${x}" y="${y-36}" text-anchor="middle" font-size="16" font-weight="700" fill="#1E2761">${i+1}</text>`;
+    if(!small)st+=`<text x="${x}" y="${y+24}" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" style="paint-order:stroke;stroke:#1E2761;stroke-width:4px">${names[i]}</text>`;
+  });
+  s.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2761"/><stop offset="1" stop-color="#3b4a9c"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#sky)"/>
+  ${hill(H*.62,H*.12,'#2e3b85',1)}${hill(H*.8,H*.18,'#26326f',1)}${hill(H*1.02,H*.22,'#1a2255',1)}
+  <path d="${road}" fill="none" stroke="#C9A227" stroke-width="${small?12:16}" stroke-linecap="round" opacity=".9"/><path d="${road}" fill="none" stroke="#1E2761" stroke-width="2" stroke-dasharray="10 12"/>
+  ${st}${g}`;
+}
+const ro=new ResizeObserver(draw);ro.observe(s);
+function setLang(l){lang=l;try{localStorage.setItem('lhs-el-lang',l)}catch(e){}render()}
+el('b-en').addEventListener('click',()=>setLang('en'));
+el('b-es').addEventListener('click',()=>setLang('es'));
+try{const l=localStorage.getItem('lhs-el-lang');if(l==='es'||l==='en')lang=l}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

@@ -16,6 +16,10 @@ Open `index.html` in a browser, or view it on GitHub Pages. It's a single file; 
 
 `maap/index.html` is a sister campus for Mississippi's high school MAAP end-of-course tests: Algebra I, English II and Biology. Each building shows what its test covers from MDE's 2026 MAAP blueprints, with 28 original practice questions, Spanish help, key words, sentence frames and links to MDE's official practice files. The Review Arena is a 90-second mixed review game, and its leaderboard stays on each device. If 3D can't load, the page shows a list view with the same content. The U.S. History end-of-course test is not included because Mississippi stopped giving it starting in 2025–26.
 
+## Laurel High EL Program page
+
+`laurel-el/` is the Laurel High School EL department page: program overview, family resources in English and Spanish, a MAAP assessment center with a daily practice question, and links to ELPA21 Academy and MAAP Academy. Spots marked "To confirm" still need school details.
+
 ## Sources
 
 - Item and point counts: ELPA21 2020–2021 Technical Report, Summative (online forms).
