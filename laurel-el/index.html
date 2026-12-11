@@ -81,6 +81,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .card{background:var(--panel);border-radius:12px;padding:18px}
 .card p{font-size:16px;color:var(--soft);margin:0}
 .card a{color:var(--goldtxt);font-weight:700}
+.slinks{margin:10px 0 0;padding-left:18px;font-size:16px}
+.slinks li{margin:4px 0}
 details{border-top:1px solid var(--line);padding:12px 0}
 summary{cursor:pointer;font-weight:700;min-height:32px}
 details p{margin:8px 0 0;color:var(--soft)}
@@ -369,7 +371,11 @@ const faq=[
 const staff=[
   {en:['Monday Moves','One classroom move each week that takes five minutes and works in any subject.'],es:['Monday Moves','Una estrategia por semana que toma cinco minutos y sirve en cualquier materia.'],href:'https://radan55.github.io/everyteacher/monday-moves.html'},
   {en:['Language Service Plans','Each EL’s plan lists the supports and accommodations to use in your class. Ask for a copy for your students.'],es:['Planes de Servicios de Lenguaje','El plan de cada estudiante indica los apoyos y adaptaciones para su clase. Pida una copia para sus estudiantes.']},
-  {en:['Using Spanish in content classes','A practical guide for Laurel High content teachers, no Spanish fluency needed.'],es:['El español en las clases de contenido','Una guía práctica para maestros de Laurel High; no hace falta hablar español con fluidez.']},
+  {en:['Spanish for Teachers','Guides and short courses for content teachers, no Spanish fluency needed.'],es:['Español para maestros','Guías y cursos cortos para maestros de contenido; no hace falta hablar español con fluidez.'],href:'https://radan55.github.io/everyteacher/series-spanish.html',links:[
+    ['https://radan55.github.io/everyteacher/using-spanish-content-classroom.html','Using Spanish in the Content Classroom','El español en las clases de contenido'],
+    ['https://radan55.github.io/everyteacher/using-spanish-handouts.html','Teacher Handout Folder','Carpeta de materiales para maestros'],
+    ['https://radan55.github.io/everyteacher/spanish-for-teachers.html','90-Minute Workshop','Taller de 90 minutos'],
+    ['https://radan55.github.io/everyteacher/spanish-course/','6-Module Course','Curso de 6 módulos']]},
   {en:['Plan a lesson together','Bring a lesson or unit and we will add language supports for each lane.'],es:['Planificar juntos','Traiga una lección o unidad y añadiremos apoyos de lenguaje para cada carril.']}
 ];
 const tests=[
@@ -499,7 +505,7 @@ function render(){
   el('day').innerHTML=day.map(d=>`<li><time>${d.t}</time><div><b>${pick(d)[0]}</b><span>${pick(d)[1]}</span></div></li>`).join('');
   el('fam').innerHTML=fam.map(f=>`<div class="card"><h3>${pick(f)[0]}</h3><p>${pick(f)[1]}</p></div>`).join('');
   el('faq').innerHTML=faq.map(f=>`<details><summary>${pick(f)[0]}</summary><p>${pick(f)[1]}</p></details>`).join('');
-  el('staffcards').innerHTML=staff.map(s=>`<div class="card"><h3>${pick(s)[0]}</h3><p>${pick(s)[1]}${s.href?` <a href="${s.href}">${lang==='es'?'Ver':'Open'}</a>`:''}</p></div>`).join('');
+  el('staffcards').innerHTML=staff.map(s=>`<div class="card"><h3>${pick(s)[0]}</h3><p>${pick(s)[1]}${s.href?` <a href="${s.href}">${lang==='es'?(s.links?'Ver la serie':'Ver'):(s.links?'See the series':'Open')}</a>`:''}</p>${s.links?`<ul class="slinks">${s.links.map(l=>`<li><a href="${l[0]}">${lang==='es'?l[2]:l[1]}</a></li>`).join('')}</ul>`:''}</div>`).join('');
   document.querySelectorAll('.t').forEach(n=>{if(!n.dataset.en)n.dataset.en=n.innerHTML;n.innerHTML=lang==='es'?n.dataset.es:n.dataset.en});
   document.documentElement.lang=lang;
   el('b-en').setAttribute('aria-pressed',lang==='en');
