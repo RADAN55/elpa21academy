@@ -155,6 +155,7 @@ footer{font-size:14px;color:var(--soft)}
 .famform a{color:var(--goldtxt);font-weight:700}
 .law{margin-top:28px;background:var(--panel);border-radius:16px;border-left:6px solid var(--gold);padding:clamp(16px,2.6vw,26px)}
 .law h3{margin:0 0 6px}
+.law h4{margin:18px 0 0;font-family:Fraunces,Georgia,serif;font-size:20px}
 .law ul{margin:12px 0 0;padding-left:20px}
 .law li{margin:0 0 8px}
 .law .src{font-size:14px;color:var(--soft);margin:12px 0 0}
@@ -381,8 +382,14 @@ const law={
       '<b>3 absences:</b> the school contacts you when your child has 3 or more absences that put them at risk.',
       '<b>5 unexcused absences:</b> the school must report your child to the school attendance officer.',
       '<b>8 unexcused absences:</b> this is enough for a case against the parent or guardian in court, after the attendance officer has contacted you and sent written notice.'],
+    ch:'If the law is not followed',
+    cl:['<b>Notice first:</b> before any court case, the school attendance officer must contact your home and send you a written notice.',
+      '<b>For parents and guardians:</b> a parent or guardian who refuses or willfully fails to send a child to school can be charged with contributing to the neglect of a child. This is a misdemeanor. The penalty is a fine of up to $1,000, up to 1 year in jail, or both.',
+      '<b>For students:</b> the attendance officer or a police officer can file a petition in youth court. The judge can order the student to enroll or go back to school.',
+      '<b>Alternative school:</b> the superintendent may place the student in the district’s alternative school program.',
+      '<b>Support too:</b> the law also requires schools to use step-by-step supports and to work with families to help students attend.'],
     tip:'If your child must miss school, tell the school the same day and keep any doctor’s notes. Need help with a form or a meeting about absences? Ask Mr. Daniel. An interpreter is free.',
-    src:'Source: Mississippi Senate Bill 2103 (2026), signed April 8, 2026, which changes state law § 37-13-91.',
+    src:'Source: Mississippi Senate Bill 2103 (2026), signed April 8, 2026, which changes state law § 37-13-91. Penalty for parents: Mississippi Code § 97-5-39.',
     link:'Read the law'},
   es:{h:'La nueva ley de asistencia escolar de Mississippi',
     p:'Una nueva ley estatal, el Proyecto de Ley del Senado 2103, empezó el 1 de julio de 2026. Esto es lo que significa para su hijo.',
@@ -394,8 +401,14 @@ const law={
       '<b>3 ausencias:</b> la escuela se comunica con usted cuando su hijo tiene 3 o más ausencias que lo ponen en riesgo.',
       '<b>5 ausencias injustificadas:</b> la escuela debe reportar a su hijo al oficial de asistencia escolar.',
       '<b>8 ausencias injustificadas:</b> esto basta para un caso contra el padre, la madre o el tutor en la corte, después de que el oficial de asistencia se haya comunicado con usted y le haya enviado un aviso por escrito.'],
+    ch:'Si no se cumple la ley',
+    cl:['<b>Primero, un aviso:</b> antes de cualquier caso en la corte, el oficial de asistencia escolar debe comunicarse con su casa y enviarle un aviso por escrito.',
+      '<b>Para padres y tutores:</b> un padre, madre o tutor que se niega o deja a propósito de mandar a su hijo a la escuela puede ser acusado de contribuir al descuido de un menor. Es un delito menor. La pena es una multa de hasta $1,000, hasta 1 año de cárcel, o ambas.',
+      '<b>Para los estudiantes:</b> el oficial de asistencia o un policía puede presentar una petición en la corte juvenil. El juez puede ordenar que el estudiante se inscriba o regrese a la escuela.',
+      '<b>Escuela alternativa:</b> el superintendente puede asignar al estudiante al programa de escuela alternativa del distrito.',
+      '<b>También hay apoyo:</b> la ley también exige que las escuelas usen apoyos paso a paso y trabajen con las familias para ayudar a los estudiantes a asistir.'],
     tip:'Si su hijo tiene que faltar, avise a la escuela el mismo día y guarde las notas del médico. ¿Necesita ayuda con un formulario o una reunión sobre ausencias? Pregúntele al Sr. Daniel. El intérprete es gratis.',
-    src:'Fuente: Proyecto de Ley del Senado 2103 de Mississippi (2026), firmado el 8 de abril de 2026, que cambia la ley estatal § 37-13-91.',
+    src:'Fuente: Proyecto de Ley del Senado 2103 de Mississippi (2026), firmado el 8 de abril de 2026, que cambia la ley estatal § 37-13-91. Pena para los padres: Código de Mississippi § 97-5-39.',
     link:'Leer la ley (en inglés)'},
   href:'https://billstatus.ls.state.ms.us/documents/2026/html/SB/2100-2199/SB2103SG.htm'
 };
@@ -540,7 +553,7 @@ function render(){
   el('steps').innerHTML=steps.map((s,i)=>`<li><span class="n">${i+1}</span><h3>${pick(s)[0]}</h3><p>${pick(s)[1]}</p></li>`).join('');
   el('day').innerHTML=day.map(d=>`<li><time>${d.t}</time><div><b>${pick(d)[0]}</b><span>${pick(d)[1]}</span></div></li>`).join('');
   el('fam').innerHTML=fam.map(f=>`<div class="card"><h3>${pick(f)[0]}</h3><p>${pick(f)[1]}</p></div>`).join('');
-  {const L=pick(law);el('attendance').innerHTML=`<h3>${L.h}</h3><p>${L.p}</p><ul>${L.li.map(x=>`<li>${x}</li>`).join('')}</ul><p>${L.tip}</p><p class="src">${L.src} <a href="${law.href}" target="_blank" rel="noopener">${L.link}</a></p>`;}
+  {const L=pick(law);el('attendance').innerHTML=`<h3>${L.h}</h3><p>${L.p}</p><ul>${L.li.map(x=>`<li>${x}</li>`).join('')}</ul><h4>${L.ch}</h4><ul>${L.cl.map(x=>`<li>${x}</li>`).join('')}</ul><p>${L.tip}</p><p class="src">${L.src} <a href="${law.href}" target="_blank" rel="noopener">${L.link}</a></p>`;}
   el('faq').innerHTML=faq.map(f=>`<details><summary>${pick(f)[0]}</summary><p>${pick(f)[1]}</p></details>`).join('');
   el('staffcards').innerHTML=staff.map(s=>`<div class="card"><h3>${pick(s)[0]}</h3><p>${pick(s)[1]}${s.href?` <a href="${s.href}">${lang==='es'?(s.links?'Ver la serie':'Ver'):(s.links?'See the series':'Open')}</a>`:''}</p>${s.links?`<ul class="slinks">${s.links.map(l=>`<li><a href="${l[0]}">${lang==='es'?l[2]:l[1]}</a></li>`).join('')}</ul>`:''}</div>`).join('');
   document.querySelectorAll('.t').forEach(n=>{if(!n.dataset.en)n.dataset.en=n.innerHTML;n.innerHTML=lang==='es'?n.dataset.es:n.dataset.en});
