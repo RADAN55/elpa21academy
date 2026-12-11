@@ -136,6 +136,21 @@ footer{font-size:14px;color:var(--soft)}
 .sup span{color:var(--soft)}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:last-child{grid-column:1/-1}}
 @media(max-width:800px){.htop,.two,.cgrid{grid-template-columns:minmax(0,1fr)}}
+.wotd,.board{background:var(--panel);border-radius:16px;padding:clamp(16px,2.6vw,26px)}
+.wotd .w{font:700 clamp(34px,5vw,48px)/1.05 Fraunces,serif;margin:6px 0 2px;color:var(--ink)}
+.wotd .tr{font-size:22px;font-weight:700;color:var(--goldtxt);margin:0}
+.wotd .pos{font-size:14px;color:var(--soft);margin:2px 0 12px}
+.wotd .cog{display:inline-block;font-size:13px;font-weight:700;background:var(--bg);border:1px solid var(--gold);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.wotd blockquote{margin:0 0 8px;padding:10px 14px;border-left:4px solid var(--gold);background:var(--bg);border-radius:8px}
+.wotd blockquote small{display:block;color:var(--soft);margin-top:4px}
+.board ol{list-style:none;margin:12px 0 0;padding:0}
+.board li{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.board .bar{height:14px;border-radius:999px;background:var(--gold);min-width:6px}
+.board .pts{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.board .upd{font-size:14px;color:var(--soft);margin:10px 0 0}
+.famform{margin-top:28px;background:var(--bg);border-radius:16px;padding:clamp(14px,2.4vw,24px)}
+.famform iframe{display:block;width:100%;height:1150px;border:0;border-radius:12px;background:#fff}
+.famform a{color:var(--goldtxt);font-weight:700}
 @media(max-width:800px){.tests,.helps,.acad{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.steps,.cards{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:minmax(0,1fr)}.facts small{font-size:13px}.rows div{grid-template-columns:minmax(0,1fr);gap:2px}nav{display:none}.day li{grid-template-columns:5.2em minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.bub{animation:bob 6s ease-in-out infinite}.bub:nth-of-type(2n){animation-delay:-3s}@keyframes bob{50%{transform:translateY(-6px)}}}
@@ -151,6 +166,7 @@ footer{font-size:14px;color:var(--soft)}
       <a href="#class" class="t" data-es="En clase">In class</a>
       <a href="#families" class="t" data-es="Familias">Families</a>
       <a href="#maap" class="t" data-es="MAAP">MAAP</a>
+      <a href="#corner" class="t" data-es="Estudiantes">Students</a>
       <a href="#staff" class="t" data-es="Personal">Staff</a>
       <a href="#contact" class="t" data-es="Contacto">Contact</a>
     </nav>
@@ -223,6 +239,12 @@ footer{font-size:14px;color:var(--soft)}
     <p class="lede t" data-es="Usted es el primer maestro de su hijo. Estos son sus derechos y algunas maneras de ayudar en casa.">You are your child's first teacher. Here are your rights and a few ways to help at home.</p>
     <div class="cards" id="fam"></div>
     <div style="margin-top:22px" id="faq"></div>
+    <div class="famform" id="family-form">
+      <h3 class="t" style="margin-top:0" data-es="Haga una pregunta o pida una reunión">Ask a question or ask for a meeting</h3>
+      <p class="t" data-es="El formulario está en inglés y en español. Llega directamente al correo del Sr. Daniel.">The form is in English and Spanish. It goes straight to Mr. Daniel’s email.</p>
+      <iframe src="https://form.jotform.com/263437279554064" title="Family contact form / Formulario de contacto para familias" loading="lazy"></iframe>
+      <p style="margin:10px 0 0"><a class="t" href="https://form.jotform.com/263437279554064" target="_blank" rel="noopener" data-es="Abrir el formulario en otra pestaña">Open the form in a new tab</a></p>
+    </div>
   </div>
 </section>
 
@@ -260,6 +282,21 @@ footer{font-size:14px;color:var(--soft)}
         <h3 class="t" style="margin-top:0" data-es="Práctica oficial">Official practice</h3>
         <p class="note t" data-es="Materiales gratuitos del Departamento de Educación de Mississippi. Algunas pruebas de práctica son de antes de los estándares de 2025; los planes (blueprints) muestran lo que se evalúa ahora.">Free materials from the Mississippi Department of Education. Some practice tests were written before the 2025 standards; the blueprints show what is tested now.</p>
         <div id="res"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="corner">
+  <div class="wrap">
+    <h2 class="t" data-es="Rincón del estudiante">Student corner</h2>
+    <div class="two">
+      <div class="wotd" id="wotd" aria-live="polite"></div>
+      <div class="board">
+        <h3 class="t" style="margin-top:0" data-es="Tabla de puntos por clase">Class scoreboard</h3>
+        <p class="t" style="margin:0" data-es="Cada vez que un estudiante termina una práctica en ELPA21 Academy o MAAP Academy y envía su resultado al maestro, su clase gana 1 punto. No se muestran nombres.">Each time a student finishes practice in ELPA21 Academy or MAAP Academy and sends the result to the teacher, their class earns 1 point. No names are shown.</p>
+        <ol id="board"></ol>
+        <p class="upd" id="bupd"></p>
       </div>
     </div>
   </div>
@@ -402,6 +439,54 @@ bio:[
   {tag:'Adaptations and Evolution · BIO.4',q:{en:'An antibiotic kills most bacteria in a colony, but a few have a gene that lets them survive. They reproduce, and later most of the colony resists the antibiotic. What explains this?',es:'Un antibiótico mata casi todas las bacterias de una colonia, pero unas pocas tienen un gen que las hace sobrevivir. Se reproducen y después casi toda la colonia resiste el antibiótico. ¿Qué lo explica?'},c:{en:['natural selection','the antibiotic taught the bacteria to resist','photosynthesis','the bacteria chose to change'],es:['selección natural','el antibiótico enseñó a las bacterias a resistir','fotosíntesis','las bacterias decidieron cambiar']},a:0,why:{en:'The resistance gene was already there. The antibiotic removed the bacteria without it, so the survivors passed the gene on. That is natural selection.',es:'El gen de resistencia ya existía. El antibiótico eliminó las bacterias que no lo tenían, y las sobrevivientes pasaron el gen a sus descendientes. Eso es selección natural.'},w:[['survive','sobrevivir'],['resist','resistir'],['natural selection','selección natural']]},
   {tag:'Interdependence of Organisms',q:{en:'In a field, grass → rabbits → foxes. If the foxes are removed, what will most likely happen first?',es:'En un campo: pasto → conejos → zorros. Si se quitan los zorros, ¿qué es lo más probable que pase primero?'},c:{en:['The rabbit population will increase.','The grass will grow taller right away.','The rabbits will start eating foxes.','Nothing will change.'],es:['La población de conejos aumentará.','El pasto crecerá más alto enseguida.','Los conejos empezarán a comer zorros.','Nada cambiará.']},a:0,why:{en:'Foxes eat rabbits. With no predators, more rabbits survive, so their population grows. Later, more rabbits may eat more of the grass.',es:'Los zorros comen conejos. Sin depredadores sobreviven más conejos y su población crece. Después, más conejos pueden comer más pasto.'},w:[['predator','depredador'],['population','población'],['increase','aumentar']]}
 ]};
+/* ELPA21 word of the day: [word, Spanish, part of speech, sentence, Spanish sentence, cognate 1/0]. Rotates each school day. */
+const words=[
+ ['describe','describir','verb','Describe the picture using three details.','Describe la imagen con tres detalles.',1],
+ ['compare','comparar','verb','Compare the two stories. How are they alike?','Compara los dos cuentos. ¿En qué se parecen?',1],
+ ['contrast','contrastar','verb','Contrast life in a city with life on a farm.','Contrasta la vida en la ciudad con la vida en una granja.',1],
+ ['explain','explicar','verb','Explain why the plant grew taller.','Explica por qué la planta creció más.',1],
+ ['evidence','evidencia','noun','Use evidence from the text to support your answer.','Usa evidencia del texto para apoyar tu respuesta.',1],
+ ['detail','detalle','noun','Find one detail that shows the dog was tired.','Encuentra un detalle que muestre que el perro estaba cansado.',1],
+ ['main idea','idea principal','noun','The main idea is that exercise helps the brain.','La idea principal es que el ejercicio ayuda al cerebro.',1],
+ ['summarize','resumir','verb','Summarize the article in two sentences.','Resume el artículo en dos oraciones.',0],
+ ['predict','predecir','verb','Predict what will happen next in the story.','Predice qué pasará después en el cuento.',1],
+ ['infer','inferir','verb','From her smile, I infer that she is happy.','Por su sonrisa, infiero que está feliz.',1],
+ ['sequence','secuencia','noun','Put the steps in the correct sequence.','Pon los pasos en la secuencia correcta.',1],
+ ['cause','causa','noun','Heavy rain was the cause of the flood.','La lluvia fuerte fue la causa de la inundación.',1],
+ ['effect','efecto','noun','One effect of the storm was a power outage.','Un efecto de la tormenta fue un apagón.',1],
+ ['opinion','opinión','noun','In my opinion, school should start later.','En mi opinión, la escuela debería empezar más tarde.',1],
+ ['reason','razón','noun','Give one reason for your answer.','Da una razón para tu respuesta.',1],
+ ['conclusion','conclusión','noun','Write a conclusion that restates your claim.','Escribe una conclusión que repita tu afirmación.',1],
+ ['identify','identificar','verb','Identify the speaker in the conversation.','Identifica a la persona que habla en la conversación.',1],
+ ['analyze','analizar','verb','Analyze the chart to find the pattern.','Analiza la gráfica para encontrar el patrón.',1],
+ ['claim','afirmación','noun','My claim is that phones distract students.','Mi afirmación es que los teléfonos distraen a los estudiantes.',0],
+ ['support','apoyar','verb','Support your claim with two facts.','Apoya tu afirmación con dos datos.',0],
+ ['example','ejemplo','noun','A cat is one example of a mammal.','Un gato es un ejemplo de mamífero.',1],
+ ['purpose','propósito','noun','The purpose of the letter is to ask for help.','El propósito de la carta es pedir ayuda.',1],
+ ['topic','tema','noun','The topic of the talk is healthy sleep.','El tema de la charla es el sueño saludable.',0],
+ ['similar','similar','adjective','The two maps are similar, but one has more roads.','Los dos mapas son similares, pero uno tiene más calles.',1],
+ ['different','diferente','adjective','How is this plan different from the first one?','¿En qué es diferente este plan del primero?',1],
+ ['problem','problema','noun','The problem in the story is that the bus is late.','El problema del cuento es que el autobús llega tarde.',1],
+ ['solution','solución','noun','Recycling is one solution to the trash problem.','Reciclar es una solución al problema de la basura.',1],
+ ['observe','observar','verb','Observe the ice and write what changes.','Observa el hielo y escribe qué cambia.',1],
+ ['organize','organizar','verb','Organize your ideas before you write.','Organiza tus ideas antes de escribir.',1],
+ ['respond','responder','verb','Respond to the question in complete sentences.','Responde a la pregunta con oraciones completas.',1],
+ ['express','expresar','verb','Express your idea clearly when you speak.','Expresa tu idea con claridad cuando hablas.',1],
+ ['clarify','aclarar','verb','Ask a question to clarify the directions.','Haz una pregunta para aclarar las instrucciones.',0],
+ ['connect','conectar','verb','Connect the story to your own life.','Conecta el cuento con tu propia vida.',1],
+ ['define','definir','verb','Define the word using the context clues.','Define la palabra con las pistas del contexto.',1],
+ ['label','rotular','verb','Label each part of the plant.','Rotula cada parte de la planta.',0],
+ ['fact','hecho','noun','It is a fact that water boils at 100 °C.','Es un hecho que el agua hierve a 100 °C.',0],
+ ['retell','volver a contar','verb','Retell the story in your own words.','Vuelve a contar el cuento con tus propias palabras.',0],
+ ['persuade','persuadir','verb','Write a letter to persuade the principal.','Escribe una carta para persuadir al director.',1],
+ ['argue','argumentar','verb','Argue for or against school uniforms.','Argumenta a favor o en contra de los uniformes escolares.',1],
+ ['source','fuente','noun','Name the source where you found the fact.','Nombra la fuente donde encontraste el dato.',0],
+ ['process','proceso','noun','Explain the process of making bread.','Explica el proceso de hacer pan.',1],
+ ['result','resultado','noun','The result of the test surprised the class.','El resultado de la prueba sorprendió a la clase.',1],
+];
+/* SCORES-START: a scheduled update may replace only the object on the next line. rows: [class, points]; updated: YYYY-MM-DD. */
+const scores={updated:'2026-12-10',rows:[['Block 1',1],['Block 2',1],['Block 4',2]]};
+/* SCORES-END */
 /* DAILY-START: a scheduled update may replace only the array on the next line. Items use the bank format plus date (YYYY-MM-DD, Central time) and s (alg, eng or bio). */
 const daily=[];
 /* DAILY-END */
@@ -423,12 +508,27 @@ function render(){
   el('sup').innerHTML=sup.map(x=>`<li><b>${pick(x)[0]}</b><span>${pick(x)[1]}</span></li>`).join('');
   el('res').innerHTML=res.map(g=>`<h3>${g[lang]}</h3><ul>${g.l.map(r=>`<li><a href="${r[0]}">${lang==='es'?r[2]:r[1]}</a></li>`).join('')}</ul>`).join('');
   quiz();
+  corner();
   draw();
 }
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=(()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}})();
 const sday=(()=>{const d=new Date(today+'T12:00:00Z'),wd=d.getUTCDay(),back=wd===6?1:wd===0?2:0,t=new Date(d-back*864e5),days=Math.round((t-Date.UTC(2026,7,3,12))/864e5);return{i:Math.floor(days/7)*5+((days%7)+7)%7,weekend:back>0,date:t}})();
-let subj='alg',extra=0,chosen=null;
+let subj='alg',extra=0,chosen=null,wextra=0;
+const pos={noun:['noun','sustantivo'],verb:['verb','verbo'],adjective:['adjective','adjetivo']};
+function corner(){
+  const es=lang==='es',n=words.length,w=words[(((sday.i+wextra)%n)+n)%n];
+  const dl=sday.date.toLocaleDateString(es?'es-US':'en-US',{weekday:'long',month:'long',day:'numeric',timeZone:'UTC'});
+  el('wotd').innerHTML=`<div class="qtop"><h3 style="margin:0">${es?'Palabra de ELPA21 del día':'ELPA21 word of the day'}</h3><span class="qdate">${wextra?(es?'Palabra extra':'Extra word'):esc(dl)}</span></div>
+  <p class="w" lang="en">${esc(w[0])}</p><p class="tr" lang="es">${esc(w[1])}${w[5]?`<span class="cog">${es?'cognado':'cognate'}</span>`:''}</p><p class="pos">${esc(pos[w[2]][es?1:0])}</p>
+  <blockquote><span lang="en">${esc(w[3])}</span><small lang="es">${esc(w[4])}</small></blockquote>
+  <button class="more" type="button" id="wmore">${es?'Otra palabra':'Another word'}</button>`;
+  const rows=scores.rows.slice().sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(b[0])),max=Math.max(1,...rows.map(r=>r[1]));
+  el('board').innerHTML=rows.length?rows.map(r=>`<li><b>${esc(es?String(r[0]).replace(/^Block/,'Bloque'):r[0])}</b><span class="bar" style="width:${Math.round(r[1]/max*100)}%"></span><span class="pts">${r[1]}</span></li>`).join(''):`<li>${es?'Todavía no hay puntos.':'No points yet.'}</li>`;
+  const ud=new Date(scores.updated+'T12:00:00Z').toLocaleDateString(es?'es-US':'en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+  el('bupd').textContent=(es?'Actualizada: ':'Updated: ')+ud;
+}
+document.addEventListener('click',e=>{if(e.target.closest('#wmore')){wextra++;corner()}});
 const subjName={alg:{en:'Algebra I',es:'Álgebra I'},eng:{en:'English II',es:'Inglés II'},bio:{en:'Biology',es:'Biología'}};
 function quiz(){
   const L=lang,es=L==='es';

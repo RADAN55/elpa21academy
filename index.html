@@ -743,7 +743,7 @@ const bandOf=id=>BANDS.find(x=>x.id===id)||BANDS[5];
 /* profile & plan */
 let me={name:'',period:'',band:'',lv:{}};try{me=Object.assign(me,JSON.parse(localStorage.getItem('elpa21-me')||'{}'));me.lv=me.lv||{}}catch(e){}
 function saveMe(r){try{localStorage.setItem('elpa21-me',JSON.stringify(me))}catch(e){}placeRing();for(const o of Object.values(blds))o.pin.textContent=pinText(o);if(r)render()}
-function sendURL(o){return FORM+'?'+new URLSearchParams({studentName:me.name||'',classPeriod:me.period||'',activity:o.activity||'',gradeBand:o.band||'',domain:o.domain||'',score:o.score||'',details:o.details||''}).toString()}
+function sendURL(o){/* textbox0–textarea6 are the Jotform's own field names, so the form fills in; the older names are kept */const v=[me.name||'',me.period||'',o.activity||'',o.band||'',o.domain||'',o.score||'',o.details||''];return FORM+'?'+new URLSearchParams({textbox0:v[0],textbox1:v[1],textbox2:v[2],textbox3:v[3],textbox4:v[4],textbox5:v[5],textarea6:v[6],studentName:v[0],classPeriod:v[1],activity:v[2],gradeBand:v[3],domain:v[4],score:v[5],details:v[6]}).toString()}
 const sendLink=(o,label='Send to my teacher')=>`<a class="send" href="${esc(sendURL(o))}" target="_blank" rel="noopener">${label} ↗</a>`;
 function determ(lv){const v=DOM.map(k=>+lv[k]||0);if(v.some(x=>!x))return null;if(v.every(x=>x<=2))return'Emerging';if(v.every(x=>x>=4))return'Proficient';return'Progressing'}
 const focusDoms=()=>DOM.filter(k=>me.lv[k]&&+me.lv[k]<4).sort((a,b)=>me.lv[a]-me.lv[b]);

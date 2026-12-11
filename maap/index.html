@@ -26,6 +26,10 @@ a{color:var(--c)}
 .hud .sub{margin:0;color:var(--soft);font-size:15px}
 .hud .row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .hud .row button{min-height:36px;padding:6px 10px;font-size:14.5px}
+.send{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:10px;border:2px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;background:var(--bg)}
+.sendbox{margin:0 16px 12px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px}
+.sendbox p{margin:0 0 6px;font-size:15px;color:var(--soft)}
+.sendbox .ql{margin:6px 0;max-width:none}
 .pri{background:var(--c);color:#fff;border-color:transparent;font-weight:700}
 .chips{position:fixed;left:0;right:0;bottom:10px;display:flex;gap:8px;overflow-x:auto;padding:4px 12px;justify-content:center;z-index:3;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -247,6 +251,11 @@ const CHOICE_TIP={
 /* storage */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let done=store.get('maap-acad-done',{});
+/* results go to the teacher's ELPA21 Academy Results Jotform; field names are the form's own */
+const FORM='https://form.jotform.com/263355632637058';
+function sendURL(o){return FORM+'?'+new URLSearchParams({textbox0:store.get('maap-acad-name',''),textbox1:store.get('maap-acad-period',''),textbox2:o.a,textbox3:'Grades 9–12 (MAAP)',textbox4:o.d,textbox5:o.s,textarea6:o.x}).toString()}
+function sendBox(o,withName){return `<div class="sendbox"><p>${L('Send your result to your teacher. It also earns a point for your class on the scoreboard.','Envía tu resultado a tu maestro. También gana un punto para tu clase en la tabla de puntos.')}</p>${withName?`<label class="ql">${L('Name','Nombre')}<input data-me="maap-acad-name" value="${esc(store.get('maap-acad-name',''))}" maxlength="40" autocomplete="off"></label>`:''}<label class="ql">${L('Class block (for example, 2)','Bloque de clase (por ejemplo, 2)')}<input data-me="maap-acad-period" value="${esc(store.get('maap-acad-period',''))}" maxlength="20" autocomplete="off"></label><a class="send" target="_blank" rel="noopener" data-o="${esc(JSON.stringify(o))}" href="${esc(sendURL(o))}">${L('Send to my teacher','Enviar a mi maestro')} ↗</a></div>`}
+document.addEventListener('input',e=>{const m=e.target.closest('[data-me],[data-an]');if(!m)return;store.set(m.dataset.me||'maap-acad-name',m.value.trim());document.querySelectorAll('a.send[data-o]').forEach(a=>{try{a.href=sendURL(JSON.parse(a.dataset.o))}catch(_){}})});
 const nDone=s=>bank[s].filter((_,i)=>done[s+i]).length;
 
 /* school-day warm-up, counted in Central time from Monday, August 3, 2026 */
@@ -365,6 +374,7 @@ function renderP(){const b=BY[P.s];
  if(P.k>=P.list.length){const n=P.list.length;
   prac.innerHTML=`<div class="pw" tabindex="-1" style="--c:${b.color}"><header class="ph"><div><p class="kick">${esc(b.chip[es?'es':'en'])} · ${L('Practice room','Salón de práctica')}</p></div><button class="x" data-pa="close" aria-label="${L('Close','Cerrar')}">×</button></header>
   <div class="sum"><h2>${P.right} / ${n}</h2><p>${L(P.right===n?'Every answer correct. Great work!':'Read the explanations, then try again to beat your score.',P.right===n?'Todas correctas. ¡Excelente trabajo!':'Lee las explicaciones y vuelve a intentarlo para mejorar tu puntaje.')}</p></div>
+  ${sendBox({a:'MAAP Academy practice room',d:b.chip.en,s:P.right+'/'+n,x:'Practice room: '+P.right+' of '+n+' correct'},true)}
   <div class="pf"><button data-pa="again">${L('Practice again','Practicar otra vez')}</button><button class="pri" data-pa="close">${L('Back to the building','Volver al edificio')}</button></div></div>`;prac.querySelector('.pw').focus();return}
  const v=P.list[P.k],it=v.it,ans=v.ord.indexOf(it.a);
  prac.innerHTML=`<div class="pw" tabindex="-1" style="--c:${b.color}"><header class="ph"><div><p class="kick">${esc(b.chip[es?'es':'en'])} · ${L('Question','Pregunta')} ${P.k+1} ${L('of','de')} ${P.list.length}</p><p class="ptag">${esc(it.tag)}</p>${P.list.length>1?`<div class="dots">${P.list.map((x,j)=>`<i class="${x.pick==null?(j===P.k?'cur':''):(x.ord[x.pick]===x.it.a?'ok':'no')}${j===P.k&&x.pick!=null?' cur':''}"></i>`).join('')}</div>`:''}</div><button class="x" data-pa="close" aria-label="${L('Close','Cerrar')}">×</button></header>
@@ -402,6 +412,7 @@ function renderA(){const c=BY.gym.color;
   arena.innerHTML=`<div class="pw" tabindex="-1" style="--c:${c}"><header class="ph"><div><p class="kick">${L('Review Arena','Arena de repaso')} · ${esc(roundName(A.kind))}</p><p class="ptag">${L('Time!','¡Tiempo!')}</p></div><button class="x" data-aa="close" aria-label="${L('Close','Cerrar')}">×</button></header>
   <div class="sum"><h2>${A.score} ${L('points','puntos')}</h2><p>${L(`${A.right} of ${A.tot} correct (${pct}%) · best streak ${A.best}`,`${A.right} de ${A.tot} correctas (${pct}%) · mejor racha ${A.best}`)}</p>
   ${A.saved?`<p class="fb ok">${L('Saved to the leaderboard on this device.','Guardado en los mejores puntajes de este dispositivo.')}</p>`:`<label class="ql">${L('Name or initials for the leaderboard','Nombre o iniciales para los mejores puntajes')}<input data-an value="${esc(nm)}" maxlength="20" autocomplete="off"></label>`}</div>
+  ${sendBox({a:'MAAP Academy Review Arena',d:roundName(A.kind),s:String(A.score),x:A.right+'/'+A.tot+' correct, best streak '+A.best},false)}
   <div class="pf">${A.saved?'':`<button data-aa="save">${L('Save my score','Guardar mi puntaje')}</button>`}<button class="pri" data-aa="again">${L('Play again','Jugar otra vez')}</button></div></div>`;arena.querySelector('.pw').focus();return}
  const v=A.pool[A.k%A.pool.length],left=Math.max(0,A.end-performance.now());
  arena.innerHTML=`<div class="pw" tabindex="-1" style="--c:${c}"><header class="ph"><div><p class="kick">${L('Review Arena','Arena de repaso')} · ${esc(BY[v.s].chip[es?'es':'en'])}</p><div class="ahud"><span>${L('Score','Puntos')} <b>${A.score}</b></span><span>${L('Streak','Racha')} <b>${A.streak}</b></span><span>${L('Time','Tiempo')} <b data-tm>${Math.ceil(left/1000)}</b></span></div></div><button class="x" data-aa="close" aria-label="${L('Close','Cerrar')}">×</button></header>
