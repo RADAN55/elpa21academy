@@ -18,7 +18,7 @@ Open `index.html` in a browser, or view it on GitHub Pages. It's a single file; 
 
 ## Laurel High EL Program page
 
-`laurel-el/` is the Laurel High School EL department page: program overview, family resources in English and Spanish, a MAAP assessment center with a daily practice question, and links to ELPA21 Academy and MAAP Academy. Spots marked "To confirm" still need school details.
+`laurel-el/` is the Laurel High School EL department page: program overview, family resources in English and Spanish, a MAAP assessment center with a daily practice question, and links to ELPA21 Academy and MAAP Academy.
 
 ## Sources
 
